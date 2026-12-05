@@ -61,6 +61,7 @@ Implement the approved development scope using [the architecture](architecture.m
 
 - **Scope and dependencies.** With candidate pages ready, close accessibility, SEO and performance gaps. Review dependencies, security headers, error and logging behavior, artifact isolation, preview indexability, and hosting readiness. Use production-readiness, Playwright/axe and focused Lighthouse checks.
 - **Deliverables.** Hardened static candidate, evidence for the public and preview boundaries, and a resolved checklist for applicable security, accessibility, SEO and reliability findings.
+- **Deferred Motion & Interaction Polish.** Review the completed website for more noticeable, consistent motion. Agree on shared timing, triggers and interaction states, then verify reduced-motion behavior, keyboard access, layout stability and performance.
 - **Acceptance and verification.** Run the production build and PR-tier checks. Verify headers, preview access and noindex, canonical URLs, sitemap and structured data, internal links, absence of unhandled errors, and absence of the mock endpoint and submission UI from the public artifact. Use focused performance measurements on affected routes.
 - **Blockers and independent work.** Domain, TLS, redirects and host telemetry need Q8 evidence. Local build, security, accessibility and performance work can proceed. Live intake controls remain subject to Q2 and Q8.
 

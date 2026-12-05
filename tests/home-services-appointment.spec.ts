@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+test("the public preview has no appointment endpoint", async ({ request }) => {
+  const path = "/api/appointment-requests";
+  expect((await request.get(path)).status()).toBe(404);
+  expect((await request.post(path, { data: {} })).status()).toBe(404);
+});
+
 const serviceTitles = [
   "Preventative Care",
   "Cosmetic Dentistry",

@@ -17,10 +17,18 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test",
-    "test:e2e:fresh": "npm run build && npm run test:e2e"
+    "test:e2e:fresh": "npm run build && npm run test:appointment:public && npm run test:e2e",
+    "build:mock": "astro build --config astro.mock.config.mjs",
+    "start:mock": "node --env-file-if-exists=.env.mock scripts/start-appointment-mock.mjs",
+    "test:appointment:public": "node --test tests/appointment-public.test.mjs",
+    "test:mock:api": "node --test tests/appointment-api.test.mjs",
+    "test:mock": "playwright test --config playwright.mock.config.ts",
+    "test:mock:fresh": "npm run build:mock && npm run test:mock:api && npm run test:mock"
   },
   "dependencies": {
-    "astro": "7.4.14"
+    "@astrojs/node": "11.1.15",
+    "astro": "7.4.14",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

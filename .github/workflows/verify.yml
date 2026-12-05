@@ -28,6 +28,10 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run build
+        env:
+          APPOINTMENT_MOCK_RECIPIENT: synthetic-recipient@example.test
+          APPOINTMENT_MOCK_ORIGIN: http://127.0.0.1:4322
+      - run: npm run test:appointment:public
       - run: npx playwright install chromium
       - name: Run Chromium smoke tests
         id: smoke
@@ -41,3 +45,5 @@ jobs:
             test-results/
             playwright-report/
           retention-days: 7
+      - name: Verify the isolated appointment mock
+        run: npm run test:mock:fresh

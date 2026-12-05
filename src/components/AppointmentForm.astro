@@ -1,32 +1,114 @@
 ---
 import { appointmentPath } from "../data/navigation";
+import { appointmentFields } from "../data/appointment";
 
-const fieldLabels = ["Your Name", "Phone number", "Email", "Message"] as const;
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = "appointment" } = Astro.props;
+const mock = __APPOINTMENT_MOCK__;
+const Card = mock ? "form" : "div";
+const Fieldset = mock ? "fieldset" : "div";
 ---
 
 <div
   class="appointment-preview"
   role="group"
-  aria-label="Appointment form preview"
+  aria-label={mock ? "Mock appointment request" : "Appointment form preview"}
 >
-  <div class="appointment-card">
-    <ul
-      class="appointment-fields"
-      role="list"
-      aria-label="Required appointment fields"
+  {mock && (
+    <div class="appointment-instructions" id={`${idPrefix}-instructions`}>
+      <p>
+        <strong>Mock appointment request.</strong> Use synthetic data only. This
+        form simulates an appointment request.
+      </p>
+      <noscript>
+        <p>
+          JavaScript is required for the mock form. Use the Contact Us link for
+          clinic inquiries.
+        </p>
+      </noscript>
+    </div>
+  )}
+  <Card
+    class="appointment-card"
+    {...(mock && {
+      method: "post",
+      action: "/api/appointment-requests",
+      autocomplete: "off",
+      "data-appointment-form": "",
+      "aria-describedby": `${idPrefix}-instructions`,
+      novalidate: true,
+    })}
+  >
+    <Fieldset class="appointment-fieldset" {...(mock && { disabled: true })}>
+      <ul
+        class="appointment-fields"
+        role="list"
+        aria-label="Required appointment fields"
+      >
+        {Object.entries(appointmentFields).map(
+          ([field, { label, type, limit }]) => {
+            const id = `${idPrefix}-${field}`;
+            const errorId = `${id}-error`;
+            const Control = type === "textarea" ? "textarea" : "input";
+            return (
+              <li class="appointment-field">
+                {mock ? (
+                  <>
+                    <label for={id}>
+                      {label} <span aria-hidden="true">*</span>
+                    </label>
+                    <Control
+                      id={id}
+                      name={field}
+                      type={type === "textarea" ? undefined : type}
+                      rows={type === "textarea" ? 2 : undefined}
+                      maxlength={limit}
+                      autocomplete="off"
+                      aria-describedby={errorId}
+                      required
+                    />
+                    <p
+                      class="appointment-field-error"
+                      data-appointment-error={field}
+                      id={errorId}
+                      hidden
+                    ></p>
+                  </>
+                ) : (
+                  <>
+                    {label} <span aria-hidden="true">*</span>
+                  </>
+                )}
+              </li>
+            );
+          },
+        )}
+      </ul>
+    </Fieldset>
+    <button
+      class="appointment-submit"
+      type={mock ? "submit" : "button"}
+      disabled
     >
-      {fieldLabels.map((label) => (
-        <li class="appointment-field">
-          {label} <span aria-hidden="true">*</span>
-        </li>
-      ))}
-    </ul>
-    <button class="appointment-submit" type="button" disabled>
       Submit
     </button>
-  </div>
+  </Card>
+  {mock && (
+    <p
+      class="appointment-feedback"
+      data-appointment-feedback
+      role="status"
+      aria-atomic="true"
+      tabindex="-1"
+    ></p>
+  )}
   <p class="appointment-availability">
-    Online appointment requests are unavailable.{" "}
+    {mock
+      ? "For a clinic inquiry, "
+      : "Online appointment requests are unavailable. "}
     <a href={appointmentPath}>Contact us to request an appointment</a>.
   </p>
 </div>
@@ -52,6 +134,17 @@ const fieldLabels = ["Your Name", "Phone number", "Email", "Message"] as const;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .appointment-fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .appointment-instructions {
+    font-size: var(--font-size-body-compact);
   }
 
   .appointment-field {
@@ -97,7 +190,6 @@ const fieldLabels = ["Your Name", "Phone number", "Email", "Message"] as const;
     text-underline-offset: 0.15em;
   }
 
-  /* Shared control and feedback styles for the future interactive markup. */
   .appointment-field :is(input, textarea) {
     display: block;
     inline-size: 100%;
@@ -133,16 +225,27 @@ const fieldLabels = ["Your Name", "Phone number", "Email", "Message"] as const;
     background: var(--color-action-fill);
   }
 
-  .appointment-preview[aria-busy="true"] .appointment-submit {
+  .appointment-card[aria-busy="true"] .appointment-submit {
     border-style: dashed;
     cursor: progress;
   }
 
   .appointment-feedback {
-    margin: 0;
+    margin: 0.75rem 0 0;
     padding: 0.75em;
     border: var(--border-default) solid currentColor;
     border-radius: var(--radius-control-compact);
+    font-size: var(--font-size-body-compact);
+  }
+
+  .appointment-feedback:empty {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .appointment-field-error {
+    margin: 0.375rem 0 0;
     font-size: var(--font-size-body-compact);
   }
 

@@ -1,11 +1,11 @@
 # Flint Hills Dental
 
-Phase 1 provides a static Astro site with temporary route content and verification tooling.
+Flint Hills Dental is a static Astro site with a separate local appointment mock for development and CI.
 
 ## Setup
 
 Use Node.js **24.23.0 LTS** (pinned in `.node-version`) and its bundled npm **11.21.3**.
-Check both versions before installing dependencies. The Phase 1 application requires no environment variables.
+Check both versions before installing dependencies. The public application requires no environment variables.
 
 ### Windows PowerShell
 
@@ -52,17 +52,33 @@ npm run dev
 
 ## Commands
 
-| Command                  | Purpose                                                        |
-| ------------------------ | -------------------------------------------------------------- |
-| `npm run dev`            | Start the Astro development server.                            |
-| `npm run build`          | Generate the static site in `dist/`.                           |
-| `npm run preview`        | Serve the generated site locally.                              |
-| `npm run check`          | Check Astro and TypeScript files.                              |
-| `npm run lint`           | Lint Astro and TypeScript files.                               |
-| `npm run format`         | Format application and tooling files with Prettier.            |
-| `npm run format:check`   | Verify formatting.                                             |
-| `npm run test:e2e`       | Run Chromium smoke tests against an existing production build. |
-| `npm run test:e2e:fresh` | Build the static site and run Chromium smoke tests against it. |
+| Command                   | Purpose                                                                |
+| ------------------------- | ---------------------------------------------------------------------- |
+| `npm run dev`             | Start the Astro development server.                                    |
+| `npm run build`           | Generate the static site in `dist/`.                                   |
+| `npm run preview`         | Serve the generated site locally.                                      |
+| `npm run check`           | Check Astro and TypeScript files.                                      |
+| `npm run lint`            | Lint Astro and TypeScript files.                                       |
+| `npm run format`          | Format application and tooling files with Prettier.                    |
+| `npm run format:check`    | Verify formatting.                                                     |
+| `npm run test:e2e`        | Run Chromium smoke tests against an existing production build.         |
+| `npm run test:e2e:fresh`  | Build the static site and run Chromium smoke tests against it.         |
+| `npm run build:mock`      | Build the private Node artifact in `dist-mock/`.                       |
+| `npm run start:mock`      | Serve the built mock on `http://127.0.0.1:4322`.                       |
+| `npm run test:mock:fresh` | Build the mock and run its API and Chromium tests with synthetic data. |
+
+## Appointment mock
+
+The public profile uses `npm run build` and serves `dist/`. The appointment section displays the inactive preview and Contact Us link regardless of mock environment variables.
+
+Run the mock locally with the pinned runtime. Copy `.env.example` to the ignored `.env.mock` and set `APPOINTMENT_MOCK_RECIPIENT` to the development recipient documented in [the architecture](docs/architecture.md#minimal-delivery-and-safety-controls). A process environment value takes precedence over the file. The tests supply a synthetic recipient independently.
+
+```sh
+npm run build:mock
+npm run start:mock
+```
+
+Open `http://127.0.0.1:4322` and use synthetic data only. The launcher binds to IPv4 loopback and accepts an optional `PORT`. The mock simulates acceptance in memory. Keep `dist-mock/` private. See the [API contract](docs/architecture.md#contract-and-user-states).
 
 ## Verification
 
@@ -73,10 +89,11 @@ npm run lint
 npm run format:check
 npx playwright install chromium
 npm run test:e2e:fresh
+npm run test:mock:fresh
 ```
 
 Playwright uses the Chromium revision selected by the locked Playwright version.
-The tests start their own production preview on `127.0.0.1:4321`. Leave that port free.
+The tests start their own previews on `127.0.0.1:4321` for the public artifact and `127.0.0.1:4322` for the mock. Leave those ports free.
 On PowerShell, `npm.cmd` and `npx.cmd` can be used for these commands.
 On supported Linux hosts that need browser libraries, use
 `npx playwright install --with-deps chromium`.

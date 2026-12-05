@@ -198,4 +198,10 @@ The local Chromium comparison measured 55px + 120px for the desktop Info Bar and
 - **Senior offer.** The amount and details stack below the heading and eligibility copy. At 1152px the amount moves to the right of a vertical rule. Functional coral applies to the eligibility and amount. The underlined call instruction points to the existing clinic phone. Offer terms and the telephone action remain provisional.
 - **Motion.** On supporting browsers, Home section H2s and the appointment photo translate upward 6px over their viewport entry range with `ease-out`. These developer-defined CSS animations preserve content opacity and layout dimensions. Reduced motion and unsupported browsers use the static position. The Hero and footer retain their existing behavior.
 
+## Phase 5 appointment states
+
+The public profile retains the inert visual component. The mock profile uses the same underlines, typography and compact or wide field layout. Persistent labels sit above the active controls. The message field is vertically resizable. The mock turns autocomplete off to discourage prefilling real contact details.
+
+Field errors appear with the underlined field and are associated with the control. Validation focuses the first invalid field. A live status outside the busy card announces submission and its result. Completion focuses the result or the first rejected field. The busy state disables the controls, and a recoverable failure allows the user to retry with their current entries.
+
 The 393px open menu keeps the reference artwork crop and link cadence. A cream overlay softens the artwork behind the links in wider or shorter compact viewports. Sampling the darkest rendered background in each link text box at 320px, 393px, 768px and 1024px gave worst-case ratios of 4.78:1 for functional coral and 11.30:1 for navy. The two-tone keyboard focus treatment from Phase 2.3 remains in place. [WCAG 2.2 contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)

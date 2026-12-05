@@ -4,6 +4,7 @@ const origin = "http://127.0.0.1:4321";
 
 export default defineConfig({
   testDir: "./tests",
+  testIgnore: "**/mock/**",
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: origin,
