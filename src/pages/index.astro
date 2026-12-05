@@ -1,5 +1,18 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import Hero from "../components/sections/home/Hero.astro";
+import FeatureStrip from "../components/sections/home/FeatureStrip.astro";
+import PracticeIntroduction from "../components/sections/home/PracticeIntroduction.astro";
+import Philosophy from "../components/sections/home/Philosophy.astro";
 ---
 
-<SiteLayout title="Home" />
+<SiteLayout
+  title="Home"
+  description="Get to know Flint Hills Dental PA, a full-service dental practice in Saint Marys, Kansas."
+  mainVariant="composed"
+>
+  <Hero />
+  <FeatureStrip />
+  <PracticeIntroduction />
+  <Philosophy />
+</SiteLayout>

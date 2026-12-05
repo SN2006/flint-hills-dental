@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  { path: "/", heading: "Home" },
+  { path: "/", title: "Home", heading: "Welcome to Flint Hills Dental PA" },
   { path: "/about-us/", heading: "About Us", desktopLabel: "About" },
   { path: "/services/", heading: "Services" },
   { path: "/patient-forms/", heading: "Patient Forms" },
@@ -15,7 +15,7 @@ test("public routes and navigation work in production preview", async ({
   const errors: Error[] = [];
   page.on("pageerror", (error) => errors.push(error));
 
-  for (const { path, heading } of routes) {
+  for (const { path, heading, title } of routes) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     expect(response?.url()).toBe(new URL(path, baseURL).href);
@@ -23,7 +23,7 @@ test("public routes and navigation work in production preview", async ({
     await expect(
       page.getByRole("main").getByRole("heading", { level: 1 }),
     ).toHaveText(heading);
-    await expect(page).toHaveTitle(`${heading} | Flint Hills Dental`);
+    await expect(page).toHaveTitle(`${title ?? heading} | Flint Hills Dental`);
   }
 
   await page.keyboard.press("Tab");
@@ -34,9 +34,9 @@ test("public routes and navigation work in production preview", async ({
   await expect(page.getByRole("main")).toBeFocused();
 
   const navigation = page.getByRole("navigation", { name: "Primary" });
-  for (const { path, heading, desktopLabel } of routes) {
+  for (const { path, heading, title, desktopLabel } of routes) {
     const link = navigation.getByRole("link", {
-      name: desktopLabel ?? heading,
+      name: desktopLabel ?? title ?? heading,
       exact: true,
     });
     await expect(link).toHaveAttribute("href", path);

@@ -242,7 +242,9 @@ test("shared motion follows the reduced-motion preference", async ({
   await page.setViewportSize(desktopViewport);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const appointment = page.getByRole("link", { name: "Book an appointment" });
+  const appointment = page
+    .getByRole("banner")
+    .getByRole("link", { name: "Book an appointment" });
   await expect(appointment).toHaveCSS("transition-duration", "0.15s, 0.15s");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(appointment).toHaveCSS("transition-duration", "0s, 0s");

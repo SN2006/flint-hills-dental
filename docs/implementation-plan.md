@@ -30,6 +30,12 @@ Implement the approved development scope using [the architecture](architecture.m
 - **Acceptance and verification.** Compare both Home reference widths after fonts and images load. Verify reading order, approved crops, CTA placement and evidenced visibility. Review visual form geometry, associated labels in interactive markup, and correct indicators at both widths. Verify the inert view cannot collect or submit values.
 - **Blockers and independent work.** Use local Home references for section order, geometry, feature-strip visibility and photo placement. Use documented developer decisions for missing crop or state details. Q4–Q7 govern copy, targets, assets, permissions and fallbacks. Appointment handler work can proceed independently.
 
+| Milestone | Scope and verification |
+| --- | --- |
+| 4.1 · Hero and Practice Introduction | Hero, desktop feature strip, practice introduction, metrics and philosophy. Verify these sections against local desktop and mobile references, including reflow, accessibility and Hero image delivery. |
+| 4.2 · Services and Appointment | Service previews and the reusable visual appointment component. Verify placement, required indicators and the inert preview and contact alternative described above. |
+| 4.3 · Reviews, Offer and complete Home verification | Desktop photo band, reviews and senior offer. Review coordinated page motion and verify the assembled Home page at both reference widths. |
+
 ## 5. Appointment validation, mock endpoint, and form integration
 
 - **Scope and dependencies.** With phase 1 complete, review the schema and handler, then the on-demand endpoint and build isolation. Integrate with the Home component when phase 4 is ready. Use Context7, focused unit or API tests, Playwright and visual-regression. Verify the stable Zod and Node adapter versions against the pinned stack.

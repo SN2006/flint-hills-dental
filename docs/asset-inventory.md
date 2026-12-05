@@ -24,6 +24,19 @@ The project owner authorized these candidates for development and storage in the
 | Favicon | `src/assets/images/brand-favicon.png` | 64 × 64 transparent PNG from the tooth mark in the approved-for-development logo. Cropped and resized without changing the source logo. | Authorized / CANDIDATE. Same clinic brand approval as the logo. |
 | Open menu, close menu and Info Bar advance cues | Inline paths in `src/components/SiteHeader.astro` and `src/components/InfoBar.astro` | Simple developer-drawn SVG lines. Menu and close geometry follows the local mobile references. | Authorized / shared layout review pending. |
 
+## Phase 4.1 local application assets
+
+The prepared sources below inherit the Phase 3 private development authorization. Imported files are byte-identical copies. Astro produces the WebP variants at build time. The practice and philosophy framing is applied in CSS. Q6 continues to govern public publication. [Open questions](open-questions.md#production-approvals-and-release-decisions)
+
+| Home use | Prepared source and evidence | Application path | Development / publication |
+| --- | --- | --- | --- |
+| Wide Hero | `hero-desktop.png`, Figma `135:1501`, Main PDF image 79 | `src/assets/images/hero-desktop.png` | Authorized / CANDIDATE. Composite provenance and crop approval pending. |
+| Compact Hero and storefront mark | `hero-mobile.png`, Figma `312:1853`. `brand-logo.png`, Figma `312:1877`. | Reused `src/assets/images/hero-mobile.png` and `src/assets/images/brand-logo.png` | Authorized / CANDIDATE. Composite provenance and brand approval pending. |
+| Practice introduction | `home-practice.png`, Figma `135:1592` and `327:2218`, Main PDF image 93 | `src/assets/images/home-practice.png` | Authorized / CANDIDATE. Image provenance and crop approval pending. |
+| Philosophy | `home-philosophy.png`, Figma `327:2302`, Main PDF image 55 | `src/assets/images/home-philosophy.png` | Authorized / CANDIDATE. Image provenance and crop approval pending. |
+| Desktop feature strip | `feature-people.svg`, `feature-tooth.svg`, `feature-sparkles.svg`, `feature-heart.svg`, Main PDF vectors for `135:1525` | Same filenames in `src/assets/icons/` | Authorized / CANDIDATE. Icon rights pending. |
+| CTA and contact icons | `icon-calendar-pink.svg` and `icon-arrow-coral.svg` from Main PDF. Calendar navy, pin and phone reuse the Phase 3 vectors. | New `src/assets/icons/icon-calendar-pink.svg` and `src/assets/icons/icon-arrow-coral.svg`. Reused `icon-calendar-navy.svg`, `icon-pin.svg` and `icon-phone.svg` in the same directory. | Authorized / CANDIDATE. Icon rights pending. |
+
 ## Sources and extraction
 
 - **Figma fill** means the largest source image delivered by the standalone layer download tool, copied byte for byte. It preserves the intrinsic canvas. The designer's original files and third-party rights have yet to be established. For each of nine retrieved subjects, Figma also returned a lower-resolution version. Only the full-resolution copy is retained.

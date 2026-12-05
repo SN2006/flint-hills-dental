@@ -1,0 +1,89 @@
+---
+import Heart from "../../../assets/icons/feature-heart.svg";
+import People from "../../../assets/icons/feature-people.svg";
+import Sparkles from "../../../assets/icons/feature-sparkles.svg";
+import Tooth from "../../../assets/icons/feature-tooth.svg";
+import { familyDentistry } from "../../../data/home";
+
+const features = [
+  { ...familyDentistry, Icon: People },
+  { title: "Preventive Care", detail: "A Healthier You", Icon: Tooth },
+  { title: "Cosmetic Dentistry", detail: "Confident Smiles", Icon: Sparkles },
+  { title: "Gentle Care", detail: "Always Our Priority", Icon: Heart },
+] as const;
+---
+
+<div class="feature-strip">
+  <ul class="content-container" role="list" aria-label="Practice highlights">
+    {features.map(({ title, detail, Icon }) => (
+      <li>
+        <Icon aria-hidden="true" focusable="false" />
+        <div class="feature-copy">
+          <strong>{title}</strong>
+          <span>{detail}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .feature-strip {
+    display: none;
+    border-block: var(--border-default) solid var(--color-accent);
+  }
+
+  @media (min-width: 72rem) {
+    .feature-strip {
+      display: block;
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: 341fr 419fr 457fr 311fr;
+      margin-block: 0;
+      padding: clamp(1.25rem, 2.08vw, 2.25rem) 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-control-gap);
+      min-inline-size: 0;
+    }
+
+    li + li {
+      padding-inline-start: clamp(1.5rem, 8vw - 3.875rem, 4.6875rem);
+      border-inline-start: var(--border-default) solid var(--color-accent);
+    }
+
+    svg {
+      flex: none;
+      inline-size: auto;
+      max-inline-size: 4.125rem;
+      block-size: auto;
+      max-block-size: clamp(2.5rem, 3.47vw, 3.75rem);
+    }
+
+    .feature-copy {
+      display: grid;
+      min-inline-size: 0;
+      gap: 0.3125rem;
+      font-size: clamp(1rem, 1.16vw, 1.25rem);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .feature-copy span {
+      color: var(--color-text-muted);
+      font-weight: 300;
+    }
+  }
+
+  @media (min-width: 100rem) {
+    li:last-child .feature-copy {
+      margin-inline-end: -1.875rem;
+    }
+  }
+</style>

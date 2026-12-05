@@ -1,0 +1,411 @@
+---
+import { getImage, Image } from "astro:assets";
+import CalendarNavy from "../../../assets/icons/icon-calendar-navy.svg";
+import CalendarPink from "../../../assets/icons/icon-calendar-pink.svg";
+import Phone from "../../../assets/icons/icon-phone.svg";
+import Pin from "../../../assets/icons/icon-pin.svg";
+import brandLogo from "../../../assets/images/brand-logo.png";
+import desktopArtwork from "../../../assets/images/hero-desktop.png";
+import mobileArtwork from "../../../assets/images/hero-mobile.png";
+import { clinic, shortAddress } from "../../../data/clinic";
+import { appointmentPath } from "../../../data/navigation";
+
+const [wide, compact] = await Promise.all([
+  getImage({
+    src: desktopArtwork,
+    width: 1728,
+    widths: [960, 1280, 1728, 2304, 2880],
+    format: "webp",
+    quality: 82,
+  }),
+  getImage({
+    src: mobileArtwork,
+    width: 480,
+    widths: [480, 640, 800, mobileArtwork.width],
+    format: "webp",
+    quality: 86,
+  }),
+]);
+---
+
+<section class="hero" aria-labelledby="home-heading">
+  <div class="artwork" aria-hidden="true">
+    <picture>
+      <source
+        media="(min-width: 40rem)"
+        srcset={wide.srcSet.attribute}
+        sizes="(max-width: 60rem) 960px, 100vw"
+        width={wide.attributes.width}
+        height={wide.attributes.height}
+      />
+      <img
+        class="hero-image"
+        src={compact.src}
+        srcset={compact.srcSet.attribute}
+        sizes="100vw"
+        width={compact.attributes.width}
+        height={compact.attributes.height}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+      />
+    </picture>
+    <Image
+      class="storefront-mark"
+      src={brandLogo}
+      width={120}
+      widths={[120, 240]}
+      sizes="(max-width: 393px) 60px, 100px"
+      alt=""
+      format="webp"
+    />
+  </div>
+
+  <div class="content-container hero-content">
+    <h1 id="home-heading">
+      <span>Welcome to</span> <span class="emphasis">Flint Hills</span>{" "}
+      <span>Dental PA</span>
+    </h1>
+    <p class="location">
+      <span>Full-Service Dentist</span>
+      <span>Saint Marys, Kansas</span>
+    </p>
+    <a class="appointment" href={appointmentPath}>
+      <CalendarNavy
+        class="calendar-compact"
+        aria-hidden="true"
+        focusable="false"
+      />
+      <CalendarPink
+        class="calendar-wide"
+        aria-hidden="true"
+        focusable="false"
+      />
+      <span>Book an appointment</span>
+    </a>
+    <p class="slogan">
+      <span>Healthy Smiles.</span>
+      <span>A Brighter Tomorrow.</span>
+    </p>
+    <div class="contact">
+      <p class="contact-title">Visit & Contact</p>
+      <address>
+        <span class="contact-detail">
+          <Pin aria-hidden="true" focusable="false" />
+          <span>{shortAddress}</span>
+        </span>
+        <span class="contact-detail">
+          <Phone aria-hidden="true" focusable="false" />
+          <a href={clinic.phone.href}>{clinic.phone.label}</a>
+        </span>
+      </address>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: start;
+    min-block-size: clamp(35.5rem, 177.68vw, 45rem);
+    background: linear-gradient(
+      90deg,
+      var(--color-surface),
+      var(--color-surface-cool)
+    );
+  }
+
+  .artwork {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  picture {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: block;
+    aspect-ratio: 941 / 1672;
+  }
+
+  .hero-image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .storefront-mark {
+    position: absolute;
+    inset-inline-start: 12.35%;
+    inset-block-end: min(27.1vw, 10.8rem);
+    inline-size: 15.27%;
+    opacity: 0.2;
+    transform: rotate(3.26deg);
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "location" "appointment" "slogan";
+    justify-items: start;
+    padding-block: 3.75rem 3rem;
+  }
+
+  h1 {
+    grid-area: heading;
+    margin: 0;
+    font-size: var(--font-size-hero-compact);
+    line-height: var(--line-height-heading-tight);
+    overflow-wrap: anywhere;
+  }
+
+  h1 span,
+  .slogan span {
+    display: block;
+  }
+
+  .emphasis {
+    color: var(--color-accent-text);
+  }
+
+  .location {
+    position: relative;
+    grid-area: location;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3125rem;
+    margin: var(--space-stack-gap) 0 0;
+    padding-block-start: calc(var(--space-stack-gap) + var(--border-default));
+    font-size: var(--font-size-body-compact);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .location::before {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: 3.125rem;
+    border-block-start: var(--border-default) solid var(--color-accent);
+    content: "";
+  }
+
+  .appointment {
+    grid-area: appointment;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-stack-gap);
+    max-inline-size: 100%;
+    min-block-size: 2.375rem;
+    margin-block-start: var(--space-section-inset-compact);
+    padding: 0.5rem 1rem;
+    border: var(--border-fine) solid var(--color-control-border);
+    border-radius: var(--radius-control-compact);
+    background: linear-gradient(
+      90deg,
+      rgb(216 223 238 / 85%),
+      var(--color-surface) 85%
+    );
+    font: 600 var(--font-size-body-compact) / 1.2 var(--font-serif-control);
+    letter-spacing: normal;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: border-color var(--motion-duration-fast)
+      var(--motion-easing-standard);
+  }
+
+  .appointment:hover {
+    border-color: currentColor;
+  }
+
+  .appointment svg {
+    flex: none;
+    inline-size: 0.8125rem;
+    block-size: auto;
+  }
+
+  .calendar-wide,
+  .contact {
+    display: none;
+  }
+
+  .slogan {
+    grid-area: slogan;
+    display: grid;
+    gap: 0.3125rem;
+    margin: var(--space-section-inset-compact) 0 0;
+    color: var(--color-text-muted-on-cool);
+    font: italic 600 var(--font-size-body-compact) / 1.2
+      var(--font-serif-support);
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 22rem) {
+    h1 {
+      font-size: 2.625rem;
+    }
+  }
+
+  @media (min-width: 28rem) and (max-width: 39.999rem) {
+    .artwork::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(var(--color-surface), transparent 80%);
+      content: "";
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .hero {
+      min-block-size: clamp(36rem, 54.52vw, 58.875rem);
+    }
+
+    picture {
+      inset: 0;
+      aspect-ratio: auto;
+    }
+
+    .storefront-mark {
+      display: none;
+    }
+
+    .artwork::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        var(--color-surface) 12%,
+        rgb(249 242 239 / 90%) 37%,
+        transparent 76%
+      );
+      content: "";
+    }
+
+    .hero-content {
+      grid-template-areas: "heading" "location" "slogan" "appointment";
+      padding-block-start: 3rem;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 1.7rem + 4vw, 5rem);
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .hero-content {
+      grid-template-areas: "heading" "location" "slogan" "appointment" "contact";
+      padding-block-end: clamp(3rem, 5.79vw, 6.25rem);
+    }
+
+    h1 {
+      font-size: clamp(4.5rem, 1.75rem + 4.75vw, var(--font-size-hero-wide));
+    }
+
+    .location {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.3125rem 1.25rem;
+      margin-block-start: 0.9375rem;
+      padding-block-start: 0.9375rem;
+      font-size: 1.25rem;
+    }
+
+    .location span + span,
+    .contact-detail + .contact-detail {
+      padding-inline-start: 1.25rem;
+      border-inline-start: var(--border-default) solid var(--color-accent);
+    }
+
+    .slogan {
+      gap: 0.625rem;
+      margin-block-start: clamp(1.75rem, 2.6vw, 2.8125rem);
+      font-size: 1.75rem;
+    }
+
+    .appointment {
+      inline-size: 25.5625rem;
+      min-block-size: 5.0625rem;
+      margin-block-start: clamp(3rem, 7.18vw, 7.75rem);
+      border-width: var(--border-default);
+      border-color: var(--color-accent);
+      border-radius: var(--radius-card);
+      background: var(--color-action-fill);
+      color: var(--color-on-action-pink);
+      font-size: var(--font-size-body-wide);
+    }
+
+    .appointment svg {
+      inline-size: 1.4375rem;
+    }
+
+    .calendar-compact {
+      display: none;
+    }
+
+    .calendar-wide {
+      display: block;
+    }
+
+    .contact {
+      grid-area: contact;
+      display: block;
+      margin-block-start: var(--space-control-gap);
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .contact-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-control-gap);
+      margin: 0 0 var(--space-control-gap);
+      font-weight: 200;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .contact-title::after {
+      inline-size: 7.0625rem;
+      border-block-start: var(--border-default) solid var(--color-accent);
+      content: "";
+    }
+
+    address,
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem var(--space-control-gap);
+      font-style: normal;
+    }
+
+    address {
+      flex-wrap: wrap;
+      column-gap: 1.625rem;
+    }
+
+    .contact-detail svg {
+      flex: none;
+      color: var(--color-accent-text);
+    }
+
+    .contact-detail svg :global(path) {
+      fill: currentColor;
+    }
+  }
+
+  @media (min-width: 90rem) {
+    .artwork::after {
+      content: none;
+    }
+  }
+</style>

@@ -1,0 +1,254 @@
+---
+import { Image } from "astro:assets";
+import Arrow from "../../../assets/icons/icon-arrow-coral.svg";
+import practiceArtwork from "../../../assets/images/home-practice.png";
+import { familyDentistry } from "../../../data/home";
+import { aboutPath } from "../../../data/navigation";
+import PracticeMetrics from "./PracticeMetrics.astro";
+---
+
+<section class="content-container" aria-labelledby="practice-heading">
+  <div class="introduction">
+    <p class="eyebrow">About Us</p>
+    <div class="intro-layout">
+      <h2 id="practice-heading">
+        <span>Welcome to</span>{" "}
+        <span>
+          our <em>practice!</em>
+        </span>
+      </h2>
+      <div class="practice-artwork">
+        <Image
+          src={practiceArtwork}
+          alt="Models of a tooth and a dental implant beside a dental mirror"
+          width={850}
+          widths={[416, 640, 850, 1280, 1672]}
+          sizes="(min-width: 108rem) 850px, (min-width: 48rem) 50vw, calc(110vw - 30px)"
+          format="webp"
+        />
+      </div>
+      <div class="copy">
+        <p>
+          We are passionate about providing high-quality, personalized dental
+          care to the people of small-town Kansas.
+        </p>
+        <p>
+          Our team is committed to making sure that each and every one of our
+          patients receives the individualized attention they deserve, while
+          also utilizing cutting-edge technology and techniques in order to
+          deliver superior dental work. We understand how important a healthy
+          smile is and strive to make sure that everyone who walks through our
+          doors leaves with one.
+        </p>
+        <a class="learn-more" href={aboutPath}>
+          <span>Know more</span>
+          <Arrow aria-hidden="true" focusable="false" />
+        </a>
+        <p class="family-note">
+          {familyDentistry.title} · {familyDentistry.detail}
+        </p>
+      </div>
+    </div>
+  </div>
+  <PracticeMetrics />
+</section>
+
+<style>
+  .introduction {
+    padding-block: var(--space-section-inset-compact) var(--space-stack-gap);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-control-gap);
+    margin: 0 0 var(--space-control-gap);
+    font-size: var(--font-size-body-compact);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::after {
+    flex-grow: 1;
+    border-block-start: var(--border-default) solid var(--color-accent);
+    content: "";
+  }
+
+  .intro-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "image" "copy";
+    gap: var(--space-control-gap);
+  }
+
+  h2 {
+    grid-area: title;
+    margin: 0;
+    font-size: var(--font-size-section-compact);
+    line-height: var(--line-height-heading-tight);
+  }
+
+  h2 span {
+    display: block;
+  }
+
+  h2 em {
+    color: var(--color-accent-text);
+    font-style: normal;
+  }
+
+  .practice-artwork {
+    position: relative;
+    grid-area: image;
+    aspect-ratio: 686 / 263;
+    overflow: clip;
+    border: var(--border-fine) solid var(--color-accent);
+    border-radius: 1rem;
+  }
+
+  .practice-artwork img {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 50%;
+    inline-size: 123%;
+    max-inline-size: none;
+    transform: translateY(-55%);
+  }
+
+  .copy {
+    grid-area: copy;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    font-size: var(--font-size-body-compact);
+    line-height: 1.21;
+    text-align: justify;
+  }
+
+  .copy p {
+    margin: 0;
+  }
+
+  .learn-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-control-gap);
+    min-block-size: 2.4375rem;
+    margin-block-start: 0.3125rem;
+    padding: 0.5rem 1rem;
+    border: var(--border-fine) solid var(--color-control-border);
+    border-radius: var(--radius-control-compact);
+    background: var(--color-text);
+    color: var(--color-on-action);
+    font: 600 var(--font-size-body-compact) / 1.2 var(--font-serif-control);
+    letter-spacing: normal;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: border-color var(--motion-duration-fast)
+      var(--motion-easing-standard);
+  }
+
+  .learn-more:hover {
+    border-color: var(--color-on-action-pink);
+  }
+
+  .learn-more svg {
+    flex: none;
+    inline-size: 1.125rem;
+    block-size: auto;
+    color: var(--color-on-action);
+  }
+
+  .learn-more svg :global(path) {
+    fill: currentColor;
+  }
+
+  .family-note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-compact);
+    line-height: 1.2;
+    text-align: start;
+  }
+
+  @media (max-width: 22rem) {
+    .copy {
+      text-align: start;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .introduction {
+      padding-block: clamp(3.125rem, 5.79vw, 6.25rem);
+    }
+
+    .eyebrow {
+      margin-block-end: clamp(1.5rem, 2.78vw, 3rem);
+      font-size: clamp(1rem, 1.39vw, 1.5rem);
+    }
+
+    .eyebrow::after {
+      flex-grow: 0;
+      inline-size: 7.0625rem;
+    }
+
+    .intro-layout {
+      grid-template-columns: minmax(0, 686fr) minmax(0, 700fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "title copy" "image copy";
+      align-items: end;
+      gap: clamp(1.5rem, 2.89vw, 3.125rem) clamp(2rem, 8.22vw, 8.875rem);
+    }
+
+    h2 {
+      font-size: clamp(2.25rem, 3.71vw, var(--font-size-section-wide));
+    }
+
+    .practice-artwork {
+      align-self: start;
+      border: 0;
+    }
+
+    .copy {
+      align-self: stretch;
+      align-items: start;
+      gap: clamp(1rem, 1.74vw, 1.875rem);
+      padding-block-start: 0.375rem;
+      font-size: clamp(1.125rem, 1.39vw, var(--font-size-body-wide));
+      line-height: 1.21;
+      text-align: start;
+    }
+
+    .copy p:first-child {
+      max-inline-size: 38.5rem;
+    }
+
+    .learn-more {
+      min-block-size: clamp(2.4375rem, 3.53vw, 3.8125rem);
+      margin-block-start: auto;
+      padding-inline: 1.25rem;
+      border-width: var(--border-default);
+      border-radius: var(--radius-control);
+      font-size: clamp(1rem, 1.16vw, 1.25rem);
+      column-gap: 1.5625rem;
+    }
+
+    .learn-more svg {
+      inline-size: 1.3125rem;
+      color: var(--color-on-action-pink);
+    }
+
+    .family-note {
+      margin-block-start: 0;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .family-note {
+      display: none;
+    }
+  }
+</style>

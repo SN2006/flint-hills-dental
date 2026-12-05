@@ -1,0 +1,108 @@
+---
+import { practiceMetrics } from "../../../data/home";
+---
+
+<dl class="metrics" aria-label="Practice metrics">
+  {practiceMetrics.map(({ label, value, description }) => (
+    <div class="metric">
+      <dt>{label}</dt>
+      <dd>
+        <strong>{value}</strong>
+        <p>{description}</p>
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-block: var(--border-default) solid var(--color-accent);
+    color: #000;
+  }
+
+  .metric {
+    padding-block: 0.875rem;
+  }
+
+  .metric:nth-child(n + 3) {
+    border-block-start: var(--border-default) solid var(--color-accent);
+  }
+
+  .metric:nth-child(odd) {
+    padding-inline-end: 0.625rem;
+  }
+
+  .metric:nth-child(even) {
+    padding-inline-start: 0.625rem;
+    border-inline-start: var(--border-default) solid var(--color-accent);
+  }
+
+  dt {
+    color: var(--color-accent-text);
+    font-size: var(--font-size-body-compact);
+    line-height: 1.2;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  strong {
+    display: block;
+    margin-block: 0.5rem;
+    font-size: var(--font-size-section-compact);
+    font-weight: 400;
+    line-height: 1.07;
+  }
+
+  p {
+    max-inline-size: 17.625rem;
+    margin: 0;
+    font-size: 0.84375rem;
+    font-weight: 300;
+    line-height: 1.19;
+  }
+
+  @media (min-width: 62rem) {
+    .metrics {
+      grid-template-columns:
+        minmax(0, 370fr) repeat(2, minmax(0, 410fr))
+        minmax(0, 338fr);
+      padding-block: clamp(2.5rem, 4.63vw, 5rem);
+    }
+
+    .metric:nth-child(n) {
+      padding-block: 0;
+      padding-inline-end: clamp(1rem, 3.8vw, 5.5rem);
+      border-block-start: 0;
+    }
+
+    .metric + .metric {
+      padding-inline-start: clamp(1rem, 2.26vw, 2.4375rem);
+      border-inline-start: var(--border-default) solid var(--color-accent);
+    }
+
+    .metric:last-child {
+      padding-inline-end: 0;
+    }
+
+    dt {
+      font-size: clamp(1.125rem, 1.39vw, 1.5rem);
+    }
+
+    strong {
+      margin-block: 0.75rem 1rem;
+      font-size: clamp(2.5rem, 3.71vw, var(--font-size-section-wide));
+      font-weight: 300;
+    }
+
+    p {
+      font-size: clamp(1rem, 1.16vw, 1.25rem);
+      line-height: 1.2;
+      text-align: justify;
+    }
+  }
+</style>

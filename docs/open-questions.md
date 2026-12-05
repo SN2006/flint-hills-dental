@@ -25,6 +25,8 @@ Plan for static downloads without patient uploads, static map artwork with an ex
 | Q7 · **IMPORTANT** | Approve a 404 treatment and unavailable-resource handling. Determine whether a privacy notice, emergency contact guidance, or other supporting content is needed. Confirm production verification and incident ownership. | Clinic operations, design, and project owners. Applies before release. |
 | Q8 · **RELEASE GATE** | Confirm hosting, the production domain and ownership, and support for static delivery and server-side request handling. Review any hosting implications for the approved production data flow. | Project owner and clinic privacy decision owner as applicable. Architecture planning can evaluate options. Final approval gates live hosting and deployment. |
 
+- **Phase 4.1 provisional content.** The Home introduction uses `/about-us/` for “Know more” and the Hero uses `/contact-us/` for the appointment CTA. Confirm those destinations under Q5. Confirm the family dentistry age detail and all four practice metrics under Q4. Publication approval for the new Home artwork and icons remains under Q6. [Home assets](asset-inventory.md#phase-41-local-application-assets)
+
 ## Remaining design evidence
 
 - **Q1 · Design coverage.** Full local references now cover all five pages at both reference widths, plus the open menu. Some crops, typography and effects still lack exact node-level evidence. Developer-designed responsive or state treatments and accessible contrast variants are authorized where needed. [Design system](design-system.md)

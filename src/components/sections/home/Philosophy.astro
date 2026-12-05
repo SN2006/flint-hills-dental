@@ -1,0 +1,185 @@
+---
+import { Image } from "astro:assets";
+import philosophyArtwork from "../../../assets/images/home-philosophy.png";
+---
+
+<section
+  class="content-container philosophy"
+  aria-labelledby="philosophy-heading"
+>
+  <h2 id="philosophy-heading">
+    Why do we do <em>dentistry</em>?
+  </h2>
+  <Image
+    src={philosophyArtwork}
+    alt="A gloved hand rinsing a clear dental aligner under running water"
+    width={720}
+    widths={[360, 540, 720, philosophyArtwork.width]}
+    sizes="(min-width: 108rem) 533px, (min-width: 64rem) 32vw, (min-width: 48rem) 44vw, calc(90vw - 19px)"
+    format="webp"
+  />
+  <div class="copy">
+    <p>
+      We at Flint Hills Dental understand the importance of having a healthy and
+      beautiful smile.
+    </p>
+    <p>
+      We strive to provide our patients with quality dental care that meets
+      their individual needs. Our team is passionate about providing
+      personalized, compassionate service, and we are committed to investing in
+      the latest and greatest dental technologies and employing highly skilled
+      staff.
+    </p>
+  </div>
+  <p class="made-for-smiles">made for smiles</p>
+  <p class="made-for-you">made for you</p>
+</section>
+
+<style>
+  .philosophy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "image" "copy" "made-for-smiles";
+    gap: var(--space-control-gap);
+    padding-block: 3.125rem;
+  }
+
+  h2 {
+    grid-area: title;
+    margin: 0;
+    font-size: var(--font-size-section-compact);
+    line-height: var(--line-height-heading-tight);
+  }
+
+  em {
+    color: var(--color-accent-text);
+    font-style: normal;
+  }
+
+  img {
+    grid-area: image;
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 333 / 281;
+    border-radius: 1rem;
+    object-fit: cover;
+    object-position: center 58%;
+  }
+
+  .copy {
+    grid-area: copy;
+    font-size: var(--font-size-body-compact);
+    line-height: 1.21;
+    text-align: justify;
+  }
+
+  .copy p {
+    margin: 0;
+  }
+
+  .copy p + p {
+    margin-block-start: 1.125rem;
+  }
+
+  .made-for-smiles,
+  .made-for-you {
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  .made-for-smiles {
+    grid-area: made-for-smiles;
+    display: flex;
+    margin-block-start: 0.25rem;
+    margin-inline-start: calc(-1 * var(--content-gutter));
+  }
+
+  .made-for-you {
+    grid-area: made-for-you;
+    display: none;
+  }
+
+  .made-for-smiles::before,
+  .made-for-you::after {
+    flex-grow: 1;
+    border-block-start: var(--border-default) solid var(--color-accent);
+    content: "";
+  }
+
+  @media (max-width: 22rem) {
+    .copy {
+      text-align: start;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .philosophy {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "title title" "image copy" "made-for-smiles made-for-smiles";
+      column-gap: 2rem;
+    }
+
+    h2 {
+      font-size: clamp(2.5rem, 3.71vw, var(--font-size-section-wide));
+    }
+
+    .copy {
+      font-size: clamp(1.125rem, 1.39vw, var(--font-size-body-wide));
+      line-height: 1.21;
+      text-align: start;
+    }
+
+    .made-for-smiles {
+      margin-inline-start: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .philosophy {
+      grid-template-columns: minmax(0, 409fr) minmax(0, 533fr) minmax(0, 497fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "title image made-for-smiles" "made-for-you image copy";
+      column-gap: clamp(1.25rem, 2.57vw, 2.78125rem);
+      align-items: start;
+      padding-block-start: clamp(3.125rem, 5.79vw, 6.25rem);
+    }
+
+    img {
+      aspect-ratio: 3 / 4;
+      border-radius: 0;
+    }
+
+    .copy,
+    .made-for-you {
+      align-self: end;
+    }
+
+    .copy p + p {
+      margin-block-start: clamp(1.125rem, 1.74vw, 1.875rem);
+    }
+
+    .made-for-smiles,
+    .made-for-you {
+      gap: var(--space-control-gap);
+      font-size: clamp(1rem, 1.16vw, 1.25rem);
+    }
+
+    .made-for-smiles {
+      margin-block-start: 0;
+    }
+
+    .made-for-you {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 90rem) {
+    .copy {
+      text-align: justify;
+    }
+  }
+</style>
