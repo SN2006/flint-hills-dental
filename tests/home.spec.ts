@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, isClinicMapRequest, test } from "./map-fixture";
 
 test("Home headings, metrics, and keyboard CTA destinations", async ({
   page,
@@ -77,7 +77,11 @@ for (const { width, artwork } of [
     page.on("requestfailed", (request) => errors.push(request.url()));
     page.on("request", (request) => {
       const url = new URL(request.url());
-      if (url.origin !== new URL(baseURL!).origin) errors.push(url.href);
+      if (
+        url.origin !== new URL(baseURL!).origin &&
+        !isClinicMapRequest(request)
+      )
+        errors.push(url.href);
       if (/\/_astro\/hero-(desktop|mobile)\./.test(url.pathname)) {
         heroRequests.push(url.pathname);
       }

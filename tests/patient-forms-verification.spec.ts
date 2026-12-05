@@ -1,8 +1,9 @@
-﻿import { expect, test } from "@playwright/test";
+import { expect, isClinicMapRequest, test } from "./map-fixture";
 
 for (const width of [393, 1728]) {
   test(`Patient Forms accessibility and browser health at ${width}px`, async ({
     page,
+    baseURL,
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -12,7 +13,10 @@ for (const width of [393, 1728]) {
       if (message.type() === "error") issues.push(`console: ${message.text()}`);
     });
     page.on("request", (request) => {
-      if (new URL(request.url()).origin !== "http://127.0.0.1:4321")
+      if (
+        new URL(request.url()).origin !== new URL(baseURL!).origin &&
+        !isClinicMapRequest(request)
+      )
         issues.push(`external: ${request.url()}`);
     });
     page.on("requestfailed", (request) =>

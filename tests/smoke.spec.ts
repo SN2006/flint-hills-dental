@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, isClinicMapRequest, test } from "./map-fixture";
 
 const routes = [
   { path: "/", title: "Home", heading: "Welcome to Flint Hills Dental PA" },
@@ -88,6 +88,10 @@ test("public links resolve to site targets, safe external destinations or clinic
   await page.route(
     (url) => url.origin !== origin,
     async (route) => {
+      if (isClinicMapRequest(route.request())) {
+        await route.fallback();
+        return;
+      }
       externalRequests.push(route.request().url());
       await route.abort();
     },
@@ -96,6 +100,7 @@ test("public links resolve to site targets, safe external destinations or clinic
   for (const { path } of routes) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
+    await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
     pages.push([
       path,
       await page.evaluate(() => ({

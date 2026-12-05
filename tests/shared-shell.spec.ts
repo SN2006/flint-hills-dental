@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, isClinicMapRequest, test } from "./map-fixture";
 
 const routes = [
   "/",
@@ -39,8 +39,6 @@ test("shared desktop contact links, brand links and favicon resolve", async ({
     .getByRole("link", { name: "Flint Hills Dental PA home" })
     .click();
   await expect(page).toHaveURL("/");
-  await footer.getByRole("link", { name: "Visit & Contact" }).click();
-  await expect(page).toHaveURL("/contact-us/");
   await footer
     .getByRole("link", { name: "Flint Hills Dental PA home" })
     .click();
@@ -160,7 +158,7 @@ test("mobile Info Bar cycles on request and shares selection with the menu", asy
   await expect(currentDetail).toContainText("104 S. Desmet Ln");
 });
 
-test("shared shell reflows and uses only healthy local resources", async ({
+test("shared shell reflows with healthy site resources and the map frame", async ({
   page,
   baseURL,
 }) => {
@@ -185,7 +183,11 @@ test("shared shell reflows and uses only healthy local resources", async ({
   page.on("response", (response) => {
     if (!response.ok() && response.status() !== 304)
       errors.push(response.url());
-    if (new URL(response.url()).origin !== origin) errors.push(response.url());
+    if (
+      new URL(response.url()).origin !== origin &&
+      !isClinicMapRequest(response.request())
+    )
+      errors.push(response.url());
   });
 
   for (const width of [320, 393, 768, 1024, 1152, 1728]) {

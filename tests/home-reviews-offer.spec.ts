@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./map-fixture";
 
 test("review links have evidenced destinations and follow keyboard order", async ({
   page,

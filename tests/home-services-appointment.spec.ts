@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, isClinicMapRequest, test } from "./map-fixture";
 
 test("the public preview has no appointment endpoint", async ({ request }) => {
   const path = "/api/appointment-requests";
@@ -81,7 +81,8 @@ for (const width of [393, 1728]) {
     page.on("requestfailed", (request) => errors.push(request.url()));
     page.on("request", (request) => {
       const url = new URL(request.url());
-      if (url.origin !== origin) errors.push(url.href);
+      if (url.origin !== origin && !isClinicMapRequest(request))
+        errors.push(url.href);
       if (request.resourceType() === "image") requests.push(url.pathname);
     });
     page.on("response", (response) => {
@@ -90,6 +91,7 @@ for (const width of [393, 1728]) {
     });
 
     await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     expect(requests.some((path) => path.includes("/home-appointment."))).toBe(
       false,

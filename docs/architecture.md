@@ -2,7 +2,7 @@
 
 ## Development scope
 
-Build the five public pages in [the approved MVP scope](requirements.md#approved-mvp-development-scope). Developers maintain the content, including static reviews and testimonials. The appointment form requests clinic follow-up. Development and CI exercise it with synthetic data and mocked delivery. Static document downloads, static map artwork, and direct review and social links remain proposed defaults pending content approval. Clinic facts, design evidence, hosting, and live intake approvals are tracked in [open questions](open-questions.md).
+Build the five public pages in [the approved MVP scope](requirements.md#approved-mvp-development-scope). Developers maintain the content, including static reviews and testimonials. The appointment form requests clinic follow-up. Development and CI exercise it with synthetic data and mocked delivery. The owner authorized an interactive Google Maps embed in the shared footer. Clinic facts, design evidence, hosting, and live intake approvals are tracked in [open questions](open-questions.md).
 
 ## Stack and version selection
 
@@ -101,6 +101,18 @@ The mock endpoint uses `invalid_json`, `origin_not_allowed`, `method_not_allowed
 Keep the route responsible for HTTP handling. Pass the validated request and server-side recipient to a single mock sender function. The mock resolves in memory with no outbound calls, storage, queue, or email SDK. A test can substitute a sender that records one synthetic call in memory or fails deterministically. Keep the development recipient `slavanedelev@gmail.com` in server-only configuration and require valid mock configuration at runtime. An absent or invalid profile cannot enable intake. Verify the production artifact rejects submissions and presents no mock success path even if mock environment values are present.
 
 Enforce a trusted origin, bounded body size and a request timeout, and keep CORS disabled. Verify the adapter translates these controls into safe responses. Before opening a live endpoint, require host-level rate and burst limits and validate restricted access, denial behavior and retry handling. Log only allowlisted operational metadata such as an opaque request ID, result code and duration. Keep submitted values out of logs, URLs, analytics, traces and diagnostics. Configure host request logging and error reporting accordingly. Q2 gates the production recipient and provider, privacy and handling workflow, authorized access, message guidance, feedback copy, and retention and deletion. Q8 gates the host and its role in the data flow.
+
+## Footer map privacy and security
+
+The shared footer renders the keyless iframe copied from Google Maps’ Share → Embed a map for Flint Hills Dental P.A., 104 S. Desmet Ln, Saint Marys, Kansas 66536. The separate directions link uses a Google Maps URL built from the public clinic name and address. The iframe has no delegated feature permissions and sends no parent-page referrer. The external link also suppresses the referrer. Both appointment profiles render the same static map URL. The public appointment preview remains inert, and the mock sends synthetic appointment submissions only to its existing loopback endpoint. [Google Maps sharing](https://support.google.com/maps/answer/7101463) · [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started)
+
+The browser can contact `https://www.google.com/maps/embed` as the footer approaches the viewport. The frame can request Google-hosted map scripts, imagery, fonts and service endpoints. Google can receive the visitor's IP address, browser information and actions inside Maps. Google may also read or set cookies subject to browser settings. Directions opens Google Maps, where visitors can supply their starting point. Browser-native lazy loading can begin before the map is visible and may be ignored when JavaScript is disabled. Preserve Google’s in-frame attribution and review the public privacy notice and applicable consent expectations for this third-party integration before release. [Google’s use of information from sites that use its services](https://policies.google.com/technologies/partner-sites)
+
+Live Chrome captures observed requests from the map frame to `www.google.com`, `maps.gstatic.com`, `maps.googleapis.com`, `fonts.googleapis.com` and `fonts.gstatic.com`. This is an observed set for the verification session. Google can change its resource hosts or behavior by browser and region.
+
+For Phase 8.2, allow `https://www.google.com/maps/embed` in the parent page’s CSP `frame-src` for layouts that show the map. Validate that narrow path with the deployed policy and test any provider redirects before widening it. The provider frame loads its own subresources under its own policy. The site does not need Google origins in the parent’s `script-src`, `connect-src`, `img-src` or `font-src` for this integration. Keep the separate protected appointment design preview free of third-party collection under its existing preview policy.
+
+The Playwright suites recognize only the exact clinic embed URL as a child-frame GET navigation and fulfill that request locally. Other external traffic remains subject to each suite’s network assertions. Live Google availability and provider controls are verified separately.
 
 ## Hosting and project conventions
 

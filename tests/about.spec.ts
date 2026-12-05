@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, isClinicMapRequest, test } from "./map-fixture";
 
 const profiles = [
   ["Dr. Antoinette Cancelada", "D.D.S, CEO"],
@@ -84,7 +84,10 @@ test("About Us reflows and preserves the public appointment boundary and keyboar
       errors.push(`${response.status()} ${response.url()}`);
   });
   page.on("request", (request) => {
-    if (new URL(request.url()).origin !== new URL(baseURL!).origin)
+    if (
+      new URL(request.url()).origin !== new URL(baseURL!).origin &&
+      !isClinicMapRequest(request)
+    )
       errors.push(request.url());
   });
   await page.emulateMedia({ reducedMotion: "reduce" });

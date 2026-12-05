@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./map-fixture";
 
 test("the Hero enters in order and service cards reveal once", async ({
   page,

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, isClinicMapRequest, test } from "./map-fixture";
 
 const sectionHeadings = {
   "preventive-dentistry": "Preventative Care",
@@ -74,7 +74,10 @@ for (const width of [393, 768, 1024, 1728]) {
     });
     page.on("requestfailed", (request) => errors.push(request.url()));
     page.on("request", (request) => {
-      if (new URL(request.url()).origin !== new URL(baseURL!).origin)
+      if (
+        new URL(request.url()).origin !== new URL(baseURL!).origin &&
+        !isClinicMapRequest(request)
+      )
         errors.push(request.url());
     });
     page.on("response", (response) => {

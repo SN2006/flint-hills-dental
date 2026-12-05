@@ -55,8 +55,8 @@ Implement the approved development scope using [the architecture](architecture.m
 
 ## 7. Approved documents and external links
 
-- **Scope and dependencies.** With relevant page work and approvals, publish the accessible versioned downloads and handoff instructions, approved map artwork, and approved clinic, review and social destinations. Use Playwright with manual PDF and destination checks.
-- **Deliverables.** Document manifest integrated with page data, accessible download labels, static map plus directions link, and verified destinations with approved fallback handling.
+- **Scope and dependencies.** With relevant page work and approvals, publish the accessible versioned downloads and handoff instructions and approved clinic, review and social destinations. Use Playwright with manual PDF and destination checks.
+- **Deliverables.** Document manifest integrated with page data, accessible download labels, and verified destinations with approved fallback handling. The shared footer map is covered by Phase 8.1.1.
 - **Acceptance and verification.** Open each exact file, confirm its version, accessibility and availability, and verify instructions with the clinic document owner. Check links and exercise unavailable-resource handling with clinic contact information still usable.
 - **Blockers and independent work.** Q3 gates document publication. Q4–Q7 gate facts, destinations, permissions and fallback copy. The manifest structure and link checks can be prepared independently of final assets.
 
@@ -67,11 +67,16 @@ Implement the approved development scope using [the architecture](architecture.m
 - **Deliverables.** Shared motion tokens and one-time content entrances for all five pages. Refine the Home Hero, photography, service cards, staff profiles, compact menu and Info Bar, appointment feedback, review links, offer link and available documents.
 - **Acceptance and verification.** Preserve layouts and both appointment profiles. Verify motion in Chromium at desktop and mobile widths, plus keyboard focus, native fragments, reduced motion, JavaScript-disabled access, 200% text resizing and layout stability. Run both builds and existing checks, extend focused browser coverage, and capture before-and-after and in-motion evidence. [Motion conventions](design-system.md#phase-81-motion-conventions)
 
+### Phase 8.1.1 — Footer Map Integration
+
+- **Deliverables.** Replace the provisional panel with the owner-authorized keyless Google Maps sharing iframe. Use the verified clinic listing, preserve the responsive map slot and provide a visible external directions link based on centralized clinic data. Record Google requests, privacy implications and the Phase 8.2 CSP requirement. [Map privacy and security](architecture.md#footer-map-privacy-and-security)
+- **Acceptance and verification.** Compare the footer at 1728px and 393px and check intermediate widths. Run deterministic tests for both profiles, request isolation, keyboard focus, lazy loading, stable geometry and fallback with the embed blocked or scripts disabled. Verify the provider controls and destination in a separate live browser check. Record evidence under `output/playwright/phase-8.1.1/`.
+
 ### Phase 8.2 — Production Hardening
 
 - **Scope and dependencies.** With candidate pages ready, close accessibility, SEO and performance gaps. Review dependencies, security headers, error and logging behavior, artifact isolation, preview indexability, and hosting readiness. Use production-readiness, Playwright/axe and focused Lighthouse checks.
 - **Deliverables.** Hardened static candidate, evidence for the public and preview boundaries, and a resolved checklist for applicable security, accessibility, SEO and reliability findings.
-- **Acceptance and verification.** Run the production build and PR-tier checks. Verify headers, preview access and noindex, canonical URLs, sitemap and structured data, internal links, absence of unhandled errors, and absence of the mock endpoint and submission UI from the public artifact. Use focused performance measurements on affected routes.
+- **Acceptance and verification.** Run the production build and PR-tier checks. Verify headers, preview access and noindex, canonical URLs, sitemap and structured data, internal links, absence of unhandled errors, and absence of the mock endpoint and submission UI from the public artifact. Verify the Google Maps frame against the deployed CSP and confirm the provider and privacy notice requirements before release. Use focused performance measurements on affected routes. [Map privacy and security](architecture.md#footer-map-privacy-and-security)
 - **Blockers and independent work.** Domain, TLS, redirects and host telemetry need Q8 evidence. Local build, security, accessibility and performance work can proceed. Live intake controls remain subject to Q2 and Q8.
 
 ## 9. Final verification and release preparation

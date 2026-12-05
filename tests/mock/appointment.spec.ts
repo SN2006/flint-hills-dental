@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, isClinicMapRequest, test } from "../map-fixture";
 
 const endpoint = "**/api/appointment-requests";
 const values = {
@@ -84,7 +85,10 @@ for (const path of ["/", "/contact-us/"]) {
     });
     const foreignRequests: string[] = [];
     page.on("request", (request) => {
-      if (new URL(request.url()).origin !== new URL(baseURL!).origin)
+      if (
+        new URL(request.url()).origin !== new URL(baseURL!).origin &&
+        !isClinicMapRequest(request)
+      )
         foreignRequests.push(request.url());
     });
     await page.route(endpoint, async (route) => {
@@ -174,10 +178,14 @@ for (const { route, prefix, label } of [
       const errors: string[] = [];
       page.on("pageerror", (error) => errors.push(error.message));
       page.on("request", (request) => {
-        if (new URL(request.url()).origin !== new URL(baseURL!).origin)
+        if (
+          new URL(request.url()).origin !== new URL(baseURL!).origin &&
+          !isClinicMapRequest(request)
+        )
           errors.push(request.url());
       });
       await page.setViewportSize({ width, height: 900 });
+      const mapRequest = page.waitForRequest(isClinicMapRequest);
       await page.goto(route);
       const appointment = page.getByRole("region", {
         name: "Schedule an Appointment or Request a Free Consultation",
@@ -190,6 +198,18 @@ for (const { route, prefix, label } of [
         form.getByRole("textbox", { name: "Your Name" }),
       ).toHaveAttribute("id", `${prefix}-name`);
       await fillSynthetic(page);
+
+      // Check the map request on the same page as the active appointment form.
+      const map = page.getByTitle(
+        "Google Maps location for Flint Hills Dental PA",
+      );
+      await map.scrollIntoViewIfNeeded();
+      const outgoing = await mapRequest;
+      expect(outgoing.postData()).toBeNull();
+      expect(await outgoing.headerValue("referer")).toBeNull();
+      for (const value of Object.values(values)) {
+        expect(decodeURIComponent(outgoing.url())).not.toContain(value);
+      }
 
       await form.getByRole("textbox", { name: "Message" }).focus();
       await page.keyboard.press("Tab");
