@@ -1,0 +1,15 @@
+.idea/
+node_modules/
+.npm-cache/
+/.node-runtime/
+.astro/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+npm-debug.log*
+playwright-report/
+test-results/
+output/
+/design-reference/

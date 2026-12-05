@@ -1,0 +1,6 @@
+.agents/
+.codex/
+.aws/
+docs/
+AGENTS.md
+package-lock.json

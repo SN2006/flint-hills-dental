@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about-us/", label: "About Us" },
+  { href: "/services/", label: "Services" },
+  { href: "/patient-forms/", label: "Patient Forms" },
+  { href: "/contact-us/", label: "Contact Us" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Flint Hills Dental</title>
+  </head>
+  <body>
+    <a href="#main-content">Skip to content</a>
+    <nav aria-label="Primary">
+      <ul>
+        {links.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={Astro.url.pathname === href ? "page" : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <main id="main-content" tabindex="-1">
+      <h1>{title}</h1>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+</style>

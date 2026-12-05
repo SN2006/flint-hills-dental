@@ -1,0 +1,43 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Verify npm version
+        run: if ((npm --version) -ne (node -p "require('./package.json').engines.npm")) { exit 1 }
+      - run: npm ci
+      - run: npm ls --all
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build
+      - run: npx playwright install chromium
+      - name: Run Chromium smoke tests
+        id: smoke
+        run: npm run test:e2e
+      - name: Upload Playwright failure diagnostics
+        if: failure() && steps.smoke.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-smoke-failure
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
