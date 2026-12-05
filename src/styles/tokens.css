@@ -1,0 +1,59 @@
+:root {
+  /* Observed palette. Keep coral for decorative accents. */
+  --color-text: #1a2b40;
+  --color-text-muted: #626f77;
+  --color-accent: #fc6b6e;
+  --color-surface: #f9f2ef;
+  --color-surface-cool: #e4e7ef;
+  --color-action-fill: #1e2d3f;
+  --color-on-action-pink: #ffb2b3;
+  --color-surface-review: #ffeee7;
+  --color-surface-offer: #fcece8;
+
+  /* Functional colors for the evidenced light and dark surfaces. */
+  --color-accent-text: #a83f45;
+  --color-text-muted-on-cool: #58656d;
+  --color-control-border: #bd4e55;
+  --color-on-action: var(--color-surface);
+  --color-focus-ring: var(--color-text);
+  --color-focus-halo: var(--color-surface);
+
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif-control: "Cormorant Garamond", Georgia, serif;
+  --font-serif-support: "Cormorant Infant", Georgia, serif;
+  --font-quote: "Radley", Georgia, serif;
+
+  /* Reference sizes. Components choose where to change size. */
+  --font-size-hero-compact: 3rem;
+  --font-size-hero-wide: 6.875rem;
+  --font-size-section-compact: 2.25rem;
+  --font-size-section-wide: 4rem;
+  --font-size-body-compact: 0.875rem;
+  --font-size-body-wide: 1.5rem;
+  --line-height-heading-tight: 0.99;
+  --letter-spacing-text: 0.01em;
+
+  --space-control-gap: 0.9375rem;
+  --space-stack-gap: 1.25rem;
+  --space-section-inset-compact: 1.5625rem;
+  --space-section-inset-wide: 3.125rem;
+
+  --border-fine: 0.5px;
+  --border-default: 1px;
+  --radius-control-compact: 0.4375rem;
+  --radius-card: 0.625rem;
+  --radius-control: 0.8125rem;
+
+  /* The gutter passes through both reference widths at a 16px root size. */
+  --content-gutter: clamp(1rem, 0.5871rem + 5.2434vw, 6.25rem);
+  --content-max: 95.5rem;
+
+  --motion-duration-fast: 150ms;
+  --motion-easing-standard: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+  }
+}

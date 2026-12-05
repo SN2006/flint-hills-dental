@@ -1,47 +1,168 @@
-# Design system discovery
+# Design system evidence
 
-The observations below come from Figma layer metadata for the frames listed in the [Figma map](figma-map.md). Dimensions and positions are measurements of particular layers. Design-token definitions and visual styles need targeted design context and screenshots.
+Phase 2.1 records visual evidence. Phase 2.3 implements the shared CSS foundation described below. The [approved Figma file](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental) governs design decisions. The [Figma map](figma-map.md) records the original discovery. Asset sources and approvals are tracked in the [asset inventory](asset-inventory.md).
 
-## Confirmed dimensions and patterns
+## Reference coverage
 
-| Pattern | Desktop reference | Mobile reference |
-|---|---|---|
-| Reference frame | 1728px across the observed desktop frames | 393px across the observed mobile page frames |
-| Content span | 1528px with 100px side insets in Home metrics `135:1565` and the photo band `135:1642` | 333px with 30px side insets in the Home intro `327:2206`, service group `345:2480`, and appointment content `345:2479` |
-| Header bars | Info bar 55px, navigation bar 120px on Home `135:1709`, `135:1697` | Info bar 25px, main bar 70px `424:6165`, `424:6162`. The 59px status bar is device chrome. |
-| Section spacing | Examples include 50px top inset in the Home services heading and 50px inner inset in the desktop senior offer `135:1606`, `371:2799` | Examples include 25px top inset in the Home service and review headings, and 20px gaps between service cards `341:2322`, `345:2483`, `345:2480` |
-| Buttons and links | Home hero CTA 409 × 81px and Services appointment CTA 326 × 61px `135:1514`, `272:1006` | Home hero CTA 231 × 38px, intro CTA 333 × 39px, and form submit 311 × 32px `312:1898`, `327:2243`, `345:2474`. These are visual bounds. Verify hit areas separately. |
-| Form geometry | Home form 789px wide, with 377px name and phone fields and full-width email and message rows `135:1630` | Home form frame 333px wide, with four 312px field rows stacked in sequence `345:2473` |
-| Icon sizing | Home info bar icons 25px, Home hero calendar 29px, review stars 50px `135:1713`, `135:1515`, `373:2812` | Hero calendar 15px, sample service arrow 24px, open-menu close icon 30px, review stars 32px `312:1895`, `341:2315`, `312:2100`, `345:2505` |
+Paths are relative to [design-reference/](../design-reference/). Each PDF is one page. PDF dimensions are MediaBox coordinates in points and match the 1728-wide frame geometry numerically where identified. The PDFs carry no raster export multiplier.
 
-The geometry suggests reusable content spans, dividers, section insets, and primary and secondary button treatments. Confirm where each pattern applies before assigning token names or values.
+| Local reference | Dimensions and scale | Frame match and coverage |
+| --- | --- | --- |
+| `desktop/Main.pdf` | 1728 × 7958 pt, 1:1 with desktop frame coordinates | Home `135:1494`. Header, hero, feature strip, services, form, photo band, review, offer and footer. |
+| `desktop/Main1300.pdf` | 1300 × 5986.921875 pt, 75.2315% of Main | Scaled Home composition. Separate Figma node ID unknown. |
+| `desktop/About Us.pdf` | 1728 × 8364 pt, 1:1 by width | About Us `180:497`. Practice intro, values, seven staff profiles, form and footer. |
+| `desktop/Out Services.pdf` | 1728 × 12758 pt, 1:1 by width | Services `263:925`. The filename says “Out Services.” The page heading and section order match the recorded Our Services frame. |
+| `desktop/Patient Forms.pdf` | 1728 × 1713 pt, 1:1 with current frame | Patient Forms `210:1102`. Intro, forms illustration, five controls, offer and footer. |
+| `desktop/Contact Us.pdf` | 1728 × 1378 pt, 1:1 by width | Contact Us `194:908`. Request and consultation copy, form, group photo and footer. |
+| `mobile/Main Mobile.png` | 1572 × 29528 raster px, verified 4× → 393 × 7382 frame px | Home `312:1923`. Width, fixed header landmark positions and targeted hero and review screenshots agree. |
+| `mobile/Burger Menu.png` | 1572 × 3408 raster px, verified 4× → 393 × 852 frame px | Open menu `312:2031`. Header and menu positions match the targeted Figma context. |
+| `mobile/about-us.png` | 393 × 8877 px, 1× | About Us `382:3536`. Full Figma MCP screenshot. |
+| `mobile/services.png` | 393 × 14251 px, 1× | Services `397:5149`. Full Figma MCP screenshot. |
+| `mobile/patient-forms.png` | 393 × 2220 px, 1× | Patient Forms `376:2887`. Full Figma MCP screenshot. |
+| `mobile/contact-us.png` | 393 × 1796 px, 1× | Contact Us `393:4861`. Full Figma MCP screenshot. |
+| `staff/Amara.png` | 6912 × 3168 raster px, consistent with 4× → 1728 × 792 | Desktop staff section in About Us, likely `184:600`. |
+| `staff/Brian.png` | 6912 × 3412 raster px, consistent with 4× → 1728 × 853 | Desktop staff section in About Us, likely `177:360`. |
+| `staff/Emily.png` | 6912 × 3392 raster px, consistent with 4× → 1728 × 848 | Desktop staff section in About Us, likely `180:569`. |
+| `staff/Jesica.png` | 6912 × 3476 raster px, consistent with 4× → 1728 × 869 | Desktop staff section in About Us, likely `186:631`. |
+| `staff/Martha.png` | 6912 × 3624 raster px, consistent with 4× → 1728 × 906 | Desktop staff section in About Us, likely `180:530`. |
+| `staff/Peter.png` | 6912 × 3408 raster px, consistent with 4× → 1728 × 852 | Desktop staff section in About Us, likely `367:2513`. |
 
-## Responsive patterns
+**Main1300 is a proportional export.** The expected height after scaling is 5986.9213 pt. A 133 pt feature-band height becomes 100.058 pt, and a 100 pt horizontal inset becomes 75.231 pt. All 116 text tag values and all 18 embedded JPEG payloads match as sets with counts. The export provides no evidence for a 1300px breakpoint.
 
-- **Navigation.** Desktop shows all five destinations inline with a CTA instance. Mobile uses a menu trigger and an open menu with five entries and a close control. Account for status-bar offsets when comparing screenshots with browser viewports.
-- **Home hero and content order.** On desktop, the slogan precedes the appointment CTA, and a “Visit & Contact” group appears alongside address and phone details lower in the hero. On mobile, the CTA precedes the slogan and the hero metadata has no matching contact group. The desktop feature strip and standalone photo band have no separate counterparts in the mobile layer tree. The mobile appointment section includes a photo below the form. Confirm image identity before treating it as a relocated desktop image.
-- **Columns and cards.** Home metrics and About Us practice values change from four across to two by two. Home service previews change from wide rows to stacked cards. The paired mobile images in the first card are 140 × 140px, compared with 236 × 236px for a desktop image in the same service row. The footer moves from columns to a vertical stack. The review moves from a side-by-side composition to copy, platform buttons, and review card in sequence.
-- **About Us and appointment layout.** The About Us group photo moves above the mission and vision on mobile. Staff profiles stay in sequence. Home and About Us stack the form fields on mobile, compared with a paired name and phone row on desktop. The mobile About Us appointment photo appears before the form, compared with the desktop side-by-side layout.
-- **Image cropping and scaling.** The Home practice-intro desktop photo layer is 843 × 474px inside a 686 × 263px slot, offset left and up `135:1591`–`135:1592`. The mobile photo layer is 390 × 220px inside a 333 × 128px slot and also offset left and up `327:2217`–`327:2218`. The Contact Us desktop photo similarly extends outside its 657 × 510px slot `194:836`, `201:979`. Verify visible edges, subject position, and approved sources with screenshots.
-- **Typography and density.** Mobile headings and labels occupy smaller text boxes and sometimes wrap differently. For example, Home hero heading bounds are 621 × 327px on desktop and 271 × 144px on mobile `135:1502`, `312:1863`. Bounds alone leave font size, weight, and line height unverified.
+**Missing local references.** The separate primary dentist profile PNG, form feedback states, standalone Info Bar variant exports, 404 design and prototype recording are absent. The About Us PDF and the full mobile screenshot cover the primary dentist profile.
 
-Proposed behavior between references uses fluid content widths and layout changes at widths where navigation, text, or controls need more room. Preserve reading order, usable control sizes, and approved focal areas. Confirm layout transitions across the [acceptance viewports](requirements.md) before setting breakpoints. Services and Contact Us mobile and both Patient Forms layouts still need their own comparisons.
+**Freshness.** Figma appears in the producer entries of all six PDFs and the software tags of the eight Phase 2.1 PNGs. The PDF creation timestamps span 2026-12-05 05:03:02–05:03:33 UTC. The local exports carry no Figma revision identifier. The four Phase 2.2 mobile screenshots were retrieved directly by frame ID.
 
-## Visual properties pending extraction
+## Evidence and measurement conventions
 
-| Property | Evidence to capture |
-|---|---|
-| Colors | Exact surface, text, accent, border, and state colors, including opacity and any gradients. Record Figma variables or styles when attached. |
-| Typography | Family, weight, size, line height, tracking, and case for headings, body, labels, and buttons across both widths. Record licensed font sources. |
-| Shapes and depth | Exact corner radii, borders, dividers, and shadow values. Rounded-rectangle layer types establish the layer shape only. |
-| Buttons, links, and controls | Default, current, hover, focus, and pressed treatment where designed. Capture form labels, input boundaries, required marks, disabled and pending treatment, and validation and feedback states where present. |
-| Icons and imagery | Confirm fills and strokes, icon source sets, export candidates, crop bounds, overlays, and decorative versus informative usage. |
+- **Figma context** identifies properties returned by the plugin and checked against screenshots or the relevant local reference. Generated wrapper styles can misrepresent mixed text. For example, both hero screenshots and the PDF show a coral middle line where generated inner paragraphs all specify navy. The visible text runs use Bricolage Grotesque. The zero-size wrapper and its font are export artifacts.
+- **Figma metadata** records frame bounds, layer names and placement. The Phase 2.2 screenshots now provide full visual coverage of all five mobile pages. Use visible labels when layer names are repeated.
+- **PDF vectors and tagged text** give geometry, RGB values, content and available link annotations. The files use outlined lettering and Type 3 glyphs. PDF font operators, bounding boxes and baseline distances are insufficient to establish source font sizes, CSS line-height or letter spacing. The local Windows renderer omitted soft-masked content. Inspection copies with those masks disabled recovered the compositions for review, with crop edges, overlays and opacity treated as approximate. Measurements come from the original vectors, PNGs or Figma properties.
+- **PNG samples** use the original raster. Divide the 4× Home and menu exports by 4 for frame coordinates. The new mobile captures are already 1×. Mobile references include a 59px simulated status bar. Adjust browser comparisons for that offset and exclude the device chrome from the website.
 
-Resume with screenshots and targeted design context for the header and open menu, Home hero, one service card and CTA, one form at each width, the review block, and the footer. Confirm matched values across further sections before proposing shared tokens.
+Phase 2.1 Figma MCP context covered the desktop header, both Home heroes, the Home practice intro, the mobile form and review block, the mobile service CTA, the open menu and the Info Bar variants. In Phase 2.2 the View-seat limit returned after the four full mobile screenshots and some standalone image requests. [Asset inventory](asset-inventory.md)
 
-## Inconsistencies to resolve
+## Representative component measurements
 
-- The desktop info bar lists Monday–Thursday closing at 4:00pm. Desktop and mobile footers list 5:00pm `135:1722`, `135:1673`, `367:2733`.
-- **Appointment field indicators.** Figma metadata shows asterisks for name, phone, and email in the mobile Home and About Us forms. The inspected desktop labels omit the asterisks. The approved MVP development requirement applies consistent required indicators and validation to name, phone, email, and message on desktop and mobile. [Appointment request handling](requirements.md#appointment-request-handling)
-- Desktop nav says “About,” while the mobile menu says “About us.” That difference may be intentional.
-- The service preview CTA instances are not all equally visible in layer metadata. For example, mobile smile transitions exposes “Explore now,” while mobile same-day crowns does not expose a corresponding button layer in the retrieved tree. Verify screenshot coverage and intended behavior before applying a uniform CTA rule.
+Desktop dimensions below use Figma geometry unless marked PDF. Mobile values use Figma geometry or normalized raster. CTA dimensions describe visual bounds. Hit areas and reflow need independent browser verification.
+
+| Component | Desktop | Mobile |
+| --- | --- | --- |
+| Header and Info Bar | Info Bar 55px and navigation 120px. Home nav `135:1697` has 50px link gaps, 1px top and bottom coral borders, a gradient from cream at 32.692% to cool gray-blue, and a 326 × 61px outline CTA. Address, phone and hours are visible together. | Info Bar 25px and navigation 70px below the simulated status bar. Logo and menu trigger replace inline links and header CTA. Open menu `312:2031` has a 120 × 60px logo layer, 30px close icon, 230px-wide link group and 30px gaps. Its hero backdrop uses 45% image opacity. |
+| Hero and primary CTA | Hero copy starts on the 100px line. Three lines of 110px heading with coral emphasis, then location, slogan, 409 × 81px CTA and the contact group. CTA uses action navy, pink label, 1px coral border and 10px corners. | Three lines of 48px heading, location stacked, CTA before slogan. Artwork spans 393 × 698px below the header. The 231 × 38px CTA uses a horizontal gradient from `#D8DFEE` at 85% opacity to `#F7EDEB` at 31.25%, a 0.5px coral border and 7px corners. Desktop contact group and feature strip are absent in the mobile snapshot. |
+| Section headings and body | The Home intro heading is 64px and the adjacent body is 24px at the inspected node. Navy type, coral heading emphasis and solid cream surface recur across PDF sections. Home metrics and About Us values use four columns with coral rules. | The review heading is 36px and supporting copy is 14px. The layout stacks title, imagery and copy in the Home intro. Home metrics and About Us values use two columns per metadata and the Home raster. |
+| Service previews and secondary CTA | Six numbered rows with side-by-side title, copy, outline CTA and paired square photos. Sample image 236 × 236px. The Home PDF shows all six CTAs. | Six outlined cards at about 333px wide, with about 20px vertical gaps and paired 140 × 140px images. The first two cards are about 335px tall. All six captions show “Explore now,” including same-day crowns. The sampled CTA is about 291 × 39px with 0.5px coral border, 7px corners and 24px arrow. |
+| Appointment form | Home form `135:1630` is 789px wide. Name and phone have 377px fields, followed by full-width email and message. The PDF shows underlines, coral field labels and a filled submit button. | Home `345:2473` is 333px wide with a 0.5px coral outer border, 10px corners, 20px row gap and 10px inline / 20px block padding. Four 312px underline rows stack, with 0.5px navy rules. Submit is 311 × 32px. The photo below the form matches the desktop photo-band subject and composition visually. About Us, Services and Contact Us metadata place the photo before the mobile form. |
+| Review and offer | Review copy and Google/Facebook controls sit beside the warm card, approximately 594 × 414 pt in the derived PDF render. Offer text and amount sit side by side. | Copy, Google/Facebook controls and the 333 × 260px card stack. Card `345:2495` has a 1px coral border, 10px corners and five stars in a 188 × 32px group. PNG shows about 50px between card and offer. The offer stacks its copy and amount. |
+| Footer | Logo, contact, office hours and map in columns with vertical coral rules and a full-width copyright rule. Patient Forms map slot is 466 × 261px `436:6631`. | Logo, contact, hours, map and copyright stack with horizontal coral rules. Main PNG shows about 30px gutters and a 332 × 213px map, consistent with mobile footer geometry on the other retrieved nodes. |
+| Patient Forms | Five 340 × 56px controls laid out in two columns with the illustration alongside. PDF annotations attach to the first three controls. The other two controls have visible labels. | The screenshot confirms a 333 × 221px image slot and five 333 × 56px rows with 10px gaps. All five labels match the desktop export, including the displayed spelling “HIPPA Notice of Privacy Practices.” The schematic layer names repeat “Medical History Form.” Final labels and destinations remain under Q3. |
+
+## Proposed tokens
+
+Names are implementation proposals. Values marked **High** are confirmed for the cited Figma nodes or corroborated by the exports. **Medium** values describe local measurements or a proposed convention that still needs validation. Component-specific examples stay scoped to their cited usage.
+
+| Semantic name | Value | Source and evidence | Confidence and usage |
+| --- | --- | --- | --- |
+| `color-text` | `#1A2B40` | Figma `135:1502`, `345:2486`; Main PDF vectors and mobile PNG | High. Primary text, selected controls and mobile field rules. |
+| `color-text-muted` | `#626F77` | Figma `135:1511`, `312:1876`; Main PDF | High. Slogan and secondary text where shown. |
+| `color-accent` | `#FC6B6E` | Figma `345:2483`, `135:1697`; Main PDF and mobile PNG | High. Heading emphasis, borders, rules and icons. Contrast review is required for text and functional boundaries. |
+| `color-surface` | `#F9F2EF` | Figma `135:1556`, `345:2482`; Main PDF and mobile PNG | High. Main content surface and light-on-dark labels. |
+| `color-surface-cool` | `#E4E7EF` | Figma `135:1697`, `312:1834`, `312:2031` | High. Cool end of header and mobile menu gradients. Preserve the observed component-specific stop positions. |
+| `color-action-fill` | `#1E2D3F` | Figma `135:1514`, `80:425`; Main PDF | High. Desktop filled hero CTA and filled Know More variant. Mobile submit and review controls use `color-text` for their fill. |
+| `color-on-action-pink` | `#FFB2B3` | Figma `135:1516`; Main PDF vectors | High. Pink label on the desktop hero CTA. Compare the similar desktop form label before reusing this value there. |
+| `color-surface-review` | `#FFEEE7` | Figma `345:2495` and mobile PNG interior | High. Review quotation card. |
+| `color-surface-offer` | `#FCECE8` sampled | Mobile Home PNG interior | Medium. Repeated offer treatment seen on Home and Patient Forms. Confirm source fill and opacity. |
+| `font-sans`, `font-serif-control`, `font-serif-support` | Bricolage Grotesque, Cormorant Garamond, Cormorant Infant | Figma `135:1502`, `135:1516`, `312:1782` | High. Sans body and headings, serif controls and menu, serif supporting copy and controls. See usage below and verify licensed files before bundling. |
+| `space-control-gap`, `space-stack-gap`, `space-section-inset` | 15px, 20px, 25px mobile / 50px desktop where shown | Figma `135:1568`, `345:2486`, `345:2473`, `345:2483`; Original metadata `135:1606`, `371:2799`; mobile card gaps | High at sampled locations. Small copy/icon gaps, stacked form and card gaps, and repeat section insets. |
+| `content-gutter`, `content-width-reference` | 100px / 1528px at 1728px. 30px / 333px at 393px. | Metadata `135:1565`, `135:1642`, `327:2206`, `345:2473`; PDF vectors and PNG | High at references. Fluid width between references is a proposed implementation convention. A global maximum and breakpoints remain unverified. |
+| `radius-control-compact`, `radius-card`, `radius-control` | 7px, 10px, 13px | Figma `312:1898`, `341:2313`, `345:2474`; `345:2473`, `345:2495`, `135:1514`; `135:1708`, `80:425`, `345:2491` | High. Compact CTAs, review/form shells and desktop hero CTA, and standard outline/filled or platform controls, respectively. |
+| `border-fine`, `border-default` | 0.5px, 1px | Figma `345:2473`, `341:2313`, `312:2066`; `135:1697`, `135:1514`, `345:2495` | High. Thin mobile outlines and rules, plus standard nav, CTA and review borders. Assess device rendering and contrast. |
+| Repeated shadow and motion tokens | No verified values | Static exports and selected Figma contexts; Info Bar and menu keyframe queries | Unverified. Softness in imagery and gradient overlays does not establish a reusable CSS shadow. |
+
+### Typography by role
+
+Values are Figma context properties for the cited text runs. “Normal” records the source's automatic line height. A dash indicates missing tracking evidence. Bricolage Grotesque runs sampled in context use optical size 14 and width 100. Radley Regular is used for the decorative mobile review quotation `345:2498` at 64px with a 22px line box and −5.12px tracking, a component-specific treatment.
+
+| Proposed role | Family and weight | Size / line-height / tracking | Figma evidence |
+| --- | --- | --- | --- |
+| `type-hero` | Bricolage Grotesque Regular 400 | Desktop 110px / 0.99 / 1.10px. Mobile 48px / 0.99 / 0.48px. | `135:1502`, `312:1863` |
+| `type-section-heading` | Bricolage Grotesque Regular 400 | Desktop 64px / 0.99 / 0.64px. Mobile 36px / 0.99 / 0.36px. | Desktop intro `135:1561`, mobile review `345:2483` |
+| `type-body` | Bricolage Grotesque Regular 400 | Desktop 24px / normal / 0.24px. Mobile 14px / normal / 0.14px. | Desktop intro `135:1558`, mobile review `345:2486`. Desktop metrics also use Light 300 at 20px / 1.2 / 0.20px `135:1571`. |
+| `type-hero-eyebrow`, `type-slogan` | Bricolage Grotesque Light 300; Cormorant Infant Semibold Italic 600 | Eyebrow 20px / normal / 1.40px desktop, 14px / normal / 0.98px mobile. Slogan 28px / normal / 0.84px desktop, 14px / normal / 0.42px mobile. | `135:1504`, `312:1872`, `135:1511`, `312:1876` |
+| `type-nav`, `type-mobile-menu` | Desktop Cormorant Infant Medium 500 with Cormorant Garamond Bold 700 for current page. Mobile Cormorant Garamond Semibold 600 or Bold 700 for current page. | Desktop 28px / normal / —. Mobile 24px / 1.3 / 0.96px, uppercase. | `135:1703`–`135:1707`, `312:2048`–`312:2049`, `312:2104` |
+| `type-action` | Cormorant Garamond or Cormorant Infant Semibold 600 | Garamond 24px desktop hero and 14px mobile hero/service/submit. Infant 20px desktop outline and 14px mobile review controls. Normal / —. | `135:1516`, `312:1896`, `341:2314`, `345:2475`, `135:1708`, `345:2487` |
+| `type-info-bar`, `type-form-label` | Cormorant Infant Medium 500; Bricolage Grotesque Regular 400 | Mobile Info Bar 12px / normal / —. Mobile form 14px / 0.99 / 0.14px. | `312:1782`, `343:2455`, `345:2471` |
+
+## Observed states and unresolved source details
+
+- **Info Bar and mobile menu.** Figma confirms three clipped 393 × 25px Info Bar variants with address, phone, and hours shown respectively in `312:1833`, `312:1832`, `312:1831`. Local Home and menu show the address variant. Scoped motion queries returned no keyframe nodes for the Info Bar set or open menu. Prototype reactions, switching trigger, frequency, timing, easing and reduced-motion behavior remain open.
+- **Navigation and buttons.** The desktop Home link is bold with a coral underline. The open mobile menu current item is bold coral. Know More exposes outline and filled variants `80:422`, `80:425`. These states establish appearances. Their hover, focus and pressed mapping, menu modality, sticky behavior and scroll-triggered effects remain unverified. PDF annotations and Figma links provide candidate phone and review destinations, including a Facebook reviews target for “See more.” Publication approval remains open.
+- **Forms and content.** The static form shows the default fields and omits the mobile asterisk on Message. The inspected Figma material provides no pending, invalid, success or failure treatments. The Info Bar's 4:00pm Monday–Thursday closing conflicts with the footer's 5:00pm.
+- **Contrast and responsiveness.** Coral on cream measures about 2.54:1, and coral on the cool gradient endpoint measures about 2.27:1. The reference widths establish visual targets. Breakpoint positions are unspecified.
+- **Source properties and assets.** Verify crops, shared style bindings, unmapped text roles and shadow or prototype properties where evidence is available. Q6 tracks originals, licensing and publication approval. [Open questions](open-questions.md) · [Asset inventory](asset-inventory.md)
+
+## Authorized implementation decisions
+
+- **Responsive layouts.** Reproduce approved layouts where references support a direct comparison. Fill gaps using mobile Home, the open menu, available mobile metadata, desktop designs and shared patterns. Choose breakpoints for content fit. Preserve hierarchy, visual identity, logical reading and focus order, and reflow without horizontal overflow. Document significant deviations and label developer-designed layouts in visual review. Compare directly reproduced layouts to the matching 1728px or 393px reference. Review developer-designed layouts for pattern consistency, reflow and accessibility at reference and intermediate widths even when a matching screenshot is unavailable.
+- **States.** Design missing hover, focus-visible, active, disabled, invalid, pending, success and recoverable failure treatments using the established visual language. Require and consistently mark all four appointment fields. Use accessible feedback, keyboard operation and recovery with synthetic test data and mocked email delivery. [Appointment requirements](requirements.md#appointment-request-handling)
+- **Contrast.** Keep decorative accent colors and introduce semantic variants where text, focus indicators, interactive controls or functional boundaries need higher contrast. Verify each relevant pairing against its actual background and state at WCAG 2.2 AA.
+- **Motion.** Implement Figma-confirmed behavior where evidenced. Add subtle developer-defined transitions or entrances where they support usability. Prefer CSS transitions, keyframes and native browser APIs such as `IntersectionObserver`. Record the evidence or developer decision, trigger, viewport scope, duration, easing, endpoints and reduced-motion behavior. Avoid layout shifts, excessive motion and delays in navigation or access to content.
+
+These are authorizations for implementation. Clinic release approvals remain under [open questions](open-questions.md).
+
+## Phase 2.3 CSS foundation
+
+`SiteLayout.astro` imports `src/styles/global.css`, which imports `tokens.css` and `fonts.css`. The global stylesheet sets cream and navy defaults, uses the sans family, preserves native link underlines and control behavior, and sets responsive image sizing. Base body type is 1rem with 1.5 line-height and headings use 1.15 line-height for readability. The tighter Figma heading line-height is available to scoped roles. Component-specific styling belongs in the relevant Astro components.
+
+### Implemented tokens
+
+| Group | CSS custom properties | Values |
+| --- | --- | --- |
+| Observed palette | `--color-text`, `--color-text-muted`, `--color-accent` | `#1A2B40`, `#626F77`, `#FC6B6E` |
+| Observed surfaces | `--color-surface`, `--color-surface-cool`, `--color-surface-review`, `--color-surface-offer` | `#F9F2EF`, `#E4E7EF`, `#FFEEE7`, `#FCECE8` (sampled) |
+| Observed action palette | `--color-action-fill`, `--color-on-action-pink` | `#1E2D3F`, `#FFB2B3` |
+| Functional color variants | `--color-accent-text`, `--color-text-muted-on-cool`, `--color-control-border` | `#A83F45`, `#58656D`, `#BD4E55`, developer-defined |
+| Functional color aliases | `--color-on-action`, `--color-focus-ring`, `--color-focus-halo` | Cream surface, navy text and cream surface, respectively |
+| Font stacks | `--font-sans`, `--font-serif-control`, `--font-serif-support`, `--font-quote` | Bricolage Grotesque with a system sans fallback. Cormorant Garamond, Cormorant Infant and Radley use Georgia and generic serif fallbacks. |
+| Compact / wide hero | `--font-size-hero-compact`, `--font-size-hero-wide` | 3rem / 6.875rem (48px / 110px) |
+| Compact / wide section heading | `--font-size-section-compact`, `--font-size-section-wide` | 2.25rem / 4rem (36px / 64px) |
+| Compact / wide body roles | `--font-size-body-compact`, `--font-size-body-wide` | 0.875rem / 1.5rem (14px / 24px) |
+| Reused type details | `--line-height-heading-tight`, `--letter-spacing-text` | 0.99 and 0.01em for evidenced sans roles |
+| Control and stack spacing | `--space-control-gap`, `--space-stack-gap` | 0.9375rem and 1.25rem (15px and 20px) |
+| Section insets | `--space-section-inset-compact`, `--space-section-inset-wide` | 1.5625rem / 3.125rem (25px / 50px) |
+| Borders | `--border-fine`, `--border-default` | 0.5px and 1px |
+| Radii | `--radius-control-compact`, `--radius-card`, `--radius-control` | 0.4375rem, 0.625rem, 0.8125rem (7px, 10px, 13px) |
+| Container | `--content-gutter`, `--content-max` | `clamp(1rem, 0.5871rem + 5.2434vw, 6.25rem)`, 95.5rem (1528px) |
+| Motion | `--motion-duration-fast`, `--motion-easing-standard` | 150ms and `ease-out`, developer-defined. Reduced motion sets the duration to 0ms. |
+
+Pixel equivalents assume a 16px root. Use the role-specific family, weight, tracking and line-height evidence in the typography table for action, navigation, slogan and quote styles. Shared role tokens leave component breakpoints and text wrapping to the component.
+
+### Local fonts and responsive conventions
+
+| CSS family | Declared weights and styles | Binary version |
+| --- | --- | --- |
+| Bricolage Grotesque | Normal 200, 300, 400, 700, 800 | 1.001 |
+| Cormorant Garamond | Normal 600 and 700 | 4.001 |
+| Cormorant Infant | Normal 500 and 600, italic 600 | 4.001 |
+| Radley | Normal 400 | 1.003 |
+
+All 11 declarations use local Latin WOFF2 binaries and `font-display: swap`. The Bricolage binaries are static instances of optical size 14 and width 100. Their `STAT` metadata and source CSS identify ExtraLight as 200 even though its `OS/2` weight class is 250. Use the explicit face weights. The browser requests the faces it uses, and future components can make preload decisions based on rendering needs. The unmodified SIL OFL 1.1 notices are distributed with the build under `/font-licenses/`. [Font provenance](asset-inventory.md#local-fonts)
+
+`.content-container` centers the available width after two fluid gutters and caps it at 95.5rem. At a 16px root its inline gutter is 30px at 393px and 100px at 1728px. The 1rem gutter floor, interpolation, and wide cap are implementation conventions. Apply the class to content inside full-width surfaces. The placeholder navigation and main share the container and maintain their existing source order. The shared stylesheet uses relative text sizes and leaves breakpoint decisions to components.
+
+### Contrast and keyboard treatment
+
+The measured values below are luminance contrast ratios for opaque colors. Use 4.5:1 for normal text and 3:1 for functional boundaries and focus indicators. Check the actual adjacent colors of future image overlays, transparent surfaces and interactive states. [WCAG 2.2 contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG 2.2 non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+
+| Foreground or boundary | Cream | Cool | Review | Offer |
+| --- | ---: | ---: | ---: | ---: |
+| Main text and navy focus outline | 12.97:1 | 11.60:1 | 12.73:1 | 12.51:1 |
+| Functional coral text | 5.48:1 | 4.90:1 | 5.38:1 | 5.29:1 |
+| Original muted text | 4.67:1 | 4.18:1 | 4.59:1 | 4.51:1 |
+| Muted variant on cool | 5.43:1 | 4.85:1 | — | — |
+| Functional coral boundary | 4.33:1 | 3.87:1 | 4.25:1 | 4.17:1 |
+| Decorative coral | 2.54:1 | 2.27:1 | 2.50:1 | 2.45:1 |
+
+Use the darker coral variant when coral conveys text and the functional boundary variant when a coral rule identifies a control. Use the cool muted variant on the cream-to-cool gradient. On action navy, cream text and pink text reach 12.63:1 and 8.17:1, respectively. On the main navy surface they reach 12.97:1 and 8.38:1.
+
+The skip link appears on focus and moves keyboard focus to the existing main landmark. The shared focus treatment pairs a 2px navy outline with a 2px cream halo so one edge has contrast on the evidenced light and dark surfaces. Forced colors use the system highlight outline. The motion tokens provide timing for future components. The shared styles leave scrolling and page elements static.

@@ -1,4 +1,6 @@
 ---
+import "../styles/global.css";
+
 interface Props {
   title: string;
 }
@@ -21,8 +23,10 @@ const links = [
     <title>{title} | Flint Hills Dental</title>
   </head>
   <body>
-    <a href="#main-content">Skip to content</a>
-    <nav aria-label="Primary">
+    <a class="skip-link" href="#main-content">
+      Skip to content
+    </a>
+    <nav class="content-container" aria-label="Primary">
       <ul>
         {links.map(({ href, label }) => (
           <li>
@@ -36,16 +40,9 @@ const links = [
         ))}
       </ul>
     </nav>
-    <main id="main-content" tabindex="-1">
+    <main class="content-container" id="main-content" tabindex="-1">
       <h1>{title}</h1>
       <slot />
     </main>
   </body>
 </html>
-
-<style is:global>
-  :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-  }
-</style>
