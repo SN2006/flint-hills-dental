@@ -6,6 +6,15 @@ test("the public preview has no appointment endpoint", async ({ request }) => {
   expect((await request.post(path, { data: {} })).status()).toBe(404);
 });
 
+const fragments = [
+  "preventive-dentistry",
+  "cosmetic-dentistry",
+  "same-day-crowns",
+  "smile-transitions",
+  "sports-guards",
+  "teeth-whitening",
+];
+
 const serviceTitles = [
   "Preventative Care",
   "Cosmetic Dentistry",
@@ -15,7 +24,7 @@ const serviceTitles = [
   "Teeth whitening",
 ];
 
-test("six ordered service previews lead to the canonical Services route", async ({
+test("six ordered service previews lead to their Services sections", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1728, height: 900 });
@@ -32,7 +41,7 @@ test("six ordered service previews lead to the canonical Services route", async 
     await expect(card.getByRole("img")).toHaveCount(2);
     await expect(
       card.getByRole("link", { name: `Explore now for ${title}` }),
-    ).toHaveAttribute("href", "/services/");
+    ).toHaveAttribute("href", `/services/#${fragments[index]}`);
   }
 
   const explore = section.getByRole("link", {
@@ -43,7 +52,18 @@ test("six ordered service previews lead to the canonical Services route", async 
   await expect(explore).toHaveCSS("outline-style", "solid");
   await expect(explore).toHaveCSS("transition-duration", "0.15s, 0.15s");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL("/services/");
+  await expect(page).toHaveURL("/services/#preventive-dentistry");
+  await expect(page.locator("#preventive-dentistry")).toBeFocused();
+  for (const [index, title] of serviceTitles.entries()) {
+    await page.goto("/");
+    await section
+      .getByRole("link", { name: `Explore now for ${title}` })
+      .click();
+    await expect(page).toHaveURL(`/services/#${fragments[index]}`);
+    await expect(
+      page.locator(`#${fragments[index]}`).getByRole("heading", { level: 2 }),
+    ).toBeInViewport();
+  }
 });
 
 for (const width of [393, 1728]) {

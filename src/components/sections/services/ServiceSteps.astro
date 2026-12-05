@@ -1,0 +1,25 @@
+---
+import type { ServiceDetail } from "../../../data/services";
+import ServiceDetailText from "./ServiceDetailText.astro";
+
+interface Props {
+  steps: readonly ServiceDetail[];
+  variant: "phases" | "cerec" | "smile" | "whitening";
+}
+
+const { steps, variant } = Astro.props;
+---
+
+<ol class:list={["service-steps", variant]} role="list">
+  {steps.map((detail, index) => (
+    <li>
+      {variant === "phases" && <p class="phase-label">Phase {index + 1}</p>}
+      <span class="step-number" aria-hidden="true">
+        {index + 1}
+      </span>
+      <div class="step-copy">
+        <ServiceDetailText {detail} level={variant === "whitening" ? 3 : 4} />
+      </div>
+    </li>
+  ))}
+</ol>

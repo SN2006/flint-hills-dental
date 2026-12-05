@@ -1,0 +1,65 @@
+---
+import Arrow from "../../../assets/icons/icon-arrow-coral.svg";
+import { restorative } from "../../../data/services";
+import ServiceDetailText from "./ServiceDetailText.astro";
+
+const { treatments } = restorative;
+---
+
+<div class="restorative-options" data-restorative-options>
+  <h3 id="restorative-options-heading">Restorative Treatment Options</h3>
+  <div class="treatment-layout">
+    <div
+      class="treatment-controls"
+      role="group"
+      aria-labelledby="restorative-options-heading"
+    >
+      {treatments.map(({ title }, index) => (
+        <button
+          type="button"
+          aria-pressed={index === 0 ? "true" : "false"}
+          aria-controls={`restorative-option-${index + 1}`}
+        >
+          {title}
+          <Arrow aria-hidden="true" focusable="false" />
+        </button>
+      ))}
+    </div>
+    <div class="treatment-panels">
+      {treatments.map((detail, index) => (
+        <div
+          class:list={[
+            "service-card treatment-panel",
+            { "is-selected": index === 0 },
+          ]}
+          id={`restorative-option-${index + 1}`}
+        >
+          <p class="card-label" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </p>
+          <ServiceDetailText {detail} level={4} />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const options = document.querySelector("[data-restorative-options]");
+  if (options) {
+    const buttons = options.querySelectorAll<HTMLButtonElement>(
+      ".treatment-controls button",
+    );
+    const panels = options.querySelectorAll(".treatment-panel");
+
+    buttons.forEach((button, selected) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((control, index) => {
+          control.setAttribute("aria-pressed", String(index === selected));
+          panels[index]?.classList.toggle("is-selected", index === selected);
+        });
+      });
+    });
+    options.setAttribute("data-enhanced", "");
+  }
+</script>

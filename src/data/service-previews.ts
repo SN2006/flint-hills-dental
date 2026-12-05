@@ -12,10 +12,13 @@ import sportsGuard from "../assets/images/service-sports-mouthguard.jpg";
 import whiteningExam from "../assets/images/service-whitening-exam.jpg";
 import whiteningKit from "../assets/images/service-whitening-kit.png";
 
+import { serviceIds, type ServiceId } from "./services";
+
 type ServiceImage = { src: ImageMetadata; alt: string };
 
 export interface ServicePreview {
   title: string;
+  id: ServiceId;
   description: string;
   images: readonly [ServiceImage, ServiceImage];
 }
@@ -23,6 +26,7 @@ export interface ServicePreview {
 // Home design copy and imagery. Clinic publication approval is pending.
 export const servicePreviews = [
   {
+    id: serviceIds.preventive,
     title: "Preventative Care",
     description:
       "Preventative Dentistry provides a series of screenings and cleanings to help avoid future dental decay.",
@@ -38,6 +42,7 @@ export const servicePreviews = [
     ],
   },
   {
+    id: serviceIds.cosmetic,
     title: "Cosmetic Dentistry",
     description:
       "Cosmetic Dentistry includes various treatments that improve the overall aesthetic of your mouth.",
@@ -53,6 +58,7 @@ export const servicePreviews = [
     ],
   },
   {
+    id: serviceIds.crowns,
     title: "Same day crowns",
     description:
       "Same-day crowns restore damage teeth in just one visit. Your custom crown looks natural and protects your tooth without a temporary crown or a second appointment.",
@@ -68,6 +74,7 @@ export const servicePreviews = [
     ],
   },
   {
+    id: serviceIds.smile,
     title: "Smile transitions",
     description:
       "A transitional smile is a temporary set of teeth that helps you smile with confidence while your mouth health and your permanent teeth are being prepared.",
@@ -80,6 +87,7 @@ export const servicePreviews = [
     ],
   },
   {
+    id: serviceIds.sports,
     title: "Sports Guard",
     description:
       "A sports guard is a custom mouthguard that helps protect your teeth and gums during sports. It fits comfortably and helps reduce the risk of dental injuries.",
@@ -92,6 +100,7 @@ export const servicePreviews = [
     ],
   },
   {
+    id: serviceIds.whitening,
     title: "Teeth whitening",
     description:
       "Teeth whitening helps remove stains and brighten your smile. Our professional treatments help your teeth look whiter and fresher.",

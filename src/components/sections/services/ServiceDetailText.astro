@@ -1,0 +1,27 @@
+---
+import type { ServiceDetail } from "../../../data/services";
+
+interface Props {
+  detail: ServiceDetail;
+  level?: 3 | 4;
+  whiteningLink?: boolean;
+}
+
+const { detail, level = 3, whiteningLink } = Astro.props;
+const Heading = level === 3 ? "h3" : "h4";
+---
+
+<Heading>{detail.title}</Heading>
+{detail.paragraphs.map((paragraph) => {
+  if (whiteningLink) {
+    const [before, after] = paragraph.split("Teeth Whitening page");
+    return (
+      <p>
+        {before}
+        <a href="#teeth-whitening">Teeth Whitening page</a>
+        {after}
+      </p>
+    );
+  }
+  return <p>{paragraph}</p>;
+})}

@@ -1,0 +1,20 @@
+---
+import type { ServiceIntro } from "../../../data/services";
+import ServiceTitle from "./ServiceTitle.astro";
+
+interface Props {
+  service: ServiceIntro;
+}
+
+const { service } = Astro.props;
+---
+
+<div class="service-intro">
+  <h2 id={`${service.id}-heading`}>
+    <ServiceTitle service={service} />
+  </h2>
+  <p class="service-subtitle">{service.subtitle}</p>
+  {service.paragraphs.map((paragraph) => (
+    <p>{paragraph}</p>
+  ))}
+</div>

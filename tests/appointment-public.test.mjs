@@ -23,7 +23,11 @@ test("the public artifact has no appointment intake, endpoint or client submissi
       ),
     );
   }
-  for (const route of ["index.html", "about-us/index.html"]) {
+  for (const route of [
+    "index.html",
+    "about-us/index.html",
+    "services/index.html",
+  ]) {
     const page = await readFile(join("dist", route), "utf8");
     assert.ok(page.includes("Online appointment requests are unavailable."));
     assert.ok(page.includes("Contact us to request an appointment"));

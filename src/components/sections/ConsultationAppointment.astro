@@ -1,11 +1,24 @@
 ---
 import { Image } from "astro:assets";
-import AppointmentForm from "../../AppointmentForm.astro";
-import teamAppointment from "../../../assets/images/team-appointment.jpg";
+import AppointmentForm from "../AppointmentForm.astro";
+import teamAppointment from "../../assets/images/team-appointment.jpg";
+
+interface Props {
+  placement?: "about" | "services";
+}
+
+const { placement = "about" } = Astro.props;
+const services = placement === "services";
+const id = services ? "services-appointment" : "about-appointment";
 ---
 
-<section class="about-appointment" aria-labelledby="about-appointment-heading">
-  <h2 id="about-appointment-heading">
+<section
+  class:list={["consultation-appointment", { services }]}
+  id={id}
+  aria-labelledby={`${id}-heading`}
+  tabindex={services ? -1 : undefined}
+>
+  <h2 id={`${id}-heading`}>
     Schedule an <span>Appointment</span> or Request a{" "}
     <span>Free Consultation</span>
   </h2>
@@ -27,12 +40,12 @@ import teamAppointment from "../../../assets/images/team-appointment.jpg";
       Appointments cancelled within 24 hours of scheduled time are subject to a
       $50 cancellation fee.
     </p>
-    <AppointmentForm idPrefix="about-appointment" />
+    <AppointmentForm idPrefix={id} />
   </div>
 </section>
 
 <style>
-  .about-appointment {
+  .consultation-appointment {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-control-gap);
@@ -86,7 +99,7 @@ import teamAppointment from "../../../assets/images/team-appointment.jpg";
   }
 
   @media (min-width: 60rem) {
-    .about-appointment {
+    .consultation-appointment {
       grid-template-columns: minmax(0, 788fr) minmax(0, 634fr);
       grid-template-areas: "heading photo" "details photo";
       align-items: end;
@@ -123,6 +136,20 @@ import teamAppointment from "../../../assets/images/team-appointment.jpg";
       object-position: 41% 74%;
       transform-origin: 41% 74%;
       scale: 1.03;
+    }
+  }
+  .services {
+    scroll-margin-block-start: 1rem;
+  }
+
+  @media (min-width: 60rem) {
+    .services {
+      border-block-start: 0;
+      padding-block-start: var(--space-section-inset-wide);
+    }
+
+    .services .appointment-photograph {
+      margin-block-end: 0;
     }
   }
 </style>

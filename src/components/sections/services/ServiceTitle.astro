@@ -1,0 +1,25 @@
+---
+import type { ServiceIntro } from "../../../data/services";
+
+interface Props {
+  service: ServiceIntro;
+}
+
+const { accent, rest, accentLast } = Astro.props.service;
+---
+
+{accentLast ? (
+  <>
+    {rest} <span>{accent}</span>
+  </>
+) : (
+  <>
+    <span>{accent}</span> {rest}
+  </>
+)}
+
+<style>
+  span {
+    color: var(--service-accent, var(--color-accent-text));
+  }
+</style>

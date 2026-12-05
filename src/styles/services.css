@@ -1,0 +1,1030 @@
+.services-page {
+  --service-accent: var(--color-accent-text);
+  --service-gap: var(--space-control-gap);
+  --service-heading: var(--font-size-section-compact);
+  --service-copy: var(--font-size-body-compact);
+  --service-corner: 0.9375rem;
+  --service-card-padding: 1.375rem;
+  --service-detail-heading: 1.25rem;
+  font-size: var(--service-copy);
+  line-height: 1.5;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.services-page :where(h1, h2, h3, h4, p, ul, ol) {
+  margin: 0;
+}
+
+.services-page :where(p + p) {
+  margin-block-start: 0.625rem;
+}
+
+.services-page :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.services-page :where(h3, h4) {
+  margin-block-end: 0.625rem;
+  font-size: var(--service-detail-heading);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.services-page :where(section[id]) {
+  scroll-margin-block-start: 1rem;
+}
+
+.service-overview {
+  padding-block: 1.5rem 0;
+}
+
+.service-eyebrow,
+.line-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--service-gap);
+}
+
+.service-eyebrow::after {
+  flex: 1;
+  border-block-start: var(--border-fine) solid var(--color-accent);
+  content: "";
+}
+
+.service-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.service-overview h1,
+.service-intro h2 {
+  font-size: var(--service-heading);
+  line-height: 1.08;
+}
+
+.service-overview h1 span,
+.guard-benefits h3 span {
+  color: var(--service-accent);
+}
+
+.service-overview h1 {
+  margin-block: 0.75rem var(--service-gap);
+}
+
+.service-overview ul {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.service-overview a,
+.service-booking {
+  border: var(--border-fine) solid var(--color-control-border);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--motion-duration-fast)
+    var(--motion-easing-standard);
+}
+
+.service-overview a:hover,
+.service-booking:hover {
+  background-color: var(--color-surface-offer);
+}
+
+.service-overview a {
+  display: block;
+  min-block-size: 3.375rem;
+  align-content: center;
+  padding: 0.625rem;
+  border-radius: var(--radius-card);
+}
+
+.overview-brand {
+  display: none;
+}
+
+.service-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--service-gap);
+  padding-block: var(--space-section-inset-compact);
+}
+
+.service-intro h2 {
+  margin-block-end: var(--service-gap);
+}
+
+.service-intro .service-subtitle {
+  margin-block-end: 0.625rem;
+  color: var(--color-text-muted);
+  font: italic 500 1em / 1.2 var(--font-serif-support);
+}
+
+.service-lead,
+.service-pair,
+.guard-care,
+.whitening-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--service-gap);
+}
+
+.service-photo {
+  aspect-ratio: var(--service-ratio, 1);
+  overflow: clip;
+  border: var(--border-fine) solid var(--color-accent);
+  border-radius: var(--service-corner);
+}
+
+.service-photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--service-photo-position, center);
+}
+
+.preventive .service-photo {
+  --service-ratio: 333 / 226;
+  --service-photo-position: 50% 35%;
+}
+
+.restorative .service-photo {
+  --service-ratio: 333 / 208;
+  --service-photo-position: 50% 71%;
+}
+
+.crowns .service-photo,
+.sports .service-photo {
+  --service-ratio: 333 / 231;
+}
+
+.crowns .service-photo {
+  --service-photo-position: 50% 79%;
+}
+
+.cosmetic .service-photo {
+  --service-photo-position: center top;
+}
+
+.sports .service-photo {
+  --service-photo-position: 50% 37%;
+}
+
+.service-card {
+  min-inline-size: 0;
+  padding: var(--service-card-padding);
+  border: var(--border-default) solid var(--color-accent);
+  border-radius: var(--service-corner);
+  background: #fff;
+}
+
+.services-page .card-label {
+  margin-block-end: 0.625rem;
+  color: var(--service-accent);
+}
+
+.checkup .card-label {
+  margin-block-end: var(--service-gap);
+}
+
+.checkup h3 {
+  margin-block-end: var(--service-gap);
+}
+
+.preventive-details {
+  display: grid;
+  gap: var(--service-gap);
+}
+
+.preventive-details .card-label {
+  margin-block-end: var(--service-gap);
+}
+
+.preventive-details h3 {
+  margin-block-end: var(--service-gap);
+}
+
+.preventive-details li:first-child {
+  padding: 0;
+  border: 0;
+}
+
+.preventive {
+  row-gap: 0;
+}
+
+.preventive > .service-booking {
+  margin-block-start: var(--service-gap);
+}
+
+.service-rule {
+  padding-block-start: var(--service-gap);
+  border-block-start: var(--border-fine) solid var(--color-accent);
+}
+
+.service-booking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-block-size: 2.875rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-control);
+  font: 600 1em / 1.2 var(--font-serif-control);
+  text-transform: uppercase;
+}
+
+.service-booking svg {
+  flex: none;
+  inline-size: 1.0625rem;
+  block-size: auto;
+}
+
+.service-booking svg path {
+  fill: currentColor;
+}
+
+.steps-heading {
+  text-transform: uppercase;
+}
+
+.services-page
+  :is(
+    .steps-heading,
+    .line-heading,
+    .smile-process > h3,
+    .restorative-options > h3
+  ) {
+  margin-block-end: 0;
+}
+
+.line-heading,
+.smile-process > h3,
+.restorative-options > h3 {
+  color: var(--service-accent);
+}
+
+.service-steps {
+  display: grid;
+  gap: var(--service-gap);
+}
+
+.service-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--service-gap);
+}
+
+.service-steps .phase-label {
+  grid-column: 1 / -1;
+  margin-block-end: 0.375rem;
+  color: var(--service-accent);
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  inline-size: 1.55em;
+  aspect-ratio: 1;
+  border: var(--border-fine) solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--service-accent);
+  font: 500 1.5rem / 1 var(--font-serif-control);
+  font-variant-numeric: lining-nums;
+}
+
+.cerec-process,
+.smile-process,
+.restorative-options,
+.treatment-panels,
+.cosmetic-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--service-gap);
+}
+
+.service-steps.cerec li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem 1rem;
+  border: var(--border-fine) solid var(--color-accent);
+  border-radius: var(--service-corner);
+}
+
+.cerec .step-number {
+  display: block;
+  inline-size: auto;
+  aspect-ratio: auto;
+  border: 0;
+  font-size: 3.5rem;
+  font-weight: 400;
+}
+
+.cerec .step-copy h4 {
+  font-weight: 600;
+}
+
+.treatment-controls {
+  display: none;
+}
+
+.treatment-panel,
+.smile-comparison {
+  background: var(--color-surface-review);
+}
+
+.treatment-panel .card-label {
+  color: inherit;
+}
+
+.treatment-panel h4,
+.guard-care h3 {
+  color: var(--service-accent);
+}
+
+.smile-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.smile-photos .service-photo {
+  border-radius: var(--radius-card);
+}
+
+.smile-comparison {
+  display: grid;
+  align-content: center;
+  text-align: center;
+}
+
+.sports {
+  --service-accent: var(--color-on-action-pink);
+  color: var(--color-surface);
+  background: var(--color-text);
+}
+
+.sports .service-subtitle {
+  color: var(--color-surface-cool);
+}
+
+.guard-benefits {
+  --service-accent: var(--color-accent-text);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.guard-care h3 {
+  text-transform: uppercase;
+}
+
+.sports .service-booking {
+  border-color: var(--color-accent);
+}
+
+.sports .service-booking:hover {
+  background: var(--color-action-fill);
+}
+
+.whitening-booking .service-booking {
+  inline-size: 100%;
+}
+
+@media (min-width: 46rem) {
+  .service-overview ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-lead,
+  .service-pair,
+  .whitening-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .checkup {
+    grid-column: 1 / -1;
+  }
+
+  .crowns .lead-detail,
+  .smile .lead-detail {
+    grid-column: 1;
+  }
+
+  .service-booking {
+    justify-self: start;
+    inline-size: min(100%, 16rem);
+  }
+
+  .whitening-booking .service-booking {
+    inline-size: fit-content;
+  }
+
+  .treatment-panels,
+  .service-steps.cerec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .services-page {
+    --service-heading: clamp(2.5rem, 3.71vw, var(--font-size-section-wide));
+    --service-copy: clamp(1rem, 1.39vw, var(--font-size-body-wide));
+    --service-gap: clamp(1.875rem, 2.89vw, var(--space-section-inset-wide));
+    --service-detail-heading: 1em;
+    --service-corner: 1rem;
+    --service-card-padding: var(--service-gap);
+    line-height: 1.28;
+  }
+
+  .services-page :where(p + p) {
+    margin-block-start: 0.75em;
+  }
+
+  .service-overview {
+    padding-block: 0.625rem var(--service-gap);
+  }
+
+  .service-eyebrow {
+    gap: 0.875rem;
+    margin-block-end: 0;
+  }
+
+  .service-overview h1 {
+    margin-block: 0.125rem 0.5rem;
+    font-size: clamp(1.875rem, 2.08vw, 2.25rem);
+  }
+
+  .service-overview ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.625rem, 0.985vw, 1.0625rem);
+    font-size: clamp(1.375rem, 2.08vw, 2.25rem);
+  }
+
+  .service-overview li {
+    flex: 0 0 calc((100% - 2 * clamp(0.625rem, 0.985vw, 1.0625rem)) / 3);
+    min-inline-size: 0;
+  }
+
+  .service-overview a,
+  .overview-brand {
+    min-block-size: clamp(5rem, 8.22vw, 8.875rem);
+    border-radius: var(--service-corner);
+  }
+
+  .overview-brand {
+    display: grid;
+    place-items: center;
+    padding: 0.5rem;
+    border: var(--border-default) solid var(--color-accent);
+  }
+
+  .overview-brand img {
+    inline-size: clamp(8rem, 12.38vw, 13.375rem);
+  }
+
+  .service-section {
+    padding-block: var(--service-gap);
+  }
+
+  .service-intro h2 {
+    margin-block-end: 0.6em;
+    line-height: var(--line-height-heading-tight);
+  }
+
+  .service-intro .service-subtitle {
+    margin-block-end: 0.65em;
+    font-size: 1.25em;
+  }
+
+  .service-intro > p:not(.service-subtitle) {
+    max-inline-size: 27em;
+  }
+
+  .service-intro p,
+  .lead-detail p,
+  .service-pair p,
+  .checkup p,
+  .preventive-details p,
+  .service-steps:not(.cerec) .step-copy p,
+  .whitening-options p,
+  .guard-care p {
+    text-align: justify;
+  }
+
+  .service-lead {
+    grid-template-columns: minmax(0, 600fr) minmax(0, 741fr);
+    column-gap: clamp(2rem, 10.82vw, 11.6875rem);
+    align-items: start;
+  }
+
+  .service-photo {
+    align-self: start;
+  }
+
+  .service-booking {
+    inline-size: min(100%, 20.375rem);
+    min-block-size: 3.8125rem;
+    justify-self: start;
+    padding-inline: 1.25rem;
+    font-size: clamp(0.9375rem, 1.16vw, 1.25rem);
+  }
+
+  .service-booking svg {
+    inline-size: 1.5rem;
+  }
+
+  .preventive {
+    gap: 0;
+  }
+
+  .preventive .service-lead {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    gap: 0;
+  }
+
+  .preventive .service-intro {
+    grid-area: 1 / 1 / 2 / 11;
+  }
+
+  .preventive .service-photo {
+    --service-ratio: 658 / 412;
+    --service-photo-position: 50% 33%;
+    grid-area: 1 / 14 / 3 / 25;
+    inline-size: min(100%, 41.125rem);
+  }
+
+  .checkup {
+    z-index: 0;
+    grid-area: 2 / 4 / 3 / 17;
+    margin-block-start: clamp(2rem, 2.9vw, 3.125rem);
+    margin-inline-start: 0.55rem;
+  }
+
+  .checkup .card-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-block-end: 1.35em;
+  }
+
+  .checkup .card-label::after,
+  .line-heading::after,
+  .lead-detail h3::after,
+  .cosmetic-details h3::after {
+    flex: 1;
+    border-block-start: var(--border-fine) solid var(--color-accent);
+    content: "";
+  }
+
+  .checkup h3 {
+    max-inline-size: 22ch;
+    margin-block-end: 0.35em;
+    font-size: 1.667em;
+  }
+
+  .preventive-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.94vw, 4.25rem);
+    margin-block: calc(var(--service-gap) * 0.86) var(--service-gap);
+  }
+
+  .preventive-details li:first-child {
+    padding-block-start: var(--space-section-inset-compact);
+    border-block-start: var(--border-fine) solid var(--color-accent);
+  }
+
+  .preventive-details li,
+  .service-rule {
+    padding-block-start: var(--space-section-inset-compact);
+  }
+
+  .preventive-details .card-label,
+  .preventive-details h3 {
+    margin-block-end: 0.85em;
+  }
+
+  .preventive > .service-booking {
+    margin-block-start: 0;
+  }
+
+  .restorative .service-photo {
+    --service-ratio: 731 / 279;
+    --service-photo-position: 50% 59%;
+  }
+
+  .restorative .service-lead {
+    grid-template-columns: minmax(0, 650fr) minmax(0, 731fr);
+    column-gap: clamp(2rem, 8.5vw, 9.1875rem);
+  }
+
+  .steps-heading,
+  .restorative-options > h3 {
+    color: var(--service-accent);
+    font-size: 2em;
+  }
+
+  .restorative .steps-heading {
+    margin-block-end: calc(var(--service-gap) * -0.5);
+  }
+
+  .service-steps.phases,
+  .service-steps.cerec {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .service-steps.phases {
+    position: relative;
+    gap: clamp(1rem, 4.28vw, 4.625rem);
+    padding-inline-end: clamp(1rem, 4.28vw, 4.625rem);
+  }
+
+  .service-steps.phases::before {
+    position: absolute;
+    inset: 1.125em 0 auto;
+    border-block-start: var(--border-fine) solid var(--color-accent);
+    content: "";
+  }
+
+  .service-steps.phases li {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "number" "phase" "copy";
+    row-gap: 0.75em;
+  }
+
+  .service-steps.phases .phase-label {
+    grid-area: phase;
+    margin-block: 0.25em 0;
+  }
+
+  .service-steps.phases .step-copy {
+    grid-area: copy;
+  }
+
+  .service-steps.phases .step-number {
+    grid-area: number;
+    background: var(--color-surface);
+  }
+
+  .step-number {
+    font-size: 1.5em;
+  }
+
+  .service-steps.phases h4,
+  .service-steps.whitening h3 {
+    font-size: 1.333em;
+  }
+
+  .service-steps h4,
+  .service-steps h3 {
+    margin-block-end: 0.45em;
+  }
+
+  .restorative-options[data-enhanced] .treatment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 600fr) minmax(0, 848fr);
+    gap: clamp(2rem, 4.63vw, 5rem);
+  }
+
+  .restorative-options[data-enhanced] .treatment-controls {
+    display: grid;
+    align-self: start;
+    border-block-end: var(--border-fine) solid var(--color-accent);
+  }
+
+  .treatment-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+    min-block-size: 2.67em;
+    padding: 0.45em 0.25em 0.45em 0;
+    border: 0;
+    border-block-start: var(--border-fine) solid var(--color-accent);
+    color: inherit;
+    background: transparent;
+    font-size: 1.333em;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .treatment-controls button:is([aria-pressed="true"], :hover) {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-surface-offer) 65%,
+      transparent
+    );
+  }
+
+  .treatment-controls svg {
+    flex: none;
+    inline-size: 1.2em;
+    block-size: auto;
+  }
+
+  .treatment-controls svg path {
+    fill: currentColor;
+  }
+
+  .restorative-options[data-enhanced] .treatment-panels {
+    display: block;
+  }
+
+  .restorative-options[data-enhanced] .treatment-panel {
+    min-block-size: 14.375em;
+  }
+
+  .restorative-options[data-enhanced] .treatment-panel:not(.is-selected) {
+    display: none;
+  }
+
+  .treatment-panel h4 {
+    font-size: 1.333em;
+  }
+
+  .crowns .service-lead,
+  .smile .service-lead {
+    grid-template-areas: "intro photo" "detail photo";
+    grid-template-rows: auto 1fr;
+    row-gap: 1.2em;
+  }
+
+  .crowns .service-intro,
+  .smile .service-intro {
+    grid-area: intro;
+  }
+
+  .crowns .service-photo {
+    --service-ratio: 741 / 456;
+    --service-photo-position: 50% 35%;
+    grid-area: photo;
+  }
+
+  .lead-detail {
+    grid-area: detail;
+  }
+
+  .lead-detail,
+  .cosmetic-details .service-rule {
+    padding-block-start: 0;
+    border: 0;
+  }
+
+  .lead-detail h3,
+  .cosmetic-details h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    margin-block-end: 0.3em;
+    color: var(--service-accent);
+  }
+
+  .line-heading {
+    gap: 0.3em;
+  }
+
+  .cerec-process {
+    gap: 1em;
+  }
+
+  .service-steps.cerec {
+    gap: clamp(0.875rem, 1.62vw, 1.75rem);
+  }
+
+  .service-steps.cerec li {
+    align-content: start;
+    min-block-size: 17.33em;
+    gap: 1.4em;
+    padding: 1.25em;
+  }
+
+  .cerec .step-number {
+    font-size: 5em;
+  }
+
+  .service-pair,
+  .guard-care {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 7.52vw, 8.125rem);
+  }
+
+  .service-pair .service-rule h3 {
+    color: var(--service-accent);
+  }
+
+  .cosmetic {
+    grid-template-columns: minmax(0, 658fr) minmax(0, 816fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "intro details" "photo details";
+    align-items: start;
+    row-gap: 1.45em;
+  }
+
+  .cosmetic .service-intro {
+    grid-area: intro;
+  }
+
+  .cosmetic .service-photo {
+    --service-ratio: 658 / 847;
+    --service-photo-position: left center;
+    grid-area: photo;
+  }
+
+  .cosmetic-details {
+    grid-area: details;
+    gap: 1.15em;
+    padding-block-start: clamp(3.75rem, 6.85vw, 7.4rem);
+  }
+
+  .cosmetic-details .service-booking {
+    margin-block-start: 0.85em;
+  }
+
+  .smile-photos {
+    grid-area: photo;
+    grid-template: repeat(24, minmax(0, 1fr)) / repeat(24, minmax(0, 1fr));
+    aspect-ratio: 741 / 632;
+    gap: 0;
+  }
+
+  .smile-result {
+    z-index: 0;
+    grid-area: 10 / 3 / 25 / 16;
+  }
+
+  .smile-appliance {
+    grid-area: 1 / 12 / 16 / 25;
+  }
+
+  .smile .lead-detail {
+    padding-block-start: 1em;
+  }
+
+  .smile-process {
+    gap: 0.55em;
+  }
+
+  .service-steps.smile {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.94vw, 4.25rem);
+  }
+
+  .service-steps.smile li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8em;
+    padding-block-start: 1.25em;
+    border-block-start: var(--border-fine) solid var(--color-accent);
+  }
+
+  .service-steps.smile .step-number {
+    display: block;
+    inline-size: auto;
+    aspect-ratio: auto;
+    border: 0;
+    font-size: 2.667em;
+  }
+
+  .service-steps.smile h4 {
+    margin-block-end: 0.8em;
+  }
+
+  .smile-cards {
+    gap: clamp(1rem, 1.62vw, 1.75rem);
+  }
+
+  .smile-cards h3 {
+    font-size: 1.667em;
+  }
+
+  .smile-comparison {
+    padding-inline: clamp(2rem, 5.44vw, 5.875rem);
+    background-color: color-mix(
+      in srgb,
+      var(--color-accent) 15%,
+      var(--color-surface)
+    );
+  }
+
+  .smile-comparison p {
+    text-align: start;
+  }
+
+  .sports .service-lead {
+    grid-template-columns: minmax(0, 740fr) minmax(0, 696fr);
+    column-gap: clamp(2rem, 5.33vw, 5.75rem);
+  }
+
+  .sports .service-photo {
+    --service-ratio: 696 / 410;
+    --service-photo-position: 50% 27%;
+  }
+
+  .sports .service-intro > p:not(.service-subtitle) {
+    max-inline-size: 25em;
+  }
+
+  .sports .service-intro p + p:not(:nth-child(3)) {
+    margin-block-start: 1.65em;
+  }
+
+  .guard-benefits h3 {
+    font-size: 2em;
+  }
+
+  .guard-benefits p {
+    max-inline-size: 21em;
+    text-align: start;
+  }
+
+  .guard-benefits p + p {
+    margin-block-start: 0;
+  }
+
+  .guard-care {
+    grid-template-areas: "fitting care" "booking care";
+    align-items: start;
+    row-gap: 0.5em;
+  }
+
+  .guard-maintenance {
+    grid-area: care;
+  }
+
+  .guard-care .service-booking {
+    grid-area: booking;
+  }
+
+  .service-section.whitening {
+    grid-template-columns: minmax(0, 712fr) minmax(0, 695fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "intro kit" "options kit" "options steps" "product steps";
+    align-items: start;
+    column-gap: clamp(2rem, 7vw, 7.5625rem);
+  }
+
+  .whitening .service-intro {
+    grid-area: intro;
+  }
+
+  .whitening-kit {
+    grid-area: kit;
+  }
+
+  .whitening-options {
+    grid-area: options;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25em;
+  }
+
+  .whitening-options h3 {
+    margin-block-end: 0.5em;
+    font-size: 1.667em;
+  }
+
+  .whitening-product {
+    grid-area: product;
+  }
+
+  .whitening-steps {
+    grid-area: steps;
+  }
+
+  .whitening-booking {
+    display: none;
+  }
+
+  .service-steps.whitening {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15em;
+  }
+
+  .service-steps.whitening::before {
+    position: absolute;
+    inset: 1.125em auto 0 1.125em;
+    border-inline-start: var(--border-fine) solid var(--color-accent);
+    content: "";
+  }
+
+  .service-steps.whitening li {
+    position: relative;
+    column-gap: 1.125em;
+  }
+
+  .whitening .step-number {
+    background: var(--color-surface);
+  }
+
+  .whitening .step-copy {
+    padding-block-start: 1.1em;
+  }
+}

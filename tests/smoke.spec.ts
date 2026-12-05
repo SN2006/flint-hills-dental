@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const routes = [
   { path: "/", title: "Home", heading: "Welcome to Flint Hills Dental PA" },
   { path: "/about-us/", heading: "About Us", desktopLabel: "About" },
-  { path: "/services/", heading: "Services" },
+  { path: "/services/", title: "Services", heading: "Our Services" },
   { path: "/patient-forms/", heading: "Patient Forms" },
   { path: "/contact-us/", heading: "Contact Us" },
 ];

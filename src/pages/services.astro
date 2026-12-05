@@ -1,5 +1,319 @@
 ---
+import { Image } from "astro:assets";
+import logo from "../assets/images/brand-logo.png";
+import preventivePhoto from "../assets/images/services-preventive-smile.jpg";
+import restorativePhoto from "../assets/images/services-preventive-treatment.jpg";
+import crownPhoto from "../assets/images/services-crown-restoration.jpg";
+import cosmeticPhoto from "../assets/images/services-cosmetic-shade-guide.jpg";
+import smileResult from "../assets/images/service-smile-result.jpg";
+import smileAppliance from "../assets/images/service-smile-aligner.jpg";
+import guardPhoto from "../assets/images/service-sports-mouthguard.jpg";
+import whiteningKit from "../assets/images/service-whitening-kit.png";
+import whiteningProduct from "../assets/images/services-whitening-product.jpg";
+import ConsultationAppointment from "../components/sections/ConsultationAppointment.astro";
+import RestorativeTreatments from "../components/sections/services/RestorativeTreatments.astro";
+import ServiceBookingLink from "../components/sections/services/ServiceBookingLink.astro";
+import ServiceDetailText from "../components/sections/services/ServiceDetailText.astro";
+import ServiceIntroduction from "../components/sections/services/ServiceIntroduction.astro";
+import ServicePhoto from "../components/sections/services/ServicePhoto.astro";
+import ServiceSteps from "../components/sections/services/ServiceSteps.astro";
+import ServiceTitle from "../components/sections/services/ServiceTitle.astro";
+import {
+  cosmetic,
+  crowns,
+  preventive,
+  restorative,
+  serviceOverview,
+  smile,
+  sports,
+  whitening,
+} from "../data/services";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import "../styles/services.css";
+
+const photoSizes =
+  "(min-width: 108rem) 740px, (min-width: 60rem) 43vw, (min-width: 46rem) 46vw, calc(90vw - 19px)";
+const stackedPhotoSizes =
+  "(min-width: 108rem) 712px, (min-width: 60rem) 42vw, calc(90vw - 19px)";
+const smileSizes =
+  "(min-width: 108rem) 400px, (min-width: 60rem) 24vw, (min-width: 46rem) 22vw, calc(45vw - 15px)";
 ---
 
-<SiteLayout title="Services" />
+<SiteLayout
+  title="Services"
+  description="Explore preventive, restorative and cosmetic dentistry, same-day crowns, smile transitions, sports guards and teeth whitening at Flint Hills Dental."
+  mainVariant="composed"
+>
+  <div class="services-page">
+    <div class="service-overview content-container">
+      <p class="service-eyebrow">What we do</p>
+      <h1 id="services-heading">
+        Our <span>Services</span>
+      </h1>
+      <nav aria-label="Services overview">
+        <ul role="list">
+          {serviceOverview.map((service) => (
+            <li>
+              <a href={`#${service.id}`}>
+                <ServiceTitle {service} />
+              </a>
+            </li>
+          ))}
+          <li class="overview-brand" aria-hidden="true">
+            <Image
+              src={logo}
+              alt=""
+              width={214}
+              widths={[214, 428]}
+              sizes="214px"
+              format="webp"
+              loading="lazy"
+              fetchpriority="low"
+            />
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <section
+      class="service-section preventive content-container"
+      id={preventive.intro.id}
+      aria-labelledby="preventive-dentistry-heading"
+      tabindex="-1"
+    >
+      <div class="service-lead">
+        <ServiceIntroduction service={preventive.intro} />
+        <div class="service-photo">
+          <ServicePhoto
+            src={preventivePhoto}
+            alt="A person smiling through a heart made with their hands"
+            sizes={photoSizes}
+            priority
+          />
+        </div>
+        <div class="service-card checkup">
+          <p class="card-label">Checkup</p>
+          <ServiceDetailText detail={preventive.checkup} />
+        </div>
+      </div>
+      <ul class="preventive-details" role="list">
+        {preventive.details.map((detail, index) => (
+          <li class="service-rule">
+            <p class="card-label" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            <ServiceDetailText {detail} />
+          </li>
+        ))}
+      </ul>
+      <ServiceBookingLink />
+    </section>
+
+    <section
+      class="service-section restorative content-container"
+      id={restorative.intro.id}
+      aria-labelledby="restorative-dentistry-heading"
+      tabindex="-1"
+    >
+      <div class="service-lead">
+        <ServiceIntroduction service={restorative.intro} />
+        <div class="service-photo">
+          <ServicePhoto
+            src={restorativePhoto}
+            alt="Gloved hands using dental instruments to examine a patient's teeth"
+            sizes={photoSizes}
+          />
+        </div>
+      </div>
+      <h3 class="steps-heading">Steps</h3>
+      <ServiceSteps steps={restorative.steps} variant="phases" />
+      <RestorativeTreatments />
+      <ServiceBookingLink />
+    </section>
+
+    <section
+      class="service-section crowns content-container"
+      id={crowns.intro.id}
+      aria-labelledby="same-day-crowns-heading"
+      tabindex="-1"
+    >
+      <div class="service-lead">
+        <ServiceIntroduction service={crowns.intro} />
+        <div class="service-photo">
+          <ServicePhoto
+            src={crownPhoto}
+            alt="Illustration of a dental crown positioned above a prepared tooth"
+            sizes={photoSizes}
+          />
+        </div>
+        <div class="lead-detail service-rule">
+          <ServiceDetailText detail={crowns.indication} />
+        </div>
+      </div>
+      <div class="cerec-process">
+        <h3 class="line-heading">How CEREC Treatment Works</h3>
+        <ServiceSteps steps={crowns.steps} variant="cerec" />
+      </div>
+      <div class="service-pair">
+        {crowns.details.map((detail) => (
+          <div class="service-rule">
+            <ServiceDetailText {detail} />
+          </div>
+        ))}
+      </div>
+      <ServiceBookingLink />
+    </section>
+
+    <section
+      class="service-section cosmetic content-container"
+      id={cosmetic.intro.id}
+      aria-labelledby="cosmetic-dentistry-heading"
+      tabindex="-1"
+    >
+      <ServiceIntroduction service={cosmetic.intro} />
+      <div class="service-photo">
+        <ServicePhoto
+          src={cosmeticPhoto}
+          alt="A tooth shade guide held beside a smile"
+          sizes={stackedPhotoSizes}
+        />
+      </div>
+      <div class="cosmetic-details">
+        {cosmetic.details.map((detail) => (
+          <div class="service-rule">
+            <ServiceDetailText
+              {detail}
+              whiteningLink={detail.title === "Teeth Whitening"}
+            />
+          </div>
+        ))}
+        <ServiceBookingLink />
+      </div>
+    </section>
+
+    <section
+      class="service-section smile content-container"
+      id={smile.intro.id}
+      aria-labelledby="smile-transitions-heading"
+      tabindex="-1"
+    >
+      <div class="service-lead">
+        <ServiceIntroduction service={smile.intro} />
+        <div class="smile-photos">
+          <div class="service-photo smile-result">
+            <ServicePhoto
+              src={smileResult}
+              alt="Close-up of a smiling mouth"
+              sizes={smileSizes}
+              widths={[160, 240, 320, 400, 480, 640, 800]}
+            />
+          </div>
+          <div class="service-photo smile-appliance">
+            <ServicePhoto
+              src={smileAppliance}
+              alt="A person holding a removable set of teeth in front of their mouth"
+              sizes={smileSizes}
+              widths={[160, 240, 320, 400, 480, 640, 800]}
+            />
+          </div>
+        </div>
+        <div class="lead-detail service-rule">
+          <ServiceDetailText detail={smile.uses} />
+        </div>
+      </div>
+      <div class="smile-process">
+        <h3>How Does It Work?</h3>
+        <ServiceSteps steps={smile.steps} variant="smile" />
+      </div>
+      <div class="service-pair smile-cards">
+        <div class="service-card">
+          <ServiceDetailText detail={smile.suitability} />
+        </div>
+        <div class="service-card smile-comparison">
+          <p>{smile.comparison}</p>
+        </div>
+      </div>
+      <ServiceBookingLink />
+    </section>
+
+    <section
+      class="sports"
+      id={sports.intro.id}
+      aria-labelledby="sports-guards-heading"
+      tabindex="-1"
+    >
+      <div class="service-section content-container">
+        <div class="service-lead">
+          <ServiceIntroduction service={sports.intro} />
+          <div class="service-photo">
+            <ServicePhoto
+              src={guardPhoto}
+              alt="A gloved hand holding a blue and white mouthguard beside a football"
+              sizes={photoSizes}
+            />
+          </div>
+        </div>
+        <div class="service-card guard-benefits">
+          <h3>
+            Why Choose a <span>Custom Guard?</span>
+          </h3>
+          <div class="service-pair">
+            {sports.benefits.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+        <div class="guard-care">
+          <div class="service-rule">
+            <ServiceDetailText detail={sports.fitting} />
+          </div>
+          <div class="service-rule guard-maintenance">
+            <ServiceDetailText detail={sports.care} />
+          </div>
+          <ServiceBookingLink />
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="service-section whitening content-container"
+      id={whitening.intro.id}
+      aria-labelledby="teeth-whitening-heading"
+      tabindex="-1"
+    >
+      <ServiceIntroduction service={whitening.intro} />
+      <div class="service-photo whitening-kit">
+        <ServicePhoto
+          src={whiteningKit}
+          alt="Whitening kit advertisement with a smile, trays and gel, reading ‘Get a whiter, brighter smile’"
+          sizes={stackedPhotoSizes}
+        />
+      </div>
+      <div class="whitening-options">
+        {whitening.options.map((detail, index) => (
+          <div class="service-card">
+            <p class="card-label">Option {index + 1}</p>
+            <ServiceDetailText {detail} />
+          </div>
+        ))}
+      </div>
+      <div class="service-photo whitening-product">
+        <ServicePhoto
+          src={whiteningProduct}
+          alt="Opalescence Custom whitening kit box on a round display stand"
+          sizes={stackedPhotoSizes}
+        />
+      </div>
+      <div class="whitening-steps">
+        <ServiceSteps steps={whitening.steps} variant="whitening" />
+      </div>
+      <div class="whitening-booking">
+        <ServiceBookingLink />
+      </div>
+    </section>
+
+    <div class="content-container">
+      <ConsultationAppointment placement="services" />
+    </div>
+  </div>
+</SiteLayout>

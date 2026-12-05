@@ -75,6 +75,20 @@ The About Us page uses 16 byte-identical copies of prepared sources in `src/asse
 
 Original clinic photo masters and permission records are pending. Keep the candidate artwork and reference comparisons private.
 
+## Phase 6.2 local application assets
+
+The Services page adds five prepared images at byte-identical application paths in `src/assets/images/`. Sizes and source PDF objects are in the [Services imagery table](#services-imagery). Each remains a publication candidate under Q6.
+
+| Services use | Asset | Implementation |
+| --- | --- | --- |
+| Preventative Care | `services-preventive-smile.jpg` | Responsive heart-shaped smile crop. The lead image is the only Services artwork with high fetch priority. |
+| Restorative Dentistry | `services-preventive-treatment.jpg` | Responsive chairside crop from the portrait source. The prepared filename is historical. |
+| Same-Day Crowns | `services-crown-restoration.jpg` | Landscaped crown illustration as shown in the detail references. |
+| Cosmetic Dentistry | `services-cosmetic-shade-guide.jpg` | Portrait on desktop and a square crop on mobile. |
+| Teeth Whitening | `services-whitening-product.jpg` | Square boxed Opalescence product. Manufacturer permission is pending for both whitening artworks. |
+
+Services reuses the Home source files for the two Smile Transitions photos, sports guard, and whitening advertisement. It also reuses the brand mark, calendar and arrow artwork, and the About Us team appointment JPEG. The smaller mobile team crop remains private. All photos use local responsive WebP with CSS crop boxes and lazy loading below the lead artwork. Desktop and mobile framing use the same local master per composition. PDF-derived crops have finite detail at high pixel densities. Clinic content, brand, patient or staff likenesses, source provenance and publication rights remain subject to approval. [Open questions](open-questions.md#production-approvals-and-release-decisions)
+
 ## Sources and extraction
 
 - **Figma fill** means the largest source image delivered by the standalone layer download tool, copied byte for byte. It preserves the intrinsic canvas. The designer's original files and third-party rights have yet to be established. For each of nine retrieved subjects, Figma also returned a lower-resolution version. Only the full-resolution copy is retained.
@@ -119,8 +133,8 @@ All rows are **CANDIDATE**, opaque and stored at intrinsic size. Confirm provena
 | `service-sports-clear-guard.jpg` | Home sports guards, clear appliance | Main 35 | 1254 × 1254 JPEG |
 | `service-whitening-kit.png` | Home and Services whitening kit art | Figma fill `283:1273`. Main 47 = Services 4605. Manufacturer permission pending. | 1254 × 1254 PNG |
 | `service-whitening-exam.jpg` | Home whitening, mirror and smile | Main 63 | 1254 × 1254 JPEG |
-| `services-preventive-smile.jpg` | Services overview, smile imagery | Services 4655 | 1122 × 1402 JPEG |
-| `services-preventive-treatment.jpg` | Services preventive section, chairside treatment | Services 4645 | 941 × 1672 JPEG |
+| `services-preventive-smile.jpg` | Services preventative care, smile imagery | Services 4655 | 1122 × 1402 JPEG |
+| `services-preventive-treatment.jpg` | Services restorative section, chairside treatment | Services 4645 | 941 × 1672 JPEG |
 | `services-cosmetic-shade-guide.jpg` | Services cosmetic, shade guide fan | Services 4661 | 1122 × 1402 JPEG |
 | `services-crown-restoration.jpg` | Services same-day crowns, landscape crown illustration | Services 4635 | 1448 × 1086 JPEG |
 | `services-whitening-product.jpg` | Services whitening, boxed product | Services 4613. Manufacturer permission pending. | 1254 × 1254 JPEG |
