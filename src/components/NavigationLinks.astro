@@ -1,0 +1,23 @@
+---
+import { navigation } from "../data/navigation";
+
+interface Props {
+  currentPath: string;
+  desktop?: boolean;
+}
+
+const { currentPath, desktop = false } = Astro.props;
+---
+
+<ul>
+  {navigation.map((item) => (
+    <li>
+      <a
+        href={item.href}
+        aria-current={currentPath === item.href ? "page" : undefined}
+      >
+        {desktop && "desktopLabel" in item ? item.desktopLabel : item.label}
+      </a>
+    </li>
+  ))}
+</ul>

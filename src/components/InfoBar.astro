@@ -1,0 +1,229 @@
+---
+import Pin from "../assets/icons/icon-pin.svg";
+import Phone from "../assets/icons/icon-phone.svg";
+import Clock from "../assets/icons/icon-clock.svg";
+import { clinic, shortAddress } from "../data/clinic";
+
+interface Props {
+  detailsId: string;
+}
+
+const { detailsId } = Astro.props;
+---
+
+<div class="info-bar" data-info-bar>
+  <div class="info-wide content-container">
+    <span class="detail">
+      <Pin class="icon" aria-hidden="true" focusable="false" />
+      {shortAddress}
+    </span>
+    <div class="wide-contact">
+      <a class="detail" href={clinic.phone.href}>
+        <Phone class="icon" aria-hidden="true" focusable="false" />
+        {clinic.phone.label}
+      </a>
+      <div class="wide-hours">
+        <span class="detail">
+          <Clock class="icon" aria-hidden="true" focusable="false" />
+          {clinic.officeHours.weekdaySummary}
+        </span>
+        <span class="friday">{clinic.officeHours.fridaySummary}</span>
+      </div>
+    </div>
+  </div>
+  <div class="info-compact content-container">
+    <div class="variants" id={detailsId}>
+      <span class="detail" data-info-detail data-current>
+        <Pin class="icon" aria-hidden="true" focusable="false" />
+        {shortAddress}
+      </span>
+      <a class="detail" href={clinic.phone.href} data-info-detail>
+        <Phone class="icon" aria-hidden="true" focusable="false" />
+        {clinic.phone.label}
+      </a>
+      <span class="detail" data-info-detail>
+        <Clock class="icon" aria-hidden="true" focusable="false" />
+        {clinic.officeHours.weekdaySummary}
+      </span>
+    </div>
+    <button
+      class="next-detail"
+      type="button"
+      aria-controls={detailsId}
+      aria-label="Show next clinic detail"
+      data-info-next
+      hidden
+    >
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 12 12"
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="m4 2 4 4-4 4" stroke="currentColor" stroke-width="1.25"></path>
+      </svg>
+    </button>
+    <span class="announcement" role="status" data-info-status></span>
+  </div>
+</div>
+
+<script>
+  const bars = Array.from(
+    document.querySelectorAll("[data-info-bar]"),
+    (bar) => ({
+      details: Array.from(
+        bar.querySelectorAll<HTMLElement>("[data-info-detail]"),
+      ),
+      button: bar.querySelector<HTMLButtonElement>("[data-info-next]"),
+      status: bar.querySelector<HTMLElement>("[data-info-status]"),
+    }),
+  );
+  let selected = 0;
+
+  for (const { button, details, status } of bars) {
+    if (!button || !status || !details.length) continue;
+
+    button.addEventListener("click", () => {
+      selected = (selected + 1) % details.length;
+      for (const bar of bars) {
+        bar.details.forEach((detail, index) => {
+          detail.toggleAttribute("data-current", index === selected);
+        });
+      }
+      status.textContent =
+        details[selected].textContent?.trim().replace(/\s+/g, " ") ?? "";
+    });
+    button.hidden = false;
+  }
+</script>
+
+<style>
+  .info-bar {
+    background: linear-gradient(
+      90deg,
+      var(--color-surface),
+      var(--color-surface-cool)
+    );
+    border-block-end: var(--border-default) solid var(--color-accent);
+    font-family: var(--font-serif-support);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .info-wide {
+    display: none;
+  }
+
+  .info-compact {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem;
+    align-items: center;
+    min-block-size: 1.5rem;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .variants {
+    display: grid;
+    grid-column: 2;
+    min-inline-size: 0;
+  }
+
+  .variants > .detail {
+    grid-area: 1 / 1;
+    justify-content: center;
+    gap: 0.625rem;
+    padding-block: 0.2rem;
+  }
+
+  [data-info-detail]:not([data-current]) {
+    visibility: hidden;
+  }
+
+  .detail {
+    display: flex;
+    align-items: center;
+    gap: var(--space-control-gap);
+    min-inline-size: 0;
+  }
+
+  a.detail {
+    min-block-size: 1.5rem;
+  }
+
+  .icon {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: auto;
+    color: var(--color-accent-text);
+  }
+
+  .icon :global(path) {
+    fill: currentColor;
+  }
+
+  .variants .icon {
+    inline-size: 0.6875rem;
+  }
+
+  .next-detail:not([hidden]) {
+    display: grid;
+    grid-column: 3;
+    place-items: center;
+    inline-size: 100%;
+    min-block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .announcement {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 72rem) {
+    .info-compact {
+      display: none;
+    }
+
+    .info-wide {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.25rem 1rem;
+      min-block-size: 3.375rem;
+      padding-block: 0.375rem;
+      font-size: clamp(1rem, 1.16vw, 1.25rem);
+    }
+
+    .wide-contact,
+    .wide-hours {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem clamp(0.75rem, 2.08vw, 2.25rem);
+      min-inline-size: 0;
+    }
+
+    .wide-hours {
+      column-gap: var(--space-control-gap);
+      border-inline-start: var(--border-default) solid var(--color-accent);
+      padding-inline-start: clamp(0.75rem, 2.08vw, 2.25rem);
+    }
+
+    .friday {
+      border-inline-start: var(--border-default) solid var(--color-accent);
+      padding-inline-start: 0.875rem;
+    }
+  }
+</style>

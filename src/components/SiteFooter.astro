@@ -1,0 +1,262 @@
+---
+import Pin from "../assets/icons/icon-pin.svg";
+import { clinic } from "../data/clinic";
+import { directionsPath } from "../data/navigation";
+import BrandLink from "./BrandLink.astro";
+---
+
+<footer class="site-footer">
+  <div class="content-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <BrandLink placement="footer" />
+      </div>
+      <section class="footer-contact" aria-labelledby="footer-contact-title">
+        <h2 id="footer-contact-title">Contact us</h2>
+        <address>
+          <p>
+            <strong>Address:</strong>
+            {` ${clinic.address.street}, `}
+            <span class="address-line">{`${clinic.address.locality}, `}</span>
+            <span class="address-line">{clinic.address.country}</span>
+          </p>
+          <p>
+            <strong>Phone:</strong>{" "}
+            <a href={clinic.phone.href}>{clinic.phone.label}</a>{" "}
+            <span class="address-line">or {clinic.phone.vanity}</span>
+          </p>
+          <p>
+            <strong>Fax:</strong>{" "}
+            <a href={clinic.fax.href}>{clinic.fax.label}</a>
+          </p>
+        </address>
+      </section>
+      <section class="footer-hours" aria-labelledby="footer-hours-title">
+        <h2 id="footer-hours-title">Office hours</h2>
+        <dl>
+          {clinic.officeHours.rows.map(({ day, hours }) => (
+            <div>
+              <dt>{day}:</dt>
+              <dd>{hours}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section
+        class="footer-directions"
+        aria-labelledby="footer-directions-title"
+      >
+        <div class="directions-card">
+          <Pin class="directions-icon" aria-hidden="true" focusable="false" />
+          <h2 id="footer-directions-title">Directions</h2>
+          <a href={directionsPath}>Visit &amp; Contact</a>
+        </div>
+      </section>
+    </div>
+    <p class="copyright">
+      <span>
+        All Content © {clinic.copyrightYear} {clinic.name}
+      </span>
+      <span class="copyright-divider" aria-hidden="true">
+        |
+      </span>
+      <span>All Rights Reserved</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .footer-grid {
+    display: grid;
+    padding-block-start: 1.25rem;
+    border-block-start: var(--border-default) solid var(--color-accent);
+  }
+
+  .footer-brand :global(.brand-link) {
+    margin-inline-start: -0.3125rem;
+  }
+
+  .footer-contact {
+    padding-block: 0.9375rem var(--space-stack-gap);
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  address p {
+    margin-block-end: 0.625rem;
+  }
+
+  address p:last-child {
+    margin-block-end: 0;
+  }
+
+  h2 {
+    margin-block-end: 0.9375rem;
+    color: var(--color-accent-text);
+    font-size: 1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .footer-hours,
+  .footer-directions {
+    padding-block: var(--space-stack-gap);
+    border-block-start: var(--border-default) solid var(--color-accent);
+  }
+
+  dl {
+    display: grid;
+    row-gap: 0.5625rem;
+    margin: 0;
+  }
+
+  dt,
+  dd {
+    display: inline;
+    margin: 0;
+  }
+
+  dt {
+    margin-inline-end: 0.4em;
+    font-weight: 700;
+  }
+
+  .directions-card {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.625rem;
+    max-inline-size: 29.125rem;
+    aspect-ratio: 878 / 564;
+    margin-inline: auto;
+    padding: var(--space-stack-gap);
+    border: var(--border-default) solid var(--color-control-border);
+    border-radius: var(--radius-card);
+    background: linear-gradient(
+      135deg,
+      var(--color-surface),
+      var(--color-surface-cool)
+    );
+    text-align: center;
+  }
+
+  .directions-card h2 {
+    margin: 0;
+  }
+
+  .directions-card a {
+    display: grid;
+    align-items: center;
+    min-block-size: 1.5rem;
+  }
+
+  .directions-icon {
+    inline-size: 1.25rem;
+    block-size: auto;
+    color: var(--color-accent-text);
+  }
+
+  .directions-icon :global(path) {
+    fill: currentColor;
+  }
+
+  .site-footer a:hover {
+    color: var(--color-accent-text);
+  }
+
+  .copyright {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-block: var(--space-stack-gap);
+    border-block-start: var(--border-default) solid var(--color-accent);
+    color: var(--color-text-muted);
+  }
+
+  .copyright-divider {
+    display: none;
+  }
+
+  @media (min-width: 72rem) {
+    .site-footer {
+      font-size: clamp(1rem, 1.16vw, 1.25rem);
+    }
+
+    .footer-grid {
+      grid-template-columns:
+        minmax(0, 246fr) minmax(0, 352fr) minmax(0, 391fr)
+        minmax(0, 539fr);
+      padding-block: 2.4375rem 1.875rem;
+    }
+
+    .footer-brand {
+      --brand-width: clamp(7.5rem, 11.81vw, 12.75rem);
+      padding-block-start: 0.375rem;
+      padding-inline-end: 1rem;
+    }
+
+    .footer-brand :global(.brand-link) {
+      margin-inline-start: -0.5rem;
+    }
+
+    .footer-contact,
+    .footer-hours,
+    .footer-directions {
+      border-block-start: 0;
+      border-inline-start: var(--border-default) solid var(--color-accent);
+    }
+
+    .footer-contact {
+      padding: 0.875rem 0.625rem 0 clamp(0.75rem, 2.08vw, 2.25rem);
+    }
+
+    .footer-hours {
+      padding: 0.875rem 0.625rem 0 clamp(0.75rem, 2.84vw, 3.125rem);
+    }
+
+    h2 {
+      margin-block-end: 0.875rem;
+      font-size: 1.1em;
+    }
+
+    address p {
+      margin-block-end: 1.25rem;
+    }
+
+    .address-line {
+      display: block;
+    }
+
+    dl {
+      row-gap: 0.875rem;
+    }
+
+    .footer-directions {
+      padding: 0 clamp(0.25rem, 1.33vw, 1.4375rem) 0
+        clamp(0.75rem, 2.84vw, 3.125rem);
+    }
+
+    .directions-card {
+      aspect-ratio: 466 / 261;
+    }
+
+    .copyright {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      color: var(--color-text);
+      font-size: 0.9375rem;
+    }
+
+    .copyright-divider {
+      display: inline;
+    }
+  }
+</style>

@@ -9,7 +9,20 @@ Phase 2.2 prepared local assets from the approved design and Phase 2.1 reference
 | BLOCKED | 1 | Private map image available. Provider permission and attribution approval are pending. |
 | NOT_AVAILABLE | 2 | Clean standalone mobile menu and close icons remain unavailable. |
 
-Counts are per distinct asset file or missing icon. Font notices, page references and separately governed patient documents are outside these counts. Local image and icon paths below are relative to `design-reference/assets/`. The whole `design-reference/` tree is Git-ignored. The licensed fonts are in `src/assets/fonts/` and their release notices are in `public/font-licenses/`. Q6 tracks publication decisions. [Open questions](open-questions.md)
+The counts describe the Phase 2.2 inventory. Font notices, page references and separately governed patient documents are outside these counts. The source paths below are relative to the Git-ignored `design-reference/assets/`. Phase 3 copies authorized shared candidates into the application as listed below. The licensed fonts are in `src/assets/fonts/` and their release notices are in `public/font-licenses/`. Q6 tracks publication decisions. [Open questions](open-questions.md)
+
+## Phase 3 local application assets
+
+The project owner authorized these candidates for development and storage in the private project repository. The standard Astro build includes their generated derivatives. Treat that build as a private development artifact until clinic publication approval is recorded. Keep the original Figma compositions, extraction references, blocked Google Maps image and patient documents out of the application and public distribution.
+
+| Asset and use | Application path | Source and provenance | Development / publication |
+| --- | --- | --- | --- |
+| Clinic logo in header, footer and open-menu storefront treatment | `src/assets/images/brand-logo.png` | Byte-identical copy of the 1774 × 887 transparent Figma fill below. Astro generates responsive WebP files. | Authorized / CANDIDATE. Clinic brand approval pending. |
+| Mobile menu illustration | `src/assets/images/hero-mobile.png` | Byte-identical copy of the 941 × 1672 portrait Figma fill, including menu node `312:2165`. Astro generates responsive WebP files. | Authorized / CANDIDATE. Composite provenance and publication approval pending. |
+| Header appointment calendar | `src/assets/icons/icon-calendar-navy.svg` | Byte-identical PDF vector derivative. The rendered path inherits the control foreground. | Authorized / CANDIDATE. Icon rights pending. |
+| Address, phone, and clock icons | `src/assets/icons/icon-pin.svg`, `src/assets/icons/icon-phone.svg`, `src/assets/icons/icon-clock.svg` | Byte-identical PDF vector derivatives. The pin is shared with the footer directions area. Paths inherit the functional coral foreground. | Authorized / CANDIDATE. Icon rights pending. |
+| Favicon | `src/assets/images/brand-favicon.png` | 64 × 64 transparent PNG from the tooth mark in the approved-for-development logo. Cropped and resized without changing the source logo. | Authorized / CANDIDATE. Same clinic brand approval as the logo. |
+| Open menu, close menu and Info Bar advance cues | Inline paths in `src/components/SiteHeader.astro` and `src/components/InfoBar.astro` | Simple developer-drawn SVG lines. Menu and close geometry follows the local mobile references. | Authorized / shared layout review pending. |
 
 ## Sources and extraction
 

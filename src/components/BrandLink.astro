@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/images/brand-logo.png";
+import { clinic } from "../data/clinic";
+
+interface Props {
+  placement: "header" | "footer";
+}
+
+const { placement } = Astro.props;
+const header = placement === "header";
+const nominalWidth = header ? 214 : 204;
+---
+
+<a class="brand-link" href="/">
+  <Image
+    src={logo}
+    alt={`${clinic.name} home`}
+    width={nominalWidth}
+    widths={[120, nominalWidth, 240, nominalWidth * 2]}
+    sizes={`(min-width: 72rem) ${nominalWidth}px, 120px`}
+    format="webp"
+    loading={header ? "eager" : "lazy"}
+  />
+</a>
+
+<style>
+  .brand-link {
+    display: block;
+    inline-size: var(--brand-width, 7.5rem);
+    max-inline-size: 100%;
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+  }
+</style>

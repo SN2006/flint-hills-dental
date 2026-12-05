@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const routes = [
   { path: "/", heading: "Home" },
-  { path: "/about-us/", heading: "About Us" },
+  { path: "/about-us/", heading: "About Us", desktopLabel: "About" },
   { path: "/services/", heading: "Services" },
   { path: "/patient-forms/", heading: "Patient Forms" },
   { path: "/contact-us/", heading: "Contact Us" },
@@ -34,8 +34,11 @@ test("public routes and navigation work in production preview", async ({
   await expect(page.getByRole("main")).toBeFocused();
 
   const navigation = page.getByRole("navigation", { name: "Primary" });
-  for (const { path, heading } of routes) {
-    const link = navigation.getByRole("link", { name: heading, exact: true });
+  for (const { path, heading, desktopLabel } of routes) {
+    const link = navigation.getByRole("link", {
+      name: desktopLabel ?? heading,
+      exact: true,
+    });
     await expect(link).toHaveAttribute("href", path);
     await link.click();
     await expect(page).toHaveURL(path);

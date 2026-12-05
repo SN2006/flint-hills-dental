@@ -1,4 +1,8 @@
 ---
+import { getImage } from "astro:assets";
+import faviconSource from "../assets/images/brand-favicon.png";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -6,13 +10,11 @@ interface Props {
 }
 
 const { title } = Astro.props;
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about-us/", label: "About Us" },
-  { href: "/services/", label: "Services" },
-  { href: "/patient-forms/", label: "Patient Forms" },
-  { href: "/contact-us/", label: "Contact Us" },
-];
+const favicon = await getImage({
+  src: faviconSource,
+  width: 64,
+  format: "png",
+});
 ---
 
 <!doctype html>
@@ -20,29 +22,31 @@ const links = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={favicon.src} type="image/png" sizes="64x64" />
     <title>{title} | Flint Hills Dental</title>
   </head>
   <body>
     <a class="skip-link" href="#main-content">
       Skip to content
     </a>
-    <nav class="content-container" aria-label="Primary">
-      <ul>
-        {links.map(({ href, label }) => (
-          <li>
-            <a
-              href={href}
-              aria-current={Astro.url.pathname === href ? "page" : undefined}
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <SiteHeader />
     <main class="content-container" id="main-content" tabindex="-1">
       <h1>{title}</h1>
       <slot />
     </main>
+    <SiteFooter />
   </body>
 </html>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100svh;
+  }
+
+  main {
+    flex-grow: 1;
+    padding-block: var(--space-stack-gap);
+  }
+</style>
