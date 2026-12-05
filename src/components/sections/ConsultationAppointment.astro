@@ -1,28 +1,48 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import AppointmentForm from "../AppointmentForm.astro";
 import teamAppointment from "../../assets/images/team-appointment.jpg";
+import teamStorefront from "../../assets/images/team-storefront.jpg";
 
 interface Props {
-  placement?: "about" | "services";
+  placement?: "about" | "services" | "contact";
 }
 
 const { placement = "about" } = Astro.props;
 const services = placement === "services";
-const id = services ? "services-appointment" : "about-appointment";
+const contact = placement === "contact";
+const id = `${placement}-appointment`;
+const Heading = contact ? "h1" : "h2";
+const storefront = contact
+  ? await getImage({
+      src: teamStorefront,
+      width: 1106,
+      widths: [768, 1106, 1536],
+      sizes: "(min-width: 108rem) 1106px, 64vw",
+      format: "webp",
+      quality: 84,
+    })
+  : undefined;
 ---
 
 <section
-  class:list={["consultation-appointment", { services }]}
+  class:list={["consultation-appointment", { services, contact }]}
   id={id}
   aria-labelledby={`${id}-heading`}
-  tabindex={services ? -1 : undefined}
+  tabindex={services || contact ? -1 : undefined}
 >
-  <h2 id={`${id}-heading`}>
+  <Heading class="appointment-heading" id={`${id}-heading`}>
     Schedule an <span>Appointment</span> or Request a{" "}
     <span>Free Consultation</span>
-  </h2>
-  <div class="appointment-photograph">
+  </Heading>
+  <picture class="appointment-photograph">
+    {storefront && (
+      <source
+        media="(min-width: 60rem)"
+        srcset={storefront.srcSet.attribute}
+        sizes={storefront.attributes.sizes}
+      />
+    )}
     <Image
       src={teamAppointment}
       alt="Flint Hills Dental team posing together outside the practice"
@@ -31,16 +51,16 @@ const id = services ? "services-appointment" : "about-appointment";
       sizes="(min-width: 108rem) 800px, (min-width: 60rem) 46vw, (min-width: 46rem) 800px, calc(105vw - 19px)"
       format="webp"
       quality={84}
-      loading="lazy"
-      fetchpriority="low"
+      loading={contact ? "eager" : "lazy"}
+      fetchpriority={contact ? "high" : "low"}
     />
-  </div>
+  </picture>
   <div class="appointment-details">
     <p>
       Appointments cancelled within 24 hours of scheduled time are subject to a
       $50 cancellation fee.
     </p>
-    <AppointmentForm idPrefix={id} />
+    <AppointmentForm idPrefix={id} fallback={contact ? "phone" : "contact"} />
   </div>
 </section>
 
@@ -54,14 +74,14 @@ const id = services ? "services-appointment" : "about-appointment";
     border-block-start: var(--border-fine) solid var(--color-accent);
   }
 
-  h2 {
+  .appointment-heading {
     margin: 0;
     font-size: var(--font-size-section-compact);
     line-height: 1.11;
     letter-spacing: -0.024em;
   }
 
-  h2 span {
+  .appointment-heading span {
     color: var(--color-accent-text);
   }
 
@@ -77,6 +97,7 @@ const id = services ? "services-appointment" : "about-appointment";
   }
 
   .appointment-photograph {
+    display: block;
     inline-size: min(100%, 40rem);
     aspect-ratio: 333 / 268;
     overflow: clip;
@@ -107,7 +128,7 @@ const id = services ? "services-appointment" : "about-appointment";
       padding-block: clamp(3rem, 4.63vw, 5rem) var(--space-section-inset-wide);
     }
 
-    h2 {
+    .appointment-heading {
       grid-area: heading;
       font-size: clamp(2.75rem, 3.71vw, var(--font-size-section-wide));
       line-height: var(--line-height-heading-tight);
@@ -138,7 +159,8 @@ const id = services ? "services-appointment" : "about-appointment";
       scale: 1.03;
     }
   }
-  .services {
+  .services,
+  .contact {
     scroll-margin-block-start: 1rem;
   }
 
@@ -150,6 +172,40 @@ const id = services ? "services-appointment" : "about-appointment";
 
     .services .appointment-photograph {
       margin-block-end: 0;
+    }
+
+    .contact {
+      grid-template-columns: minmax(0, 788fr) minmax(0, 657fr);
+      border-block-start: 0;
+      padding-block: 3.625rem 2rem;
+    }
+
+    .contact .appointment-heading {
+      inline-size: min(calc(100% + 1.5rem), 51rem);
+    }
+
+    .contact .appointment-photograph {
+      position: relative;
+      inline-size: 100%;
+      aspect-ratio: 657 / 509;
+      margin-block-end: 2rem;
+    }
+
+    .contact .appointment-photograph img {
+      position: absolute;
+      inset-inline-end: -33%;
+      inset-block-end: 0;
+      inline-size: 168%;
+      max-inline-size: none;
+      block-size: auto;
+      aspect-ratio: 3 / 2;
+      scale: none;
+    }
+  }
+
+  @media (min-width: 108rem) {
+    .contact {
+      margin-inline-start: -0.5rem;
     }
   }
 </style>

@@ -1,12 +1,15 @@
 ---
 import { appointmentPath } from "../data/navigation";
 import { appointmentFields } from "../data/appointment";
+import { clinic } from "../data/clinic";
 
 interface Props {
   idPrefix?: string;
+  fallback?: "contact" | "phone";
 }
 
-const { idPrefix = "appointment" } = Astro.props;
+const { idPrefix = "appointment", fallback = "contact" } = Astro.props;
+const byPhone = fallback === "phone";
 const mock = __APPOINTMENT_MOCK__;
 const Card = mock ? "form" : "div";
 const Fieldset = mock ? "fieldset" : "div";
@@ -25,8 +28,10 @@ const Fieldset = mock ? "fieldset" : "div";
       </p>
       <noscript>
         <p>
-          JavaScript is required for the mock form. Use the Contact Us link for
-          clinic inquiries.
+          JavaScript is required for the mock form.{" "}
+          {byPhone
+            ? "Call the clinic using the phone link below."
+            : "Use the Contact Us link for clinic inquiries."}
         </p>
       </noscript>
     </div>
@@ -109,7 +114,14 @@ const Fieldset = mock ? "fieldset" : "div";
     {mock
       ? "For a clinic inquiry, "
       : "Online appointment requests are unavailable. "}
-    <a href={appointmentPath}>Contact us to request an appointment</a>.
+    {byPhone ? (
+      <a href={clinic.phone.href}>
+        Call {clinic.phone.label} to request an appointment
+      </a>
+    ) : (
+      <a href={appointmentPath}>Contact us to request an appointment</a>
+    )}
+    .
   </p>
 </div>
 

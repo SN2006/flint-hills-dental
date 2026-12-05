@@ -69,7 +69,7 @@ npm run dev
 
 ## Appointment mock
 
-The public profile uses `npm run build` and serves `dist/`. The appointment section displays the inactive preview and Contact Us link regardless of mock environment variables.
+The public profile uses `npm run build` and serves `dist/`. Appointment sections display an inactive preview regardless of mock environment variables. Contact Us offers a callable clinic number, while Home, About Us and Services link to Contact Us.
 
 Run the mock locally with the pinned runtime. Copy `.env.example` to the ignored `.env.mock` and set `APPOINTMENT_MOCK_RECIPIENT` to the development recipient documented in [the architecture](docs/architecture.md#minimal-delivery-and-safety-controls). A process environment value takes precedence over the file. The tests supply a synthetic recipient independently.
 

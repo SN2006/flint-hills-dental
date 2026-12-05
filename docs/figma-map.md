@@ -12,7 +12,7 @@ The supplied design references identify five public destinations. The desktop an
 | About Us | [180:497](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=180-497) | [382:3536](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=382-3536) | Metadata for both |
 | Services | [263:925](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=263-925) | [397:5149](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=397-5149) | Local desktop PDF and mobile PNG. |
 | Patient Forms | [210:1102](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=210-1102) | [376:2887](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=376-2887) | Navigation label observed. Both frames blocked. |
-| Contact Us | [194:908](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=194-908) | [393:4861](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=393-4861) | Desktop metadata. Mobile blocked. |
+| Contact Us | [194:908](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=194-908) | [393:4861](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=393-4861) | Local desktop PDF and mobile PNG. |
 | Burger Menu | — | [312:2031](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=312-2031) | Open menu metadata |
 | Info Bar variants | [312:1834](https://www.figma.com/design/nGmr1XPhv1EAKjnfhJzMBI/Dental?node-id=312-1834) | — | Component-set metadata. Each of the three variants measures 393 × 25px. Variant contents and switching behavior are unverified. |
 
@@ -58,7 +58,7 @@ Phase 6.1 used the local `About Us.pdf` and `mobile/about-us.png` exports for co
 
 - **Services desktop.** Overview with seven service tile instances and a logo tile `288:1397`, preventive care `272:929`, restorative dentistry `247:1614`, same-day crowns `263:702`, cosmetic dentistry `279:1080`, smile transitions `281:1132`, sports guards `281:1205`, teeth whitening `283:1265`, appointment request `434:6610`, and footer `430:6505`. Detailed sections combine procedure copy and imagery with treatments, numbered steps, or related content where shown. The local mobile export supplies the seven overview tiles and the full detail copy, including all six restorative treatments. Phase 6.2 uses native section links for the tiles and routes the in-page booking controls to the shared consultation appointment section. The reference does not establish prototype destinations.
 - **Patient Forms.** Both menus show a Patient Forms destination. Section order, document names and counts, download controls, and patient instructions remain unverified.
-- **Contact Us desktop.** The header precedes an appointment or free consultation request with cancellation copy and an adjacent photo `194:816`. The footer `430:6575` supplies the address, phone, fax, hours, map, and copyright. The mobile layout remains unverified.
+- **Contact Us.** The desktop header precedes the consultation title, cancellation copy, form `194:817` and adjacent photo `194:816`. The mobile export places a different team photo between the title and cancellation copy, above the stacked form. The footer `430:6575` supplies the address, phone, fax, hours, map and copyright. [Local reference coverage](design-system.md#reference-coverage)
 
 ## Navigation, shared components, and states
 

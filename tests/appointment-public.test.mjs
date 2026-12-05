@@ -32,4 +32,11 @@ test("the public artifact has no appointment intake, endpoint or client submissi
     assert.ok(page.includes("Online appointment requests are unavailable."));
     assert.ok(page.includes("Contact us to request an appointment"));
   }
+  const contact = await readFile(join("dist", "contact-us/index.html"), "utf8");
+  assert.ok(contact.includes("Online appointment requests are unavailable."));
+  assert.match(
+    contact,
+    /href="tel:\+17853213455"[^>]*>Call \(785\) 321-3455 to request an appointment/,
+  );
+  assert.ok(!contact.includes("Contact us to request an appointment"));
 });

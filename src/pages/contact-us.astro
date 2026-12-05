@@ -1,5 +1,14 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import ConsultationAppointment from "../components/sections/ConsultationAppointment.astro";
 ---
 
-<SiteLayout title="Contact Us" />
+<SiteLayout
+  title="Contact Us"
+  description="Contact Flint Hills Dental in Saint Marys, Kansas for appointments, office hours and clinic information."
+  mainVariant="composed"
+>
+  <div class="content-container">
+    <ConsultationAppointment placement="contact" />
+  </div>
+</SiteLayout>

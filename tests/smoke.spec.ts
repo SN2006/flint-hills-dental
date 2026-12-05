@@ -4,8 +4,16 @@ const routes = [
   { path: "/", title: "Home", heading: "Welcome to Flint Hills Dental PA" },
   { path: "/about-us/", heading: "About Us", desktopLabel: "About" },
   { path: "/services/", title: "Services", heading: "Our Services" },
-  { path: "/patient-forms/", heading: "Patient Forms" },
-  { path: "/contact-us/", heading: "Contact Us" },
+  {
+    path: "/patient-forms/",
+    title: "Patient Forms",
+    heading: "Please Fill Out These Forms",
+  },
+  {
+    path: "/contact-us/",
+    title: "Contact Us",
+    heading: "Schedule an Appointment or Request a Free Consultation",
+  },
 ];
 
 test("public routes and navigation work in production preview", async ({

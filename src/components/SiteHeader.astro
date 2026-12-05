@@ -19,7 +19,14 @@ const currentPath = Astro.url.pathname;
       <nav class="desktop-nav" aria-label="Primary">
         <NavigationLinks currentPath={currentPath} desktop />
       </nav>
-      <a class="appointment-link" href={appointmentPath}>
+      <a
+        class="appointment-link"
+        href={
+          currentPath === appointmentPath
+            ? "#contact-appointment"
+            : appointmentPath
+        }
+      >
         <Calendar class="calendar" aria-hidden="true" focusable="false" />
         Book an appointment
       </a>

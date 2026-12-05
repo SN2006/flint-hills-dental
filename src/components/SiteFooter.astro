@@ -11,7 +11,12 @@ import BrandLink from "./BrandLink.astro";
       <div class="footer-brand">
         <BrandLink placement="footer" />
       </div>
-      <section class="footer-contact" aria-labelledby="footer-contact-title">
+      <section
+        class="footer-contact"
+        id="clinic-contact"
+        tabindex="-1"
+        aria-labelledby="footer-contact-title"
+      >
         <h2 id="footer-contact-title">Contact us</h2>
         <address>
           <p>
@@ -49,7 +54,15 @@ import BrandLink from "./BrandLink.astro";
         <div class="directions-card">
           <Pin class="directions-icon" aria-hidden="true" focusable="false" />
           <h2 id="footer-directions-title">Directions</h2>
-          <a href={directionsPath}>Visit &amp; Contact</a>
+          <a
+            href={
+              Astro.url.pathname === directionsPath
+                ? "#clinic-contact"
+                : directionsPath
+            }
+          >
+            Visit &amp; Contact
+          </a>
         </div>
       </section>
     </div>

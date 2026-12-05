@@ -110,7 +110,7 @@ Images in this table are opaque except for the logo.
 | `home-appointment.png` | Person holding a dental model in the Home desktop photo band and mobile appointment section | Figma fill `135:1644`. Main 29. Mobile reference `343:2434` matches visually. | 1448 × 1086 PNG | CANDIDATE. Confirm shared mobile source, crop, overlay and subject permission. |
 | `team-practice.png` | About Us practice intro group photo | Figma fills `188:725` / `389:4816` share a source hash and match About Us PDF 93. | 1536 × 1024 PNG | CANDIDATE. Confirm approved photo, focal area and depicted staff consent. |
 | `team-appointment.jpg` | Desktop About Us and Services appointment group photo | About Us PDF 25 and Services PDF 4599 share the same JPEG payload. | 1536 × 1024 JPEG | CANDIDATE. Confirm approved photo and subject consent. |
-| `team-storefront.jpg` | Desktop Contact Us group photo in front of clinic | Contact Us PDF 25. Desktop appointment imagery references `201:941` / `201:979`. | 1536 × 1024 JPEG | CANDIDATE. Confirm photo permission and crop. |
+| `team-storefront.jpg` | Desktop Contact Us group photo in front of clinic | Contact Us PDF 25. Desktop appointment imagery references `201:941` / `201:979`. | 1536 × 1024 JPEG | Integrated for private development in Phase 6.4. Publication approval pending. |
 | `team-appointment-mobile-crop.png` | Private mobile appointment comparison | Interior crop from `mobile/contact-us.png`, frame `393:4861`, x35 y361 at 1×, excluding the surrounding border. Phase 6.1 matched the About Us mobile scene to the prepared `team-appointment.jpg` through direct comparison. | 323 × 255 PNG, opaque | CANDIDATE. Limited resolution and crop flexibility. Retained as a reference. |
 | `patient-forms-illustration.png` | Patient Forms still life of printed forms | Figma fill `210:1219`. Patient Forms PDF 30 and mobile `376:2862` match visually. | 1254 × 1254 PNG | CANDIDATE. Clinic must verify sample content and publication rights. |
 | `footer-map.jpg` | Footer directions artwork | Main 19 with mask 17. Same JPEG in Main1300 24, About Us 19, Services 4593, Patient Forms 24 and Contact Us 15. Figma `135:1695` / `367:2751`. | 878 × 564 JPEG | BLOCKED. Contains Google attribution, map terms and rendered zoom controls. Obtain authorized artwork, required attribution and an approved directions URL. Keep the candidate private. |
@@ -198,3 +198,12 @@ Use explicit weight descriptors when implementing the local faces and retain the
 
 - **Patient documents.** Both widths display New Patient Information Form, Medical History Form, Records Release Form, “HIPPA Notice of Privacy Practices” as spelled in the design, and Apollonia Plan. The desktop PDF has annotations for the first three candidate files, named `New_Patient_Information_Form.pdf`, `Medical_History_Form.pdf`, and `Records_Release.pdf`. Document downloads were outside phase scope. Q3 governs actual files, accessibility, version, final titles, destinations and handoff.
 - **Reviews and social links.** Home PDF annotations and Figma `345:2487`, `345:2491`, `345:2496` identify Google and Facebook destination candidates, including the Facebook “See more” destination. Q5 governs links and Q6 governs testimonial publication.
+
+## Phase 6.3 private development asset
+
+- `src/assets/images/patient-forms-illustration.png` is the prepared 1254 × 1254 Patient Forms still life, used with responsive WebP derivatives. The source remains a private development candidate; clinic review of the sample content and publication rights is required before release.
+
+## Phase 6.4 private development assets
+
+- `src/assets/images/team-storefront.jpg` is a byte-identical copy of the prepared 1536 × 1024 desktop photograph. Astro generates 768px, 1106px and 1536px WebP widths. CSS frames the crop from the full source.
+- The compact layout reuses `src/assets/images/team-appointment.jpg` and its existing responsive derivatives. The separate comparison crop and the blocked footer map stay in the private design references. Photo provenance, depicted staff consent and publication rights remain subject to Q6. [Open questions](open-questions.md#production-approvals-and-release-decisions)

@@ -1,5 +1,168 @@
----
+﻿---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import SeniorOffer from "../components/sections/home/SeniorOffer.astro";
+import illustration from "../assets/images/patient-forms-illustration.png";
+
+interface PatientDocument {
+  title: string;
+}
+const documents: PatientDocument[] = [
+  { title: "New Patient Information Form" },
+  { title: "Medical History Form" },
+  { title: "Records Release Form" },
+  { title: "HIPPA Notice of Privacy Practices" },
+  { title: "Apollonia Plan" },
+];
 ---
 
-<SiteLayout title="Patient Forms" />
+<SiteLayout
+  title="Patient Forms"
+  description="Patient forms information for Flint Hills Dental in Saint Marys, Kansas."
+  mainVariant="composed"
+>
+  <section
+    class="content-container patient-forms"
+    aria-labelledby="forms-heading"
+  >
+    <div class="intro">
+      <h1 id="forms-heading">
+        Please Fill Out
+        <br /> These <span>Forms</span>
+      </h1>
+      <p>
+        Filling out these forms prior to your first appointment, will help us to
+        better serve you by spending more time on your reason for appointment
+        and less time filling out paper work.
+      </p>
+    </div>
+    <div class="photo">
+      <Image
+        src={illustration}
+        alt="Patient forms arranged on a desk"
+        widths={[416, 640, 960, 1254]}
+        sizes="(min-width: 72rem) 45vw, 100vw"
+        format="webp"
+        loading="eager"
+      />
+    </div>
+    <div class="documents">
+      <p class="availability" id="document-availability">
+        Documents are currently unavailable.
+      </p>
+      <ul aria-describedby="document-availability">
+        {documents.map((document) => (
+          <li>
+            <button type="button" disabled>
+              {document.title}
+              <span class="status">Unavailable</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <SeniorOffer />
+</SiteLayout>
+
+<style>
+  .patient-forms {
+    display: grid;
+    gap: 1.25rem;
+    padding-block-start: 1.5625rem;
+  }
+  h1 {
+    font-size: var(--font-size-section-compact);
+    line-height: 1;
+    margin: 0 0 1.25rem;
+  }
+  h1 span {
+    color: var(--color-accent-text);
+  }
+  .intro p {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-compact);
+    line-height: 1.2;
+    margin: 0;
+    text-align: justify;
+  }
+  .photo {
+    overflow: hidden;
+    border: 1px solid var(--color-accent);
+    border-radius: 1rem;
+    aspect-ratio: 333 / 221;
+  }
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .documents {
+    margin-block-start: 0.625rem;
+  }
+  .availability {
+    font-size: 0.875rem;
+    margin: 0 0 0.625rem;
+  }
+  ul {
+    display: grid;
+    gap: 0.625rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  button {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--color-text);
+    font: 600 1rem var(--font-serif-control);
+    opacity: 1;
+  }
+  .status {
+    display: block;
+    font: 0.75rem var(--font-sans);
+  }
+  @media (min-width: 72rem) {
+    .patient-forms {
+      grid-template-columns: minmax(0, 800fr) minmax(0, 658fr);
+      column-gap: 4.375rem;
+      padding-block-start: 4rem;
+    }
+    .intro {
+      grid-column: 1;
+    }
+    h1 {
+      font-size: clamp(2rem, 3.7vw, var(--font-size-section-wide));
+      white-space: nowrap;
+    }
+    h1 br {
+      display: none;
+    }
+    .intro p {
+      font-size: var(--font-size-body-wide);
+      max-width: 43rem;
+    }
+    .photo {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      aspect-ratio: 658 / 510;
+    }
+    .documents {
+      grid-column: 1;
+    }
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3.125rem;
+      row-gap: 3.125rem;
+    }
+    :global(.senior-offer) {
+      margin-block: 3.125rem;
+    }
+  }
+</style>
