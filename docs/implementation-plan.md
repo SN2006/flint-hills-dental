@@ -46,7 +46,10 @@ Implement the approved development scope using [the architecture](architecture.m
 ## 6. Remaining public pages
 
 - **Scope and dependencies.** After shared layout and the relevant design evidence, review About Us, Services, Patient Forms and Contact Us as separate changes. Reuse the appointment component and mock behavior on evidenced form placements. Use Figma design-to-code, Playwright and visual-regression.
-- **Deliverables.** About Us practice and staff sections, Services overview and details, Patient Forms layout where evidenced, and Contact Us with the evidenced request placement and approved clinic details. Review repeated staff and service patterns before extracting shared components.
+- **6.1 — About Us.** Implement the practice introduction, vision and mission, values, seven staff profiles, and appointment section. Use typed staff data and reuse the Phase 5 form in both build profiles. Compare the local references and audit the group photos and portraits.
+- **6.2 — Services.** Implement the Services overview and details. Confirm tile actions and appointment placements from the relevant references.
+- **6.3 — Patient Forms.** Implement the evidenced layout and preserve the document publication gate until Phase 7 approvals are recorded.
+- **6.4 — Contact Us.** Implement the evidenced appointment placement and clinic contact details using the shared components and existing approval boundaries.
 - **Acceptance and verification.** Each page passes direct route, heading, content, reflow and accessibility checks. Compare reproduced layouts at 1728px and 393px where matching references exist. Document significant deviations and verify developer-designed layouts for visual consistency, hierarchy and behavior across widths. Verify approved anchors, form placements and tile actions.
 - **Blockers and independent work.** Full local desktop and mobile references now cover all five pages. Use established responsive patterns and documented developer decisions for any remaining gaps. Q3 governs document publication and Q6 governs visual asset publication.
 

@@ -52,6 +52,8 @@ Both versions follow the same sequence. The practice intro includes a group phot
 | Appointment request | `201:926` | `389:4710` |
 | Footer | `430:6470` | `430:6284` |
 
+Phase 6.1 used the local `About Us.pdf` and `mobile/about-us.png` exports for content, layout and crop verification. The existing prepared artwork covered both widths. Desktop and mobile comparison details are recorded with the implementation. [About Us design decisions](design-system.md#phase-61-about-us-implementation)
+
 ### Services, Patient Forms, and Contact Us
 
 - **Services desktop.** Overview with seven service tile instances and a logo tile `288:1397`, preventive care `272:929`, restorative dentistry `247:1614`, same-day crowns `263:702`, cosmetic dentistry `279:1080`, smile transitions `281:1132`, sports guards `281:1205`, teeth whitening `283:1265`, appointment request `434:6610`, and footer `430:6505`. Detailed sections combine procedure copy and imagery with treatments, numbered steps, or related content where shown. The mobile layout and overview tile behavior remain unverified.

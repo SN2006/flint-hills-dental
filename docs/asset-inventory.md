@@ -63,6 +63,18 @@ The 1448 × 1086 Home source provides the 333 × 157px mobile crop and the 1528 
 
 The review quotation uses the existing local Radley face. The senior offer uses local type and a CSS divider. The footer keeps the provisional Directions panel while the map artwork remains blocked.
 
+## Phase 6.1 local application assets
+
+The About Us page uses 16 byte-identical copies of prepared sources in `src/assets/images/`. Source hashes match and the imported files are distinct. Astro generates responsive WebP files for private development. Q6 governs public publication and subject consent. [Open questions](open-questions.md#production-approvals-and-release-decisions)
+
+| About Us use | Application assets | Crop and source limits |
+| --- | --- | --- |
+| Practice introduction | `team-practice.png`, 1536 × 1024 | One source for the nearly 4:3 mobile and desktop frames. CSS keeps all six people visible and trims the sides. |
+| Appointment | `team-appointment.jpg`, 1536 × 1024 | The prepared JPEG matches the subjects and poses in both About Us references. CSS frames it separately at both widths. The 323 × 255 Contact Us comparison crop remains in the private design references. |
+| Seven staff profiles | The 14 `staff-*-portrait.jpg` and `staff-*-companion.jpg` files in the [staff source table](#staff-portraits-and-companion-imagery) | The embedded JPEGs range from 888 to 1536px wide. The portrait slots crop landscape photos and some companions substantially. Peter’s tighter headshot uses roughly 690px of its intrinsic width, which limits high-density sharpness. Brian’s illustrated companion and Jesica’s target scene retain the supplied compositions within their portrait slots. |
+
+Original clinic photo masters and permission records are pending. Keep the candidate artwork and reference comparisons private.
+
 ## Sources and extraction
 
 - **Figma fill** means the largest source image delivered by the standalone layer download tool, copied byte for byte. It preserves the intrinsic canvas. The designer's original files and third-party rights have yet to be established. For each of nine retrieved subjects, Figma also returned a lower-resolution version. Only the full-resolution copy is retained.
@@ -85,7 +97,7 @@ Images in this table are opaque except for the logo.
 | `team-practice.png` | About Us practice intro group photo | Figma fills `188:725` / `389:4816` share a source hash and match About Us PDF 93. | 1536 × 1024 PNG | CANDIDATE. Confirm approved photo, focal area and depicted staff consent. |
 | `team-appointment.jpg` | Desktop About Us and Services appointment group photo | About Us PDF 25 and Services PDF 4599 share the same JPEG payload. | 1536 × 1024 JPEG | CANDIDATE. Confirm approved photo and subject consent. |
 | `team-storefront.jpg` | Desktop Contact Us group photo in front of clinic | Contact Us PDF 25. Desktop appointment imagery references `201:941` / `201:979`. | 1536 × 1024 JPEG | CANDIDATE. Confirm photo permission and crop. |
-| `team-appointment-mobile-crop.png` | Private comparison for the distinct mobile About Us, Services and Contact Us appointment photo | Same composition visible in all three mobile frames. Interior crop from `mobile/contact-us.png`, frame `393:4861`, x35 y361 at 1×, excluding the surrounding border. No corresponding embedded PDF image was found. | 323 × 255 PNG, opaque | CANDIDATE. Last-resort preview crop with limited resolution and crop flexibility. Obtain the standalone source and subject permission. |
+| `team-appointment-mobile-crop.png` | Private mobile appointment comparison | Interior crop from `mobile/contact-us.png`, frame `393:4861`, x35 y361 at 1×, excluding the surrounding border. Phase 6.1 matched the About Us mobile scene to the prepared `team-appointment.jpg` through direct comparison. | 323 × 255 PNG, opaque | CANDIDATE. Limited resolution and crop flexibility. Retained as a reference. |
 | `patient-forms-illustration.png` | Patient Forms still life of printed forms | Figma fill `210:1219`. Patient Forms PDF 30 and mobile `376:2862` match visually. | 1254 × 1254 PNG | CANDIDATE. Clinic must verify sample content and publication rights. |
 | `footer-map.jpg` | Footer directions artwork | Main 19 with mask 17. Same JPEG in Main1300 24, About Us 19, Services 4593, Patient Forms 24 and Contact Us 15. Figma `135:1695` / `367:2751`. | 878 × 564 JPEG | BLOCKED. Contains Google attribution, map terms and rendered zoom controls. Obtain authorized artwork, required attribution and an approved directions URL. Keep the candidate private. |
 

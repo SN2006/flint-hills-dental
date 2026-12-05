@@ -1,0 +1,128 @@
+---
+import { Image } from "astro:assets";
+import AppointmentForm from "../../AppointmentForm.astro";
+import teamAppointment from "../../../assets/images/team-appointment.jpg";
+---
+
+<section class="about-appointment" aria-labelledby="about-appointment-heading">
+  <h2 id="about-appointment-heading">
+    Schedule an <span>Appointment</span> or Request a{" "}
+    <span>Free Consultation</span>
+  </h2>
+  <div class="appointment-photograph">
+    <Image
+      src={teamAppointment}
+      alt="Flint Hills Dental team posing together outside the practice"
+      width={768}
+      widths={[400, 640, 768, 1024, 1280]}
+      sizes="(min-width: 108rem) 800px, (min-width: 60rem) 46vw, (min-width: 46rem) 800px, calc(105vw - 19px)"
+      format="webp"
+      quality={84}
+      loading="lazy"
+      fetchpriority="low"
+    />
+  </div>
+  <div class="appointment-details">
+    <p>
+      Appointments cancelled within 24 hours of scheduled time are subject to a
+      $50 cancellation fee.
+    </p>
+    <AppointmentForm idPrefix="about-appointment" />
+  </div>
+</section>
+
+<style>
+  .about-appointment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-control-gap);
+    padding-block: var(--space-section-inset-compact)
+      var(--space-section-inset-wide);
+    border-block-start: var(--border-fine) solid var(--color-accent);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--font-size-section-compact);
+    line-height: 1.11;
+    letter-spacing: -0.024em;
+  }
+
+  h2 span {
+    color: var(--color-accent-text);
+  }
+
+  .appointment-details p {
+    margin: 0 0 var(--space-control-gap);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body-compact);
+    line-height: 1.21;
+  }
+
+  .appointment-details {
+    inline-size: min(100%, 40rem);
+  }
+
+  .appointment-photograph {
+    inline-size: min(100%, 40rem);
+    aspect-ratio: 333 / 268;
+    overflow: clip;
+    border: var(--border-fine) solid var(--color-accent);
+    border-radius: var(--radius-card);
+  }
+
+  .appointment-photograph img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 52% 73%;
+  }
+
+  @media (min-width: 22rem) {
+    .appointment-details p {
+      text-align: justify;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .about-appointment {
+      grid-template-columns: minmax(0, 788fr) minmax(0, 634fr);
+      grid-template-areas: "heading photo" "details photo";
+      align-items: end;
+      gap: clamp(2rem, 2.9vw, 3.125rem) clamp(2rem, 5vw, 5.625rem);
+      padding-block: clamp(3rem, 4.63vw, 5rem) var(--space-section-inset-wide);
+    }
+
+    h2 {
+      grid-area: heading;
+      font-size: clamp(2.75rem, 3.71vw, var(--font-size-section-wide));
+      line-height: var(--line-height-heading-tight);
+      letter-spacing: inherit;
+    }
+
+    .appointment-details {
+      grid-area: details;
+      inline-size: 100%;
+    }
+
+    .appointment-details p {
+      max-inline-size: 41rem;
+      margin-block-end: var(--space-section-inset-wide);
+      font-size: clamp(1.125rem, 1.39vw, var(--font-size-body-wide));
+    }
+
+    .appointment-photograph {
+      grid-area: photo;
+      margin-block-end: 2rem;
+      border-width: var(--border-default);
+      border-radius: 1rem;
+    }
+
+    .appointment-photograph img {
+      object-position: 41% 74%;
+      transform-origin: 41% 74%;
+      scale: 1.03;
+    }
+  }
+</style>

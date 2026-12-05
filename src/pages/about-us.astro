@@ -1,5 +1,402 @@
 ---
+import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import StaffProfile from "../components/sections/about/StaffProfile.astro";
+import AboutAppointment from "../components/sections/about/AboutAppointment.astro";
+import teamPractice from "../assets/images/team-practice.png";
+import { staff } from "../data/staff";
+
+const values = [
+  ["Fidelity", "To God, to our mission, to our patients"],
+  ["Innovation", "In our methods and our practice"],
+  ["Autonomy", "Of our patients in their own decisions"],
+  ["Transparency", "In all we say and do"],
+];
 ---
 
-<SiteLayout title="About Us" />
+<SiteLayout
+  title="About Us"
+  description="Meet the Flint Hills Dental team and learn about our mission, vision, and practice values in Saint Marys, Kansas."
+  mainVariant="composed"
+>
+  <div class="content-container about">
+    <section class="practice" aria-labelledby="about-heading">
+      <header class="intro">
+        <p class="eyebrow">Who we are</p>
+        <h1 id="about-heading">
+          About <span>Us</span>
+        </h1>
+        <p class="tagline">
+          We are here <span>just for you!</span>
+        </p>
+      </header>
+      <div class="practice-photo">
+        <Image
+          src={teamPractice}
+          alt="Six members of the Flint Hills Dental team standing together outside the practice"
+          width={800}
+          widths={[416, 640, 800, 960, 1200, 1536]}
+          sizes="(min-width: 108rem) 940px, (min-width: 48rem) 53vw, calc(106vw - 19px)"
+          format="webp"
+          quality={84}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="statements">
+        <div>
+          <h2>Our vision</h2>
+          <p>
+            The vision of our individualized dental care is to glorify God
+            through the profession of dentistry.
+          </p>
+        </div>
+        <div>
+          <h2>Our mission</h2>
+          <p>
+            Our mission is to improve the quality of life and health of those we
+            serve through excellence in dental care and education.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <dl class="values" aria-label="Practice values">
+      {values.map(([label, detail]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <section class="staff" aria-labelledby="staff-heading">
+      <header class="staff-intro">
+        <p class="eyebrow">Our staff</p>
+        <h2 id="staff-heading">
+          Meet our <span>team</span>
+        </h2>
+        <p class="staff-tagline">The people behind your smile.</p>
+      </header>
+      {staff.map((member) => (
+        <StaffProfile member={member} />
+      ))}
+    </section>
+
+    <AboutAppointment />
+  </div>
+</SiteLayout>
+
+<style>
+  .about {
+    --about-facts-surface: #f3e7e2;
+  }
+
+  .practice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-control-gap);
+    padding-block: var(--space-section-inset-compact) var(--space-stack-gap);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-control-gap);
+    margin: 0 0 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::after {
+    flex-grow: 1;
+    border-block-start: var(--border-fine) solid var(--color-accent);
+    content: "";
+  }
+
+  h1,
+  .staff-intro h2 {
+    margin: 0 0 0.5rem;
+    font-size: var(--font-size-section-compact);
+    line-height: 1.1;
+  }
+
+  h1 span,
+  .tagline span,
+  .staff-intro h2 span,
+  .statements h2,
+  .values dt {
+    color: var(--color-accent-text);
+  }
+
+  .tagline {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .practice-photo {
+    aspect-ratio: 333 / 251;
+    overflow: clip;
+    border: var(--border-fine) solid var(--color-accent);
+    border-radius: 0.5rem;
+  }
+
+  .practice-photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 76% 34%;
+    transform-origin: 76% 34%;
+    scale: 1.055;
+  }
+
+  .statements {
+    display: grid;
+    gap: var(--space-control-gap);
+    font-size: var(--font-size-body-compact);
+    line-height: 1.21;
+  }
+
+  .statements h2 {
+    margin: 0 0 0.3125rem;
+    font-size: 1em;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .statements p,
+  .staff-tagline {
+    margin: 0;
+  }
+
+  .values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-block: var(--border-fine) solid var(--color-accent);
+    font-size: var(--font-size-body-compact);
+    line-height: 1.21;
+    text-align: center;
+  }
+
+  .values div {
+    position: relative;
+    padding: 0.875rem 0.1875rem;
+  }
+
+  .values div:nth-child(even)::before {
+    position: absolute;
+    inset: 0.5rem auto 0.5rem 0;
+    border-inline-start: var(--border-fine) solid var(--color-accent);
+    content: "";
+  }
+
+  .values dd {
+    max-inline-size: 24ch;
+    margin: 0.5rem auto 0;
+  }
+
+  .staff-intro {
+    padding-block: var(--space-section-inset-compact);
+  }
+
+  .staff-intro .eyebrow {
+    margin-block-end: 0.875rem;
+  }
+
+  .staff-intro h2 {
+    letter-spacing: -0.035em;
+  }
+
+  .staff-tagline {
+    color: var(--color-text-muted);
+    font: italic 600 0.875rem / 1.2 var(--font-serif-support);
+  }
+
+  @media (width < 60rem) {
+    .values div:nth-child(n + 3) {
+      border-block-start: var(--border-fine) solid var(--color-accent);
+    }
+  }
+
+  @media (min-width: 22rem) {
+    .statements p {
+      text-align: justify;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .practice {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "intro photo" "statements photo";
+      align-content: start;
+      align-items: start;
+      gap: var(--space-stack-gap) 2rem;
+    }
+
+    .intro {
+      grid-area: intro;
+    }
+
+    .practice-photo {
+      grid-area: photo;
+      border: 0;
+      border-radius: 1rem;
+    }
+
+    .practice-photo img {
+      object-position: 83% 56%;
+      transform-origin: 83% 56%;
+      scale: 1.02;
+    }
+
+    .statements {
+      grid-area: statements;
+    }
+
+    .eyebrow::after {
+      flex-grow: 0;
+      inline-size: 7.0625rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .values {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .values div:nth-child(n + 2)::before {
+      position: absolute;
+      inset: 0.5rem auto 0.5rem 0;
+      border-inline-start: var(--border-fine) solid var(--color-accent);
+      content: "";
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .about {
+      padding-inline-end: 1.375rem;
+    }
+
+    .practice {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: clamp(1.75rem, 2.4vw, 2.625rem) 0;
+      padding-block: clamp(2.5rem, 3.24vw, 3.5rem)
+        var(--space-section-inset-wide);
+    }
+
+    .eyebrow {
+      margin-block-end: 1.25rem;
+      font-size: clamp(1rem, 1.39vw, 1.5rem);
+    }
+
+    h1,
+    .staff-intro h2 {
+      margin-block-end: 1.25rem;
+      font-size: clamp(2.75rem, 3.71vw, var(--font-size-section-wide));
+      line-height: var(--line-height-heading-tight);
+    }
+
+    h1 {
+      margin-block-end: clamp(1.5rem, 2.19vw, 2.375rem);
+    }
+
+    h1 span {
+      text-transform: lowercase;
+    }
+
+    .tagline {
+      font-size: clamp(1.5rem, 1.85vw, 2rem);
+    }
+
+    .statements {
+      max-inline-size: 34.375rem;
+      gap: clamp(1.25rem, 1.736vw, 1.875rem);
+      font-size: clamp(1.125rem, 1.39vw, var(--font-size-body-wide));
+    }
+
+    .statements p {
+      text-align: start;
+    }
+
+    .statements h2 {
+      margin-block-end: 0.625rem;
+    }
+
+    .values {
+      padding: 1.875rem 2.25rem;
+      font-size: clamp(1rem, 1.16vw, 1.25rem);
+    }
+
+    .values div {
+      padding: 0.625rem 1rem 0.75rem;
+    }
+
+    .values div:nth-child(n + 2)::before {
+      inset-block: 0;
+    }
+
+    .values dt {
+      font-size: clamp(1.125rem, 1.39vw, var(--font-size-body-wide));
+    }
+
+    .values dd {
+      max-inline-size: 30ch;
+      margin-block-start: 0.875rem;
+    }
+
+    .values div:last-child dd {
+      max-inline-size: 13ch;
+    }
+
+    .staff-intro {
+      padding-block: var(--space-section-inset-wide);
+    }
+
+    .staff-intro h2 {
+      letter-spacing: inherit;
+    }
+
+    .staff-intro .eyebrow {
+      margin-block-end: 1.25rem;
+    }
+
+    .staff-tagline {
+      font-size: clamp(1.125rem, 1.62vw, 1.75rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and
+      (animation-range: entry 0% entry 100%) {
+      :global(
+        .about
+          :is(
+            #staff-heading,
+            #about-appointment-heading,
+            .appointment-photograph
+          )
+      ) {
+        animation: about-entry auto var(--motion-easing-standard) both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+
+  @keyframes about-entry {
+    from {
+      translate: 0 0.375rem;
+    }
+
+    to {
+      translate: 0 0;
+    }
+  }
+</style>

@@ -150,6 +150,54 @@ test("server field errors focus and describe the rejected field", async ({
   await expect(email).toHaveValue(values.Email);
 });
 
+for (const width of [393, 1728]) {
+  test(`About Us accepts a synthetic appointment at ${width}px`, async ({
+    page,
+    baseURL,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("request", (request) => {
+      if (new URL(request.url()).origin !== new URL(baseURL!).origin)
+        errors.push(request.url());
+    });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/about-us/");
+    const appointment = page.getByRole("region", {
+      name: "Schedule an Appointment or Request a Free Consultation",
+    });
+    const form = appointment.locator("form[data-appointment-form]");
+    await expect(
+      form.locator("input[required], textarea[required]"),
+    ).toHaveCount(4);
+    await expect(
+      form.getByRole("textbox", { name: "Your Name" }),
+    ).toHaveAttribute("id", "about-appointment-name");
+    await fillSynthetic(page);
+
+    await form.getByRole("textbox", { name: "Message" }).focus();
+    await page.keyboard.press("Tab");
+    const submit = form.getByRole("button", { name: "Submit" });
+    await expect(submit).toBeFocused();
+    const accepted = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === "/api/appointment-requests" &&
+        response.request().method() === "POST",
+    );
+    await page.keyboard.press("Enter");
+    expect((await accepted).status()).toBe(200);
+    const feedback = appointment.getByRole("status");
+    await expect(feedback).toHaveText(
+      "Mock request accepted. No email was sent.",
+    );
+    await expect(feedback).toBeFocused();
+    for (const label of Object.keys(values))
+      await expect(textbox(page, label)).toHaveValue("");
+    await expect(page).toHaveURL("/about-us/");
+    expect(errors).toEqual([]);
+  });
+}
+
 test.describe("JavaScript unavailable", () => {
   test.use({ javaScriptEnabled: false });
 
