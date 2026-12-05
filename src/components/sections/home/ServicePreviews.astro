@@ -1,0 +1,65 @@
+---
+import { servicePreviews } from "../../../data/service-previews";
+import ServicePreview from "./ServicePreview.astro";
+---
+
+<section
+  class="content-container service-previews"
+  aria-labelledby="services-heading"
+>
+  <h2 id="services-heading">
+    Our <em>services</em>
+  </h2>
+  <ol role="list">
+    {servicePreviews.map((service, index) => (
+      <ServicePreview service={service} number={index + 1} />
+    ))}
+  </ol>
+</section>
+
+<style>
+  h2 {
+    margin: 0 0 var(--space-stack-gap);
+    font-size: var(--font-size-section-compact);
+    line-height: var(--line-height-heading-tight);
+  }
+
+  em {
+    color: var(--color-accent-text);
+    font-style: normal;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-stack-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 46rem) {
+    h2 {
+      font-size: clamp(2.5rem, 3.71vw, var(--font-size-section-wide));
+    }
+
+    ol {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .service-previews {
+      padding-block-start: var(--space-section-inset-wide);
+    }
+
+    h2 {
+      margin-block-end: 2rem;
+    }
+
+    ol {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+</style>

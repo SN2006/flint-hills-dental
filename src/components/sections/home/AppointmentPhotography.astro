@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import photograph from "../../../assets/images/home-appointment.png";
+---
+
+<div class="appointment-photograph">
+  <Image
+    src={photograph}
+    alt="A dental professional demonstrates brushing on a dental model"
+    width={720}
+    widths={[360, 540, 720, 1086, photograph.width]}
+    sizes="(min-width: 108rem) 1528px, calc(90vw - 19px)"
+    format="webp"
+    quality={82}
+    loading="lazy"
+    fetchpriority="low"
+  />
+</div>
+
+<style>
+  .appointment-photograph {
+    position: relative;
+    aspect-ratio: 333 / 157;
+    margin-block-start: var(--space-stack-gap);
+    overflow: clip;
+    border: var(--border-fine) solid var(--color-accent);
+    border-radius: var(--radius-card);
+  }
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  @media (min-width: 46rem) {
+    .appointment-photograph {
+      aspect-ratio: 3;
+    }
+
+    img {
+      object-position: center 78%;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .appointment-photograph {
+      aspect-ratio: 1528 / 378;
+      margin-block-start: clamp(2.5rem, 3.76vw, 4.0625rem);
+      border-width: var(--border-default);
+      border-radius: 1.875rem;
+    }
+
+    .appointment-photograph::after {
+      position: absolute;
+      inset: 0;
+      background: rgb(0 0 0 / 10%);
+      pointer-events: none;
+      content: "";
+    }
+
+    img {
+      object-position: center 72.6%;
+    }
+  }
+</style>

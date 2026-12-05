@@ -27,6 +27,10 @@ Plan for static downloads without patient uploads, static map artwork with an ex
 
 - **Phase 4.1 provisional content.** The Home introduction uses `/about-us/` for “Know more” and the Hero uses `/contact-us/` for the appointment CTA. Confirm those destinations under Q5. Confirm the family dentistry age detail and all four practice metrics under Q4. Publication approval for the new Home artwork and icons remains under Q6. [Home assets](asset-inventory.md#phase-41-local-application-assets)
 
+- **Phase 4.2 provisional content.** All six “Explore now” links use `/services/` pending individual section destinations under Q5. Confirm the transcribed service descriptions and first-appointment guidance under Q4. Q6 covers the service images, the whitening kit artwork, and the Home appointment subject. The remaining standalone mobile photo request concerns About Us, Services and Contact Us. The prepared Home photo covers both of the Home crops. [Phase 4.2 assets](asset-inventory.md#phase-42-local-application-assets)
+
+- **Phase 4.3 provisional content.** Confirm the senior offer terms and eligibility under Q4, the evidenced Google and Facebook links and the telephone action under Q5, and permission to publish the testimonial and rating artwork under Q6. Link tests cover the evidenced URLs and intercepted navigation. Live external destination confirmation remains pending. [Phase 4.3 assets](asset-inventory.md#phase-43-local-application-assets)
+
 ## Remaining design evidence
 
 - **Q1 · Design coverage.** Full local references now cover all five pages at both reference widths, plus the open menu. Some crops, typography and effects still lack exact node-level evidence. Developer-designed responsive or state treatments and accessible contrast variants are authorized where needed. [Design system](design-system.md)

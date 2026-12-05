@@ -14,6 +14,10 @@ test("Home headings, metrics, and keyboard CTA destinations", async ({
   await expect(main.getByRole("heading", { level: 2 })).toHaveText([
     "Welcome to our practice!",
     "Why do we do dentistry?",
+    "Our services",
+    "Scheduling your child's first appointment",
+    "Leave a review",
+    "New Senior Discount at Flint Hills Dental PA!",
   ]);
   await expect(main.locator("dt")).toHaveText([
     "Years of experience",
@@ -95,7 +99,7 @@ for (const { width, artwork } of [
     const philosophy = main.getByRole("img", {
       name: "A gloved hand rinsing a clear dental aligner under running water",
     });
-    await expect(main.getByRole("img")).toHaveCount(2);
+    await expect(main.getByRole("img")).toHaveCount(16);
     for (const image of [hero, practice, philosophy]) {
       await image.scrollIntoViewIfNeeded();
       const currentSrc = await image.evaluate(
@@ -161,7 +165,7 @@ test.describe("Home with JavaScript unavailable", () => {
   }) => {
     await page.goto("/");
     const main = page.getByRole("main");
-    await expect(main.getByRole("heading")).toHaveCount(3);
+    await expect(main.getByRole("heading")).toHaveCount(13);
     await expect(
       main.getByRole("list", { name: "Practice highlights" }),
     ).toBeHidden();

@@ -1,0 +1,148 @@
+---
+import { clinic } from "../../../data/clinic";
+---
+
+<section
+  class="content-container senior-offer"
+  aria-labelledby="senior-offer-heading"
+>
+  <div class="offer-copy">
+    <p class="eligibility">For patients 65+</p>
+    <h2 id="senior-offer-heading">
+      New Senior Discount at Flint Hills Dental PA!
+    </h2>
+    <p class="description">
+      No dental insurance? No problem. Enjoy our senior discount on your dental
+      care.
+    </p>
+    <p class="details">
+      For ages 65 and up.{" "}
+      <a href={clinic.phone.href}>Call for other details.</a>
+    </p>
+  </div>
+  <div class="offer-amount">
+    <p class="percentage">20% OFF</p>
+    <p>
+      <strong>All dental work</strong>
+    </p>
+    <p class="extras">+ Free X-rays</p>
+  </div>
+</section>
+
+<style>
+  .senior-offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: 3.125rem;
+    padding: 1.1875rem clamp(1.125rem, 7.12vw, 1.75rem) 1.125rem;
+    border: var(--border-default) solid var(--color-accent);
+    border-radius: 1.875rem;
+    background: var(--color-surface-offer);
+  }
+
+  .offer-copy,
+  .offer-amount {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-control-gap);
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  .eligibility,
+  .description,
+  .details,
+  .offer-amount {
+    font-size: var(--font-size-body-compact);
+    line-height: 1.1;
+  }
+
+  .eligibility {
+    color: var(--color-accent-text);
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: var(--line-height-heading-tight);
+  }
+
+  .details {
+    color: var(--color-text-muted);
+  }
+
+  .details a {
+    text-underline-offset: 0.15em;
+  }
+
+  .offer-amount {
+    gap: 0.625rem;
+    justify-items: center;
+    margin-block-start: 1.125rem;
+    padding-block-start: 1.25rem;
+    border-block-start: var(--border-default) solid var(--color-accent);
+    text-align: center;
+  }
+
+  .percentage {
+    color: var(--color-accent-text);
+    font: 700 clamp(2.75rem, 16.3vw, 4rem) / 0.99 var(--font-serif-control);
+    font-variant-numeric: lining-nums;
+    overflow-wrap: anywhere;
+    max-inline-size: 100%;
+  }
+
+  .extras {
+    font-weight: 300;
+  }
+
+  @media (min-width: 72rem) {
+    .senior-offer {
+      grid-template-columns: minmax(0, 851fr) minmax(0, 677fr);
+      margin-block: clamp(5rem, 7.99vw, 8.625rem)
+        clamp(3.125rem, 5.79vw, 6.25rem);
+      padding: 1.625rem 0;
+    }
+
+    .offer-copy {
+      gap: clamp(1.5rem, 1.85vw, 2rem);
+      padding: 1.625rem clamp(1.75rem, 2.89vw, 3.125rem);
+    }
+
+    .eligibility,
+    .details {
+      font-size: clamp(1rem, 1.39vw, var(--font-size-body-wide));
+    }
+
+    h2,
+    .offer-amount {
+      font-size: clamp(2rem, 2.78vw, 3rem);
+    }
+
+    h2,
+    .description {
+      max-inline-size: 40rem;
+    }
+
+    .description {
+      font-size: clamp(1.5rem, 1.85vw, 2rem);
+    }
+
+    .offer-amount {
+      align-content: center;
+      gap: clamp(0.75rem, 1.39vw, 1.5rem);
+      margin: 0;
+      padding: 1rem 1.5rem;
+      border-block: 0;
+      border-inline-start: var(--border-default) solid var(--color-accent);
+    }
+
+    .percentage {
+      font-size: clamp(4rem, 7.41vw, 8rem);
+    }
+  }
+</style>

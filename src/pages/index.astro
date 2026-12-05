@@ -4,6 +4,10 @@ import Hero from "../components/sections/home/Hero.astro";
 import FeatureStrip from "../components/sections/home/FeatureStrip.astro";
 import PracticeIntroduction from "../components/sections/home/PracticeIntroduction.astro";
 import Philosophy from "../components/sections/home/Philosophy.astro";
+import ServicePreviews from "../components/sections/home/ServicePreviews.astro";
+import AppointmentSection from "../components/sections/home/AppointmentSection.astro";
+import Reviews from "../components/sections/home/Reviews.astro";
+import SeniorOffer from "../components/sections/home/SeniorOffer.astro";
 ---
 
 <SiteLayout
@@ -15,4 +19,31 @@ import Philosophy from "../components/sections/home/Philosophy.astro";
   <FeatureStrip />
   <PracticeIntroduction />
   <Philosophy />
+  <ServicePreviews />
+  <AppointmentSection />
+  <Reviews />
+  <SeniorOffer />
 </SiteLayout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and
+      (animation-range: entry 0% entry 100%) {
+      :global(#main-content :is(h2, .appointment-photograph)) {
+        animation: home-entry auto var(--motion-easing-standard) both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+
+  @keyframes home-entry {
+    from {
+      translate: 0 0.375rem;
+    }
+
+    to {
+      translate: 0 0;
+    }
+  }
+</style>

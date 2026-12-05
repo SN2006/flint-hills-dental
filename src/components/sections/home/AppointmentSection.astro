@@ -1,0 +1,99 @@
+---
+import AppointmentForm from "../../AppointmentForm.astro";
+import AppointmentPhotography from "./AppointmentPhotography.astro";
+---
+
+<section
+  class="content-container appointment-section"
+  aria-labelledby="appointment-heading"
+>
+  <h2 id="appointment-heading">
+    <span>Scheduling your child's</span>{" "}
+    <span>
+      first <em>appointment</em>
+    </span>
+  </h2>
+  <div class="appointment-layout">
+    <p>
+      When to schedule your child's first appointment is a legitimate question.
+      Many parents wait until their child begins to experience oral tenderness
+      or decay. However, we suggest you make an appointment after the child's
+      first tooth erupts. This will introduce the child to the dentist and help
+      to create a comfortable environment and a pleasant experience with the
+      dentist.
+    </p>
+    <AppointmentForm />
+  </div>
+  <AppointmentPhotography />
+</section>
+
+<style>
+  .appointment-section {
+    padding-block: 3.125rem;
+  }
+
+  h2 {
+    margin: 0 0 var(--space-stack-gap);
+    font-size: var(--font-size-section-compact);
+    line-height: var(--line-height-heading-tight);
+  }
+
+  em {
+    color: var(--color-accent-text);
+    font-style: normal;
+  }
+
+  .appointment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-stack-gap);
+  }
+
+  p {
+    max-inline-size: 42rem;
+    margin: 0;
+    font-size: var(--font-size-body-compact);
+    line-height: 1.21;
+    text-align: justify;
+  }
+
+  @media (max-width: 22rem) {
+    h2 {
+      font-size: 2rem;
+    }
+
+    p {
+      text-align: start;
+    }
+  }
+
+  @media (min-width: 46rem) {
+    h2 {
+      font-size: clamp(2.5rem, 3.71vw, var(--font-size-section-wide));
+    }
+
+    p {
+      font-size: clamp(1.125rem, 1.39vw, var(--font-size-body-wide));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .appointment-section {
+      padding-block-start: clamp(4rem, 4.63vw, 5rem);
+    }
+
+    h2 {
+      margin-block-end: var(--space-section-inset-wide);
+    }
+
+    h2 > span {
+      display: block;
+    }
+
+    .appointment-layout {
+      grid-template-columns: minmax(0, 540fr) minmax(0, 789fr);
+      column-gap: clamp(2rem, 11.52vw, 12.4375rem);
+    }
+  }
+</style>

@@ -37,6 +37,32 @@ The prepared sources below inherit the Phase 3 private development authorization
 | Desktop feature strip | `feature-people.svg`, `feature-tooth.svg`, `feature-sparkles.svg`, `feature-heart.svg`, Main PDF vectors for `135:1525` | Same filenames in `src/assets/icons/` | Authorized / CANDIDATE. Icon rights pending. |
 | CTA and contact icons | `icon-calendar-pink.svg` and `icon-arrow-coral.svg` from Main PDF. Calendar navy, pin and phone reuse the Phase 3 vectors. | New `src/assets/icons/icon-calendar-pink.svg` and `src/assets/icons/icon-arrow-coral.svg`. Reused `icon-calendar-navy.svg`, `icon-pin.svg` and `icon-phone.svg` in the same directory. | Authorized / CANDIDATE. Icon rights pending. |
 
+## Phase 4.2 local application assets
+
+The Home candidates below use the Phase 3 private development authorization. The imports are byte-identical to their prepared sources. Astro generates local responsive WebP files. Q6 governs publication. [Open questions](open-questions.md#production-approvals-and-release-decisions)
+
+| Home use | Prepared source and evidence | Application path | Development / publication |
+| --- | --- | --- | --- |
+| Preventative Care pair | Main PDF 85 and 75 | `src/assets/images/service-preventive-model.jpg`, `src/assets/images/service-preventive-smile.jpg` | Authorized / CANDIDATE. Image rights and provenance pending. |
+| Cosmetic Dentistry pair | Main PDF 89 and 59 | `src/assets/images/service-cosmetic-tooth-shade.jpg`, `src/assets/images/service-cosmetic-shade-guide.jpg` | Authorized / CANDIDATE. Image rights and provenance pending. |
+| Same day crowns pair | Main PDF 71 and 99 | `src/assets/images/service-crowns-restoration.jpg`, `src/assets/images/service-crowns-treatment.jpg` | Authorized / CANDIDATE. Image rights and provenance pending. |
+| Smile transitions pair | Main PDF 51 and 67, identical to Services PDF 4617 and 4651 | `src/assets/images/service-smile-aligner.jpg`, `src/assets/images/service-smile-result.jpg` | Authorized / CANDIDATE. Image rights and provenance pending. |
+| Sports Guard pair | Main PDF 43 and 35. Image 43 is identical to Services PDF 4625. | `src/assets/images/service-sports-mouthguard.jpg`, `src/assets/images/service-sports-clear-guard.jpg` | Authorized / CANDIDATE. Image rights and provenance pending. |
+| Teeth whitening pair | Main PDF 47 and 63. Image 47 also appears in Services PDF as 4605 and Figma `283:1273`. | `src/assets/images/service-whitening-kit.png`, `src/assets/images/service-whitening-exam.jpg` | Authorized / CANDIDATE. Image rights, provenance and manufacturer artwork permission pending. |
+| Mobile appointment photo and desktop band | `home-appointment.png`, Main PDF 29 and Figma desktop fill `135:1644`. Mobile wrapper `345:2478` shows the corresponding crop of fill `343:2434`. | `src/assets/images/home-appointment.png` | Authorized / CANDIDATE. Confirm image provenance and subject permission. |
+| Explore now arrow | Existing Main PDF derivative used in the Phase 4.1 introduction. The path inherits the service link foreground to match the navy reference. | Reused `src/assets/icons/icon-arrow-coral.svg` | Authorized / CANDIDATE. Icon rights pending. |
+
+The 1448 × 1086 Home source provides the 333 × 157px mobile crop and the 1528 × 378px desktop band through CSS. Generated widths cap at the intrinsic size. The desktop reference frame displays the source about 6% wider than its intrinsic width. The separately prepared 323 × 255px group-photo crop belongs to the About Us, Services and Contact Us appointment sections and remains private reference material pending a standalone original.
+
+## Phase 4.3 local application assets
+
+| Home use | Prepared source and application path | Development / publication |
+| --- | --- | --- |
+| Five-star testimonial artwork | Main PDF vectors for `373:2812`, matched to mobile `345:2505`. Byte-identical copy of `icon-review-stars.svg` at `src/assets/icons/icon-review-stars.svg`. | Authorized / CANDIDATE. Icon rights and testimonial permission pending. |
+| Review link arrow | Reused `src/assets/icons/icon-arrow-coral.svg` for the Google and Facebook controls. | Authorized / CANDIDATE. Icon rights pending. |
+
+The review quotation uses the existing local Radley face. The senior offer uses local type and a CSS divider. The footer keeps the provisional Directions panel while the map artwork remains blocked.
+
 ## Sources and extraction
 
 - **Figma fill** means the largest source image delivered by the standalone layer download tool, copied byte for byte. It preserves the intrinsic canvas. The designer's original files and third-party rights have yet to be established. For each of nine retrieved subjects, Figma also returned a lower-resolution version. Only the full-resolution copy is retained.

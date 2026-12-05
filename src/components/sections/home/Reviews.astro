@@ -1,0 +1,251 @@
+---
+import Arrow from "../../../assets/icons/icon-arrow-coral.svg";
+import Stars from "../../../assets/icons/icon-review-stars.svg";
+
+// Provisional destinations evidenced by the Home PDF and Figma.
+const facebookReviews =
+  "https://www.facebook.com/people/Flint-Hills-Dental-PA-Saint-Marys-Kansas/61576453133585/?sk=reviews";
+const googleReviews =
+  "https://www.google.com/search?hl=ru-US&gl=us&q=Flint+Hills+Dental+P.A.,+104+Desmet+Ln,+St+Marys,+KS+66536&ludocid=13968504319282429039&lsig=AB86z5XJ0C9MPcOfHOymiSuyqa9N#lrd=0x87be5f53ad4f0181:0xc1da18ab8a56bc6f,3";
+const reviewLinks = [
+  { label: "Google review", href: googleReviews },
+  { label: "Facebook review", href: facebookReviews },
+] as const;
+---
+
+<section class="content-container reviews" aria-labelledby="reviews-heading">
+  <div class="invitation">
+    <h2 id="reviews-heading">
+      Leave a <em>review</em>
+    </h2>
+    <div class="copy">
+      <p>Had a great experience with us?</p>
+      <p>
+        We’d love to hear from you! If we made you smile, we encourage you to
+        leave a review on Facebook, Google, Yelp, or whatever platform you
+        prefer. Your feedback helps others find us—and helps us keep improving.
+        Thanks for being part of the Flint Hills Dental family!
+      </p>
+    </div>
+    <div class="review-links">
+      {reviewLinks.map(({ label, href }) => (
+        <a class="review-link" href={href} referrerpolicy="no-referrer">
+          <span>{label}</span>
+          <Arrow aria-hidden="true" focusable="false" />
+        </a>
+      ))}
+    </div>
+  </div>
+  <figure>
+    <figcaption>Ronda P.</figcaption>
+    <span class="quotation" aria-hidden="true">
+      ’’
+    </span>
+    <blockquote>
+      <p>
+        I cannot say enough about the dentist, Antoinette at FlintHills Dental!!
+        She is one of the most talented and kindest person you’ll ever meet.
+        When you walk in you feel like your family and she takes care of you
+        with great detail...{" "}
+        <a
+          href={facebookReviews}
+          aria-label="See more on Facebook reviews"
+          referrerpolicy="no-referrer"
+        >
+          See more
+        </a>
+      </p>
+    </blockquote>
+    <span role="img" aria-label="5 out of 5 stars">
+      <Stars class="stars" aria-hidden="true" focusable="false" />
+    </span>
+  </figure>
+</section>
+
+<style>
+  .reviews {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-stack-gap);
+    font-size: var(--font-size-body-compact);
+    line-height: 1.21;
+  }
+
+  h2 {
+    margin: 0 0 var(--space-stack-gap);
+    font-size: var(--font-size-section-compact);
+    line-height: var(--line-height-heading-tight);
+  }
+
+  em {
+    color: var(--color-accent-text);
+    font-style: normal;
+  }
+
+  .copy p,
+  blockquote,
+  blockquote p {
+    margin: 0;
+  }
+
+  .copy p + p,
+  blockquote p {
+    text-align: justify;
+  }
+
+  .copy p + p {
+    margin-block-start: var(--space-control-gap);
+  }
+
+  .review-links {
+    display: grid;
+    gap: 0.625rem;
+    margin-block-start: var(--space-stack-gap);
+  }
+
+  .review-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-control-gap);
+    min-block-size: 3.125rem;
+    padding: 0.625rem 1.1875rem;
+    border: var(--border-default) solid var(--color-control-border);
+    border-radius: var(--radius-control);
+    background: var(--color-text);
+    color: var(--color-on-action);
+    font: 600 var(--font-size-body-compact) / 1.2 var(--font-serif-support);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .review-link span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .review-link:hover,
+  .review-link:focus-visible {
+    color: var(--color-on-action-pink);
+  }
+
+  .review-link svg {
+    flex: none;
+  }
+
+  figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-control-gap);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 1.5rem;
+    border: var(--border-default) solid var(--color-accent);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-review);
+  }
+
+  .quotation {
+    position: relative;
+    inset-block-start: 0.4375rem;
+    display: block;
+    grid-row: 1;
+    block-size: 1.25rem;
+    color: var(--color-accent);
+    font: 4rem / 0.34375 var(--font-quote);
+    letter-spacing: -0.08em;
+  }
+
+  figcaption {
+    font-weight: 800;
+  }
+
+  blockquote a {
+    font-weight: 700;
+    text-underline-offset: 0.12em;
+  }
+
+  .stars {
+    display: block;
+    inline-size: 11.75rem;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  figure > [role="img"] {
+    max-inline-size: 100%;
+  }
+
+  @media (max-width: 22rem) {
+    .copy p + p,
+    blockquote p {
+      text-align: start;
+    }
+  }
+
+  @media (min-width: 46rem) {
+    h2 {
+      font-size: clamp(2.5rem, 3.71vw, var(--font-size-section-wide));
+    }
+
+    .review-links {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .reviews {
+      grid-template-columns: minmax(0, 806fr) minmax(0, 594fr);
+      align-items: stretch;
+      gap: clamp(2.5rem, 7.4vw, 8rem);
+      padding-block-start: clamp(1.25rem, 2.03vw, 2.1875rem);
+      font-size: clamp(1rem, 1.39vw, var(--font-size-body-wide));
+    }
+
+    .invitation {
+      display: flex;
+      flex-direction: column;
+      padding-block-start: 0.9375rem;
+    }
+
+    h2 {
+      margin-block-end: clamp(1.75rem, 2.9vw, 3.125rem);
+    }
+
+    .copy p + p {
+      margin-block-start: 1.875rem;
+    }
+
+    .review-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1rem, 4.51vw, 4.875rem);
+      margin-block-start: auto;
+      padding-block-start: clamp(1.25rem, 3.07vw, 3.3125rem);
+    }
+
+    .review-link {
+      min-block-size: 3.8125rem;
+      padding-inline: 1.25rem;
+      font-size: clamp(1rem, 1.16vw, 1.25rem);
+    }
+
+    figure {
+      gap: 1.25rem;
+      padding: clamp(1.75rem, 2.55vw, 2.75rem) clamp(1.75rem, 3.53vw, 3.8125rem)
+        clamp(1.75rem, 2.08vw, 2.25rem);
+    }
+
+    .quotation {
+      block-size: 1.375rem;
+    }
+
+    .stars {
+      inline-size: 18rem;
+    }
+  }
+</style>

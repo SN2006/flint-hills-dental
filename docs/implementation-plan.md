@@ -33,8 +33,8 @@ Implement the approved development scope using [the architecture](architecture.m
 | Milestone | Scope and verification |
 | --- | --- |
 | 4.1 · Hero and Practice Introduction | Hero, desktop feature strip, practice introduction, metrics and philosophy. Verify these sections against local desktop and mobile references, including reflow, accessibility and Hero image delivery. |
-| 4.2 · Services and Appointment | Service previews and the reusable visual appointment component. Verify placement, required indicators and the inert preview and contact alternative described above. |
-| 4.3 · Reviews, Offer and complete Home verification | Desktop photo band, reviews and senior offer. Review coordinated page motion and verify the assembled Home page at both reference widths. |
+| 4.2 · Services and Appointment | Service previews, reusable non-collecting appointment component with the contact alternative, mobile appointment photography and desktop photo band. Verify placement, required indicators and the public build's intake boundary. |
+| 4.3 · Reviews, Offer and complete Home verification | Reviews and senior offer. Review coordinated page motion and verify the assembled Home page at both reference widths. |
 
 ## 5. Appointment validation, mock endpoint, and form integration
 
