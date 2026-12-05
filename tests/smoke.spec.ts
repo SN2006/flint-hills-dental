@@ -78,3 +78,58 @@ test("unknown routes return the custom 404 with a working recovery link", async 
   await expect(page).toHaveURL("/");
   expect(errors).toEqual([]);
 });
+
+test("public links resolve to site targets, safe external destinations or clinic numbers", async ({
+  baseURL,
+  page,
+}) => {
+  const origin = new URL(baseURL!).origin;
+  const externalRequests: string[] = [];
+  await page.route(
+    (url) => url.origin !== origin,
+    async (route) => {
+      externalRequests.push(route.request().url());
+      await route.abort();
+    },
+  );
+  const pages = [];
+  for (const { path } of routes) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    pages.push([
+      path,
+      await page.evaluate(() => ({
+        ids: Array.from(document.querySelectorAll("[id]"), (el) => el.id),
+        links: Array.from(document.links, (link) => ({
+          href: link.href,
+          rel: link.rel,
+          target: link.target,
+        })),
+      })),
+    ] as const);
+  }
+  const destinations = new Map(pages);
+  for (const [source, { links }] of pages) {
+    for (const { href, rel, target } of links) {
+      const url = new URL(href);
+      if (url.origin === origin) {
+        const destination = destinations.get(url.pathname);
+        expect(destination, `${source} → ${href}`).toBeDefined();
+        if (url.hash) {
+          expect(destination?.ids, `${source} → ${href}`).toContain(
+            decodeURIComponent(url.hash.slice(1)),
+          );
+        }
+      } else if (url.protocol === "tel:") {
+        expect(href).toMatch(/^tel:\+178532134(?:55|66)$/);
+      } else {
+        expect(url.protocol, href).toBe("https:");
+        expect(url.username + url.password, href).toBe("");
+        expect(rel.split(/\s+/), href).toContain("noreferrer");
+        if (target === "_blank")
+          expect(rel.split(/\s+/), href).toContain("noopener");
+      }
+    }
+  }
+  expect(externalRequests).toEqual([]);
+});

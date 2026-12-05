@@ -115,6 +115,15 @@ for (const width of [393, 1728]) {
     ).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("main")).toBeFocused();
+    const documents = page.getByRole("list", { name: "Patient documents" });
+    const links = await documents.getByRole("link").all();
+    expect(links).toHaveLength(3);
+    for (const link of links) {
+      await page.keyboard.press("Tab");
+      await expect(link).toBeFocused();
+      await expect(link).toHaveCSS("outline-style", "solid");
+      await expect(link).toHaveCSS("text-decoration-line", "underline");
+    }
     const call = page.getByRole("link", { name: "Call for other details." });
     await page.keyboard.press("Tab");
     await expect(call).toBeFocused();
@@ -130,7 +139,7 @@ for (const width of [393, 1728]) {
       };
     });
     expect(focusStyle.outline !== "none" && focusStyle.width >= 2).toBe(true);
-    expect(await page.locator("main button:disabled").count()).toBe(5);
+    await expect(documents.locator("button:disabled")).toHaveCount(2);
     expect(issues).toEqual([]);
     console.log(JSON.stringify({ width, contrast, focusStyle, issues }));
   });

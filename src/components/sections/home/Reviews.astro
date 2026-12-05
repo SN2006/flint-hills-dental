@@ -1,16 +1,7 @@
 ---
 import Arrow from "../../../assets/icons/icon-arrow-coral.svg";
 import Stars from "../../../assets/icons/icon-review-stars.svg";
-
-// Provisional destinations evidenced by the Home PDF and Figma.
-const facebookReviews =
-  "https://www.facebook.com/people/Flint-Hills-Dental-PA-Saint-Marys-Kansas/61576453133585/?sk=reviews";
-const googleReviews =
-  "https://www.google.com/search?hl=ru-US&gl=us&q=Flint+Hills+Dental+P.A.,+104+Desmet+Ln,+St+Marys,+KS+66536&ludocid=13968504319282429039&lsig=AB86z5XJ0C9MPcOfHOymiSuyqa9N#lrd=0x87be5f53ad4f0181:0xc1da18ab8a56bc6f,3";
-const reviewLinks = [
-  { label: "Google review", href: googleReviews },
-  { label: "Facebook review", href: facebookReviews },
-] as const;
+import { facebookReviews, reviewLinks } from "../../../data/home";
 ---
 
 <section class="content-container reviews" aria-labelledby="reviews-heading">
@@ -29,7 +20,7 @@ const reviewLinks = [
     </div>
     <div class="review-links">
       {reviewLinks.map(({ label, href }) => (
-        <a class="review-link" href={href} referrerpolicy="no-referrer">
+        <a class="review-link" href={href} rel="noreferrer">
           <span>{label}</span>
           <Arrow aria-hidden="true" focusable="false" />
         </a>
@@ -50,7 +41,7 @@ const reviewLinks = [
         <a
           href={facebookReviews}
           aria-label="See more on Facebook reviews"
-          referrerpolicy="no-referrer"
+          rel="noreferrer"
         >
           See more
         </a>

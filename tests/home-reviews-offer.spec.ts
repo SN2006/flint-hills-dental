@@ -20,7 +20,7 @@ test("review links have evidenced destinations and follow keyboard order", async
   ).toBeVisible();
   await expect(google).toHaveAttribute(
     "href",
-    /^https:\/\/www\.google\.com\/search\?.*ludocid=13968504319282429039/,
+    "https://www.google.com/search?hl=ru-US&gl=us&q=Flint+Hills+Dental+P.A.,+104+Desmet+Ln,+St+Marys,+KS+66536&ludocid=13968504319282429039&lsig=AB86z5XJ0C9MPcOfHOymiSuyqa9N#lrd=0x87be5f53ad4f0181:0xc1da18ab8a56bc6f,3",
   );
   await expect(facebook).toHaveAttribute(
     "href",

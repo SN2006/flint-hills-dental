@@ -222,7 +222,7 @@ The 393px open menu keeps the reference artwork crop and link cadence. A cream o
 
 ## Phase 6.3 Patient Forms
 
-The page retains the five reference labels, including “HIPPA Notice of Privacy Practices” for clinic confirmation under Q3. The controls are disabled and individually marked unavailable until approved documents and destinations are provided in Phase 7. The introductory copy is preserved from the reference; the shared senior offer follows the document list. No document upload or patient intake is present.
+The page retains the five reference labels, including “HIPPA Notice of Privacy Practices” for clinic confirmation under Q3. Phase 7 gives the three verified PDFs full-width underlined links and retains individual unavailable labels for the two controls without a design URL. The introductory copy is preserved from the reference and the shared senior offer follows the document list. [Destination record](phase-7-links.md#patient-forms)
 
 ## Phase 6.4 Contact Us implementation
 

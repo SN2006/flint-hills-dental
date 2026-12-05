@@ -10,6 +10,6 @@ export const navigation = [
   { href: contactPath, label: "Contact Us" },
 ] as const;
 
-// Provisional destinations until the appointment workflow and directions URL are approved.
+// The site uses internal contact links for appointment requests and as a directions fallback.
 export const appointmentPath = contactPath;
 export const directionsPath = contactPath;

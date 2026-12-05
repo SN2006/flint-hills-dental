@@ -182,6 +182,13 @@ test("shared shell reflows and uses only healthy local resources", async ({
     for (const route of routes) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
+      await page
+        .locator('main img:not([loading="lazy"]):visible')
+        .evaluateAll((images) =>
+          Promise.all(
+            images.map((image) => (image as HTMLImageElement).decode()),
+          ),
+        );
       expect(
         await page.evaluate(
           () =>
@@ -196,6 +203,13 @@ test("shared shell reflows and uses only healthy local resources", async ({
       document.documentElement.style.setProperty("font-size", "200%"),
     );
     await page.evaluate(() => document.fonts.ready);
+    await page
+      .locator('main img:not([loading="lazy"]):visible')
+      .evaluateAll((images) =>
+        Promise.all(
+          images.map((image) => (image as HTMLImageElement).decode()),
+        ),
+      );
     await expect(page.locator("body")).toHaveCSS("font-size", "32px");
     expect(
       await page.evaluate(

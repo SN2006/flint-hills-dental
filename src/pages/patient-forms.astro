@@ -3,17 +3,7 @@ import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SeniorOffer from "../components/sections/home/SeniorOffer.astro";
 import illustration from "../assets/images/patient-forms-illustration.png";
-
-interface PatientDocument {
-  title: string;
-}
-const documents: PatientDocument[] = [
-  { title: "New Patient Information Form" },
-  { title: "Medical History Form" },
-  { title: "Records Release Form" },
-  { title: "HIPPA Notice of Privacy Practices" },
-  { title: "Apollonia Plan" },
-];
+import { patientDocuments } from "../data/patient-documents";
 ---
 
 <SiteLayout
@@ -47,16 +37,25 @@ const documents: PatientDocument[] = [
       />
     </div>
     <div class="documents">
-      <p class="availability" id="document-availability">
-        Documents are currently unavailable.
-      </p>
-      <ul aria-describedby="document-availability">
-        {documents.map((document) => (
+      <ul aria-label="Patient documents">
+        {patientDocuments.map(({ title, href, opensInNewTab }) => (
           <li>
-            <button type="button" disabled>
-              {document.title}
-              <span class="status">Unavailable</span>
-            </button>
+            {href ? (
+              <a
+                class="document-control"
+                href={href}
+                target={opensInNewTab ? "_blank" : undefined}
+                rel={opensInNewTab ? "noopener noreferrer" : "noreferrer"}
+                aria-label={`${title} (PDF${opensInNewTab ? ", opens in a new tab" : ""})`}
+              >
+                {title}
+              </a>
+            ) : (
+              <button class="document-control" type="button" disabled>
+                {title}
+                <span class="status">Unavailable</span>
+              </button>
+            )}
           </li>
         ))}
       </ul>
@@ -102,10 +101,6 @@ const documents: PatientDocument[] = [
   .documents {
     margin-block-start: 0.625rem;
   }
-  .availability {
-    font-size: 0.875rem;
-    margin: 0 0 0.625rem;
-  }
   ul {
     display: grid;
     gap: 0.625rem;
@@ -113,7 +108,9 @@ const documents: PatientDocument[] = [
     padding: 0;
     margin: 0;
   }
-  button {
+  .document-control {
+    display: grid;
+    place-content: center;
     width: 100%;
     min-height: 3.5rem;
     padding: 0.5rem;
@@ -121,8 +118,15 @@ const documents: PatientDocument[] = [
     border-radius: var(--radius-control);
     background: transparent;
     color: var(--color-text);
-    font: 600 1rem var(--font-serif-control);
+    font: 600 0.875rem var(--font-serif-control);
     opacity: 1;
+    text-align: center;
+  }
+  a.document-control {
+    text-underline-offset: 0.12em;
+  }
+  a.document-control:hover {
+    color: var(--color-accent-text);
   }
   .status {
     display: block;
@@ -155,9 +159,14 @@ const documents: PatientDocument[] = [
     }
     .documents {
       grid-column: 1;
+      margin-block-start: clamp(0.625rem, calc(9.55vw - 6.25rem), 4.0625rem);
+    }
+    .document-control {
+      font-size: clamp(1rem, 1.16vw, 1.25rem);
     }
     ul {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-inline-size: 45.625rem;
       gap: 3.125rem;
       row-gap: 3.125rem;
     }
