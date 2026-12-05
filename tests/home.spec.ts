@@ -48,7 +48,7 @@ test("Home headings, metrics, and keyboard CTA destinations", async ({
   const appointment = main.getByRole("link", { name: "Book an appointment" });
   await expect(appointment).toBeFocused();
   await expect(appointment).toHaveCSS("outline-style", "solid");
-  await expect(appointment).toHaveCSS("transition-duration", "0.15s");
+  await expect(appointment).toHaveCSS("transition-duration", "0.2s, 0.2s");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/contact-us/");
 
@@ -174,8 +174,8 @@ test.describe("Home with JavaScript unavailable", () => {
     ).toBeVisible();
     const appointment = main.getByRole("link", { name: "Book an appointment" });
     const learnMore = main.getByRole("link", { name: "Know more" });
-    await expect(appointment).toHaveCSS("transition-duration", "0s");
-    await expect(learnMore).toHaveCSS("transition-duration", "0s");
+    await expect(appointment).toHaveCSS("transition-duration", "0s, 0s");
+    await expect(learnMore).toHaveCSS("transition-duration", "0s, 0s");
     await appointment.click();
     await expect(page).toHaveURL("/contact-us/");
     await page.goBack();

@@ -124,7 +124,7 @@ for (const width of [393, 768, 1024, 1728]) {
     const firstBooking = main
       .getByRole("link", { name: "Book an appointment" })
       .first();
-    await expect(firstBooking).toHaveCSS("transition-duration", "0s");
+    await expect(firstBooking).toHaveCSS("transition-duration", "0s, 0s");
     await firstBooking.focus();
     await page.keyboard.press("Enter");
     const appointment = page.locator("#services-appointment");

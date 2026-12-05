@@ -84,12 +84,13 @@
   border: var(--border-fine) solid var(--color-control-border);
   text-align: center;
   text-decoration: none;
-  transition: background-color var(--motion-duration-fast)
-    var(--motion-easing-standard);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    translate var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-.service-overview a:hover,
-.service-booking:hover {
+.service-overview a:is(:hover, :focus-visible),
+.service-booking:is(:hover, :focus-visible) {
   background-color: var(--color-surface-offer);
 }
 
@@ -387,7 +388,7 @@
   border-color: var(--color-accent);
 }
 
-.sports .service-booking:hover {
+.sports .service-booking:is(:hover, :focus-visible) {
   background: var(--color-action-fill);
 }
 

@@ -60,11 +60,17 @@ Implement the approved development scope using [the architecture](architecture.m
 - **Acceptance and verification.** Open each exact file, confirm its version, accessibility and availability, and verify instructions with the clinic document owner. Check links and exercise unavailable-resource handling with clinic contact information still usable.
 - **Blockers and independent work.** Q3 gates document publication. Q4–Q7 gate facts, destinations, permissions and fallback copy. The manifest structure and link checks can be prepared independently of final assets.
 
-## 8. Production hardening
+## 8. Motion and production hardening
+
+### Phase 8.1 — Motion & Interaction Polish
+
+- **Deliverables.** Shared motion tokens and one-time content entrances for all five pages. Refine the Home Hero, photography, service cards, staff profiles, compact menu and Info Bar, appointment feedback, review links, offer link and available documents.
+- **Acceptance and verification.** Preserve layouts and both appointment profiles. Verify motion in Chromium at desktop and mobile widths, plus keyboard focus, native fragments, reduced motion, JavaScript-disabled access, 200% text resizing and layout stability. Run both builds and existing checks, extend focused browser coverage, and capture before-and-after and in-motion evidence. [Motion conventions](design-system.md#phase-81-motion-conventions)
+
+### Phase 8.2 — Production Hardening
 
 - **Scope and dependencies.** With candidate pages ready, close accessibility, SEO and performance gaps. Review dependencies, security headers, error and logging behavior, artifact isolation, preview indexability, and hosting readiness. Use production-readiness, Playwright/axe and focused Lighthouse checks.
 - **Deliverables.** Hardened static candidate, evidence for the public and preview boundaries, and a resolved checklist for applicable security, accessibility, SEO and reliability findings.
-- **Deferred Motion & Interaction Polish.** Review the completed website for more noticeable, consistent motion. Agree on shared timing, triggers and interaction states, then verify reduced-motion behavior, keyboard access, layout stability and performance.
 - **Acceptance and verification.** Run the production build and PR-tier checks. Verify headers, preview access and noindex, canonical URLs, sitemap and structured data, internal links, absence of unhandled errors, and absence of the mock endpoint and submission UI from the public artifact. Use focused performance measurements on affected routes.
 - **Blockers and independent work.** Domain, TLS, redirects and host telemetry need Q8 evidence. Local build, security, accessibility and performance work can proceed. Live intake controls remain subject to Q2 and Q8.
 

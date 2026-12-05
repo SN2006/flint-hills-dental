@@ -12,7 +12,7 @@ interface Props {
 const { service, number } = Astro.props;
 ---
 
-<li class="preview">
+<li class="preview" data-reveal>
   <h3>
     <span class="number" aria-hidden="true">
       {String(number).padStart(2, "0")}
@@ -35,7 +35,7 @@ const { service, number } = Astro.props;
     ))}
   </div>
   <a
-    class="explore"
+    class="explore motion-lift"
     href={`${servicesPath}#${service.id}`}
     aria-label={`Explore now for ${service.title}`}
   >
@@ -55,6 +55,17 @@ const { service, number } = Astro.props;
     padding: 1.1875rem 1.15625rem;
     border: var(--border-fine) solid var(--color-accent);
     border-radius: 0.9375rem;
+  }
+
+  .preview {
+    transition: background-color var(--motion-duration-fast)
+      var(--motion-easing-standard);
+  }
+
+  @media (hover: hover) {
+    .preview:hover {
+      background-color: var(--color-surface-offer);
+    }
   }
 
   h3 {
@@ -117,10 +128,11 @@ const { service, number } = Astro.props;
     text-transform: uppercase;
     transition:
       background-color var(--motion-duration-fast) var(--motion-easing-standard),
-      color var(--motion-duration-fast) var(--motion-easing-standard);
+      color var(--motion-duration-fast) var(--motion-easing-standard),
+      translate var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
-  .explore:hover {
+  .explore:is(:hover, :focus-visible) {
     background-color: var(--color-action-fill);
     color: var(--color-on-action);
   }

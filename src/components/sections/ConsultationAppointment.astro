@@ -31,11 +31,18 @@ const storefront = contact
   aria-labelledby={`${id}-heading`}
   tabindex={services || contact ? -1 : undefined}
 >
-  <Heading class="appointment-heading" id={`${id}-heading`}>
+  <Heading
+    class="appointment-heading"
+    id={`${id}-heading`}
+    data-reveal={contact ? undefined : ""}
+  >
     Schedule an <span>Appointment</span> or Request a{" "}
     <span>Free Consultation</span>
   </Heading>
-  <picture class="appointment-photograph">
+  <picture
+    class="appointment-photograph"
+    data-reveal={contact ? undefined : "photo"}
+  >
     {storefront && (
       <source
         media="(min-width: 60rem)"
@@ -55,7 +62,7 @@ const storefront = contact
       fetchpriority={contact ? "high" : "low"}
     />
   </picture>
-  <div class="appointment-details">
+  <div class="appointment-details" data-reveal>
     <p>
       Appointments cancelled within 24 hours of scheduled time are subject to a
       $50 cancellation fee.

@@ -6,7 +6,7 @@ import { clinic } from "../../../data/clinic";
   class="content-container senior-offer"
   aria-labelledby="senior-offer-heading"
 >
-  <div class="offer-copy">
+  <div class="offer-copy" data-reveal>
     <p class="eligibility">For patients 65+</p>
     <h2 id="senior-offer-heading">
       New Senior Discount at Flint Hills Dental PA!
@@ -17,10 +17,12 @@ import { clinic } from "../../../data/clinic";
     </p>
     <p class="details">
       For ages 65 and up.{" "}
-      <a href={clinic.phone.href}>Call for other details.</a>
+      <a class="motion-link" href={clinic.phone.href}>
+        Call for other details.
+      </a>
     </p>
   </div>
-  <div class="offer-amount">
+  <div class="offer-amount" data-reveal>
     <p class="percentage">20% OFF</p>
     <p>
       <strong>All dental work</strong>
@@ -75,7 +77,7 @@ import { clinic } from "../../../data/clinic";
     color: var(--color-text-muted);
   }
 
-  .details a {
+  .details a:not(:hover, :focus-visible) {
     text-underline-offset: 0.15em;
   }
 

@@ -105,6 +105,8 @@ for (const path of ["/", "/contact-us/"]) {
     await textbox(page, "Your Name").focus();
     await page.keyboard.press("Enter");
     await expect(form).toHaveAttribute("aria-busy", "true");
+    await expect(feedback).toHaveAttribute("data-status", "pending");
+    await expect(button).toHaveCSS("border-top-style", "dashed");
     await expect(feedback).toContainText(
       "Submitting the mock appointment request.",
     );
@@ -115,6 +117,7 @@ for (const path of ["/", "/contact-us/"]) {
       element.form?.requestSubmit();
     });
     releaseFailure();
+    await expect(feedback).toHaveAttribute("data-status", "error");
     await expect(feedback).toContainText("Your entries are still here.");
     await expect(feedback).toBeFocused();
     for (const [label, value] of Object.entries(values)) {
@@ -122,6 +125,7 @@ for (const path of ["/", "/contact-us/"]) {
     }
     expect(calls).toBe(1);
     await button.click();
+    await expect(feedback).toHaveAttribute("data-status", "success");
     await expect(feedback).toHaveText(
       "Mock request accepted. No email was sent.",
     );

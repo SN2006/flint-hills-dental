@@ -43,7 +43,7 @@ const values = [
           fetchpriority="high"
         />
       </div>
-      <div class="statements">
+      <div class="statements" data-reveal>
         <div>
           <h2>Our vision</h2>
           <p>
@@ -61,7 +61,7 @@ const values = [
       </div>
     </section>
 
-    <dl class="values" aria-label="Practice values">
+    <dl data-reveal class="values" aria-label="Practice values">
       {values.map(([label, detail]) => (
         <div>
           <dt>{label}</dt>
@@ -71,7 +71,7 @@ const values = [
     </dl>
 
     <section class="staff" aria-labelledby="staff-heading">
-      <header class="staff-intro">
+      <header class="staff-intro" data-reveal>
         <p class="eyebrow">Our staff</p>
         <h2 id="staff-heading">
           Meet our <span>team</span>
@@ -369,34 +369,6 @@ const values = [
 
     .staff-tagline {
       font-size: clamp(1.125rem, 1.62vw, 1.75rem);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) and
-      (animation-range: entry 0% entry 100%) {
-      :global(
-        .about
-          :is(
-            #staff-heading,
-            #about-appointment-heading,
-            .appointment-photograph
-          )
-      ) {
-        animation: about-entry auto var(--motion-easing-standard) both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 100%;
-      }
-    }
-  }
-
-  @keyframes about-entry {
-    from {
-      translate: 0 0.375rem;
-    }
-
-    to {
-      translate: 0 0;
     }
   }
 </style>

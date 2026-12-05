@@ -50,7 +50,7 @@ test("six ordered service previews lead to their Services sections", async ({
   await explore.focus();
   await expect(explore).toBeFocused();
   await expect(explore).toHaveCSS("outline-style", "solid");
-  await expect(explore).toHaveCSS("transition-duration", "0.15s, 0.15s");
+  await expect(explore).toHaveCSS("transition-duration", "0.2s, 0.2s, 0.2s");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/services/#preventive-dentistry");
   await expect(page.locator("#preventive-dentistry")).toBeFocused();
@@ -175,7 +175,7 @@ test.describe("Appointment preview with JavaScript unavailable", () => {
     const serviceLink = page.getByRole("link", {
       name: "Explore now for Preventative Care",
     });
-    await expect(serviceLink).toHaveCSS("transition-duration", "0s, 0s");
+    await expect(serviceLink).toHaveCSS("transition-duration", "0s, 0s, 0s");
 
     await page
       .getByRole("link", { name: "Explore now for Teeth whitening" })

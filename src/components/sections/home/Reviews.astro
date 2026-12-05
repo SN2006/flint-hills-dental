@@ -5,7 +5,7 @@ import { facebookReviews, reviewLinks } from "../../../data/home";
 ---
 
 <section class="content-container reviews" aria-labelledby="reviews-heading">
-  <div class="invitation">
+  <div class="invitation" data-reveal>
     <h2 id="reviews-heading">
       Leave a <em>review</em>
     </h2>
@@ -27,7 +27,7 @@ import { facebookReviews, reviewLinks } from "../../../data/home";
       ))}
     </div>
   </div>
-  <figure>
+  <figure data-reveal>
     <figcaption>Ronda P.</figcaption>
     <span class="quotation" aria-hidden="true">
       ’’
@@ -39,6 +39,7 @@ import { facebookReviews, reviewLinks } from "../../../data/home";
         When you walk in you feel like your family and she takes care of you
         with great detail...{" "}
         <a
+          class="motion-link"
           href={facebookReviews}
           aria-label="See more on Facebook reviews"
           rel="noreferrer"
@@ -118,13 +119,19 @@ import { facebookReviews, reviewLinks } from "../../../data/home";
     text-underline-offset: 0.15em;
   }
 
+  .review-link svg {
+    flex: none;
+    transition: translate var(--motion-duration-fast)
+      var(--motion-easing-standard);
+  }
+
+  .review-link:is(:hover, :focus-visible) svg {
+    translate: var(--motion-lift) 0;
+  }
+
   .review-link:hover,
   .review-link:focus-visible {
     color: var(--color-on-action-pink);
-  }
-
-  .review-link svg {
-    flex: none;
   }
 
   figure {

@@ -11,13 +11,13 @@ import PracticeMetrics from "./PracticeMetrics.astro";
   <div class="introduction">
     <p class="eyebrow">About Us</p>
     <div class="intro-layout">
-      <h2 id="practice-heading">
+      <h2 id="practice-heading" data-reveal>
         <span>Welcome to</span>{" "}
         <span>
           our <em>practice!</em>
         </span>
       </h2>
-      <div class="practice-artwork">
+      <div class="practice-artwork" data-reveal="photo">
         <Image
           src={practiceArtwork}
           alt="Models of a tooth and a dental implant beside a dental mirror"
@@ -27,7 +27,7 @@ import PracticeMetrics from "./PracticeMetrics.astro";
           format="webp"
         />
       </div>
-      <div class="copy">
+      <div class="copy" data-reveal>
         <p>
           We are passionate about providing high-quality, personalized dental
           care to the people of small-town Kansas.
@@ -40,7 +40,7 @@ import PracticeMetrics from "./PracticeMetrics.astro";
           smile is and strive to make sure that everyone who walks through our
           doors leaves with one.
         </p>
-        <a class="learn-more" href={aboutPath}>
+        <a class="learn-more motion-lift" href={aboutPath}>
           <span>Know more</span>
           <Arrow aria-hidden="true" focusable="false" />
         </a>
@@ -148,11 +148,12 @@ import PracticeMetrics from "./PracticeMetrics.astro";
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
-    transition: border-color var(--motion-duration-fast)
-      var(--motion-easing-standard);
+    transition:
+      border-color var(--motion-duration-fast) var(--motion-easing-standard),
+      translate var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
-  .learn-more:hover {
+  .learn-more:is(:hover, :focus-visible) {
     border-color: var(--color-on-action-pink);
   }
 

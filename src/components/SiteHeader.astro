@@ -20,7 +20,7 @@ const currentPath = Astro.url.pathname;
         <NavigationLinks currentPath={currentPath} desktop />
       </nav>
       <a
-        class="appointment-link"
+        class="appointment-link motion-lift"
         href={
           currentPath === appointmentPath
             ? "#contact-appointment"
@@ -296,6 +296,36 @@ const currentPath = Astro.url.pathname;
     flex-direction: column;
   }
 
+  .mobile-menu:not([open]) {
+    pointer-events: none;
+  }
+
+  @media (width < 72rem) and (prefers-reduced-motion: no-preference) {
+    @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+      .mobile-menu {
+        clip-path: inset(0 0 100%);
+        translate: 0 -12px;
+        transition:
+          clip-path var(--motion-duration-menu) var(--motion-easing-menu),
+          translate var(--motion-duration-menu) var(--motion-easing-menu),
+          display var(--motion-duration-menu) allow-discrete,
+          overlay var(--motion-duration-menu) allow-discrete;
+      }
+
+      .mobile-menu[open] {
+        clip-path: inset(0);
+        translate: 0 0;
+      }
+
+      @starting-style {
+        .mobile-menu[open] {
+          clip-path: inset(0 0 100%);
+          translate: 0 -12px;
+        }
+      }
+    }
+  }
+
   .mobile-menu > * {
     flex-shrink: 0;
   }
@@ -439,10 +469,11 @@ const currentPath = Astro.url.pathname;
       transition:
         background-color var(--motion-duration-fast)
           var(--motion-easing-standard),
-        color var(--motion-duration-fast) var(--motion-easing-standard);
+        color var(--motion-duration-fast) var(--motion-easing-standard),
+        translate var(--motion-duration-fast) var(--motion-easing-standard);
     }
 
-    .appointment-link:hover {
+    .appointment-link:is(:hover, :focus-visible) {
       background: var(--color-action-fill);
       color: var(--color-on-action);
     }

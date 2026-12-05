@@ -30,7 +30,7 @@ test("review links have evidenced destinations and follow keyboard order", async
     "href",
     (await facebook.getAttribute("href"))!,
   );
-  await expect(google).toHaveCSS("transition-duration", "0.15s");
+  await expect(google).toHaveCSS("transition-duration", "0.2s");
   await google.focus();
   await expect(google).toHaveCSS("outline-style", "solid");
   await page.keyboard.press("Tab");
@@ -60,12 +60,15 @@ test("Home entry motion leaves the heading visible and respects reduced motion",
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const heading = page.getByRole("heading", { name: "Leave a review" });
+  const introduction = page.locator(".reviews .invitation");
   await expect(heading).toBeVisible();
-  await expect(heading).toHaveCSS("animation-name", /home-entry/);
+  await expect(introduction).toHaveCSS("animation-name", "none");
   await heading.scrollIntoViewIfNeeded();
   await expect(heading).toBeInViewport();
+  await expect(introduction).toHaveAttribute("data-reveal-visible", "");
+  await expect(introduction).toHaveCSS("animation-name", "content-enter");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(heading).toHaveCSS("animation-name", "none");
+  await expect(introduction).toHaveCSS("animation-name", "none");
   await expect(page.getByRole("link", { name: "Google review" })).toHaveCSS(
     "transition-duration",
     "0s",

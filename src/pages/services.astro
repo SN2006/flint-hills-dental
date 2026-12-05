@@ -51,10 +51,10 @@ const smileSizes =
         Our <span>Services</span>
       </h1>
       <nav aria-label="Services overview">
-        <ul role="list">
+        <ul role="list" data-reveal-group>
           {serviceOverview.map((service) => (
-            <li>
-              <a href={`#${service.id}`}>
+            <li data-reveal>
+              <a class="motion-lift" href={`#${service.id}`}>
                 <ServiceTitle {service} />
               </a>
             </li>
@@ -91,12 +91,12 @@ const smileSizes =
             priority
           />
         </div>
-        <div class="service-card checkup">
+        <div class="service-card checkup" data-reveal>
           <p class="card-label">Checkup</p>
           <ServiceDetailText detail={preventive.checkup} />
         </div>
       </div>
-      <ul class="preventive-details" role="list">
+      <ul class="preventive-details" data-reveal role="list">
         {preventive.details.map((detail, index) => (
           <li class="service-rule">
             <p class="card-label" aria-hidden="true">
@@ -150,7 +150,7 @@ const smileSizes =
           <ServiceDetailText detail={crowns.indication} />
         </div>
       </div>
-      <div class="cerec-process">
+      <div class="cerec-process" data-reveal>
         <h3 class="line-heading">How CEREC Treatment Works</h3>
         <ServiceSteps steps={crowns.steps} variant="cerec" />
       </div>
@@ -178,7 +178,7 @@ const smileSizes =
           sizes={stackedPhotoSizes}
         />
       </div>
-      <div class="cosmetic-details">
+      <div class="cosmetic-details" data-reveal>
         {cosmetic.details.map((detail) => (
           <div class="service-rule">
             <ServiceDetailText
@@ -221,7 +221,7 @@ const smileSizes =
           <ServiceDetailText detail={smile.uses} />
         </div>
       </div>
-      <div class="smile-process">
+      <div class="smile-process" data-reveal>
         <h3>How Does It Work?</h3>
         <ServiceSteps steps={smile.steps} variant="smile" />
       </div>
@@ -253,7 +253,7 @@ const smileSizes =
             />
           </div>
         </div>
-        <div class="service-card guard-benefits">
+        <div class="service-card guard-benefits" data-reveal>
           <h3>
             Why Choose a <span>Custom Guard?</span>
           </h3>
@@ -289,7 +289,7 @@ const smileSizes =
           sizes={stackedPhotoSizes}
         />
       </div>
-      <div class="whitening-options">
+      <div class="whitening-options" data-reveal>
         {whitening.options.map((detail, index) => (
           <div class="service-card">
             <p class="card-label">Option {index + 1}</p>

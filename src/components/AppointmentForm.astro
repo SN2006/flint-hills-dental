@@ -165,6 +165,9 @@ const Fieldset = mock ? "fieldset" : "div";
     color: var(--color-accent-text);
     font-size: var(--font-size-body-compact);
     line-height: 1.2;
+    transition:
+      border-color var(--motion-duration-fast) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
   .appointment-submit {
@@ -215,10 +218,7 @@ const Fieldset = mock ? "fieldset" : "div";
     resize: vertical;
   }
 
-  .appointment-field:focus-within {
-    border-block-end-color: var(--color-accent-text);
-  }
-
+  .appointment-field:focus-within,
   .appointment-field:has([aria-invalid="true"]) {
     border-block-end-color: var(--color-accent-text);
     box-shadow: inset 0 -1px var(--color-accent-text);
@@ -232,13 +232,15 @@ const Fieldset = mock ? "fieldset" : "div";
     cursor: pointer;
   }
 
-  .appointment-submit:enabled:hover {
+  .appointment-submit:enabled:is(:hover, :focus-visible) {
     border-color: var(--color-on-action-pink);
     background: var(--color-action-fill);
   }
 
   .appointment-card[aria-busy="true"] .appointment-submit {
     border-style: dashed;
+    border-color: var(--color-on-action-pink);
+    background-color: var(--color-action-fill);
     cursor: progress;
   }
 
@@ -248,6 +250,18 @@ const Fieldset = mock ? "fieldset" : "div";
     border: var(--border-default) solid currentColor;
     border-radius: var(--radius-control-compact);
     font-size: var(--font-size-body-compact);
+    transition:
+      background-color var(--motion-duration-fast) var(--motion-easing-standard),
+      color var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .appointment-feedback:not(:empty) {
+      animation: content-enter var(--motion-duration-fast)
+        var(--motion-easing-standard);
+      --motion-enter-opacity: 0.75;
+      --motion-enter-distance: 4px;
+    }
   }
 
   .appointment-feedback:empty {
@@ -264,6 +278,10 @@ const Fieldset = mock ? "fieldset" : "div";
   .appointment-feedback[data-status="success"] {
     background: var(--color-surface-cool);
     color: var(--color-text);
+  }
+
+  .appointment-feedback[data-status="pending"] {
+    background: var(--color-surface);
   }
 
   .appointment-feedback[data-status="error"] {

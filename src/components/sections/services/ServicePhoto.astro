@@ -24,6 +24,7 @@ const availableWidths = [
 
 <Image
   src={src}
+  data-reveal={priority ? undefined : "photo"}
   alt={alt}
   width={Math.min(640, src.width)}
   widths={availableWidths}

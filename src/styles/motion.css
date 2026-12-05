@@ -1,0 +1,71 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-visible],
+  [data-hero-enter] [data-hero-motion] {
+    animation: content-enter
+      var(--motion-enter-duration, var(--motion-duration-reveal))
+      var(--motion-easing-enter)
+      calc(var(--motion-order, 0) * var(--motion-stagger)) backwards;
+  }
+
+  [data-reveal="photo"] {
+    --motion-enter-duration: var(--motion-duration-photo);
+    --motion-enter-distance: var(--motion-distance-photo);
+  }
+
+  [data-hero-motion] {
+    --motion-enter-duration: var(--motion-duration-hero);
+    --motion-enter-distance: var(--motion-distance-photo);
+    --motion-enter-opacity: 0.7;
+  }
+
+  [data-hero-motion="slogan"] {
+    --motion-order: 1;
+  }
+
+  [data-hero-motion="action"] {
+    --motion-order: 2;
+  }
+
+  [data-reveal-visible]:focus-within,
+  [data-hero-enter] [data-hero-motion]:focus-within,
+  :target [data-reveal-visible],
+  [data-reveal-visible]:is(:target, :has(:target)) {
+    /* Bypass the visual effect without restarting its clock after focus moves. */
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
+@keyframes content-enter {
+  from {
+    opacity: var(--motion-enter-opacity, 0.55);
+    translate: 0 var(--motion-enter-distance, var(--motion-distance));
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.motion-link {
+  transition:
+    color var(--motion-duration-fast) var(--motion-easing-standard),
+    text-underline-offset var(--motion-duration-fast)
+      var(--motion-easing-standard);
+}
+
+.motion-link:is(:hover, :focus-visible) {
+  color: var(--color-accent-text);
+  text-underline-offset: 0.26em;
+}
+
+@media (hover: hover) {
+  .motion-lift:hover {
+    translate: 0 calc(-1 * var(--motion-lift));
+  }
+}
+
+.motion-lift:active {
+  translate: 0 calc(var(--motion-lift) / 2);
+}

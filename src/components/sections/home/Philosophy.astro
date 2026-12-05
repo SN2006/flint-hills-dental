@@ -7,10 +7,11 @@ import philosophyArtwork from "../../../assets/images/home-philosophy.png";
   class="content-container philosophy"
   aria-labelledby="philosophy-heading"
 >
-  <h2 id="philosophy-heading">
+  <h2 id="philosophy-heading" data-reveal>
     Why do we do <em>dentistry</em>?
   </h2>
   <Image
+    data-reveal="photo"
     src={philosophyArtwork}
     alt="A gloved hand rinsing a clear dental aligner under running water"
     width={720}
@@ -18,7 +19,7 @@ import philosophyArtwork from "../../../assets/images/home-philosophy.png";
     sizes="(min-width: 108rem) 533px, (min-width: 64rem) 32vw, (min-width: 48rem) 44vw, calc(90vw - 19px)"
     format="webp"
   />
-  <div class="copy">
+  <div class="copy" data-reveal>
     <p>
       We at Flint Hills Dental understand the importance of having a healthy and
       beautiful smile.

@@ -170,7 +170,18 @@ test("shared shell reflows and uses only healthy local resources", async ({
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  page.on("requestfailed", (request) => errors.push(request.url()));
+  page.on("requestfailed", (request) => {
+    // Navigating can cancel a lazy image from the previous page. Current images
+    // still have to decode, and HTTP failures are checked below.
+    if (
+      request.resourceType() === "image" &&
+      new URL(request.url()).origin === origin &&
+      request.failure()?.errorText === "net::ERR_ABORTED"
+    ) {
+      return;
+    }
+    errors.push(request.url());
+  });
   page.on("response", (response) => {
     if (!response.ok() && response.status() !== 304)
       errors.push(response.url());
@@ -178,6 +189,8 @@ test("shared shell reflows and uses only healthy local resources", async ({
   });
 
   for (const width of [320, 393, 768, 1024, 1152, 1728]) {
+    // Resize away from a responsive picture before starting the next navigation.
+    await page.goto("about:blank");
     await page.setViewportSize({ width, height: 793 });
     for (const route of routes) {
       await page.goto(route);
@@ -220,6 +233,7 @@ test("shared shell reflows and uses only healthy local resources", async ({
     ).toBe(true);
   }
 
+  await page.goto("about:blank");
   await page.setViewportSize(mobileViewport);
   await page.goto("/");
   await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
@@ -259,9 +273,12 @@ test("shared motion follows the reduced-motion preference", async ({
   const appointment = page
     .getByRole("banner")
     .getByRole("link", { name: "Book an appointment" });
-  await expect(appointment).toHaveCSS("transition-duration", "0.15s, 0.15s");
+  await expect(appointment).toHaveCSS(
+    "transition-duration",
+    "0.2s, 0.2s, 0.2s",
+  );
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(appointment).toHaveCSS("transition-duration", "0s, 0s");
+  await expect(appointment).toHaveCSS("transition-duration", "0s, 0s, 0s");
   await page.setViewportSize(mobileViewport);
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("dialog", { name: "Main menu" });

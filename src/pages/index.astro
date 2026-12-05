@@ -24,26 +24,3 @@ import SeniorOffer from "../components/sections/home/SeniorOffer.astro";
   <Reviews />
   <SeniorOffer />
 </SiteLayout>
-
-<style>
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) and
-      (animation-range: entry 0% entry 100%) {
-      :global(#main-content :is(h2, .appointment-photograph)) {
-        animation: home-entry auto var(--motion-easing-standard) both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 100%;
-      }
-    }
-  }
-
-  @keyframes home-entry {
-    from {
-      translate: 0 0.375rem;
-    }
-
-    to {
-      translate: 0 0;
-    }
-  }
-</style>

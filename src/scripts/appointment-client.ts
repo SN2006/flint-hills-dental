@@ -112,6 +112,7 @@ function enableMockForm(form: HTMLFormElement) {
     fieldset.disabled = true;
     form.setAttribute("aria-busy", "true");
     submit.textContent = "Submitting…";
+    feedback.dataset.status = "pending";
     feedback.textContent = "Submitting the mock appointment request.";
 
     let focusTarget: HTMLElement = feedback;

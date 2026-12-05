@@ -1,4 +1,4 @@
-﻿---
+---
 import { Image } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SeniorOffer from "../components/sections/home/SeniorOffer.astro";
@@ -36,13 +36,13 @@ import { patientDocuments } from "../data/patient-documents";
         loading="eager"
       />
     </div>
-    <div class="documents">
+    <div class="documents" data-reveal>
       <ul aria-label="Patient documents">
         {patientDocuments.map(({ title, href, opensInNewTab }) => (
           <li>
             {href ? (
               <a
-                class="document-control"
+                class="document-control motion-lift"
                 href={href}
                 target={opensInNewTab ? "_blank" : undefined}
                 rel={opensInNewTab ? "noopener noreferrer" : "noreferrer"}
@@ -124,9 +124,14 @@ import { patientDocuments } from "../data/patient-documents";
   }
   a.document-control {
     text-underline-offset: 0.12em;
+    transition:
+      background-color var(--motion-duration-fast) var(--motion-easing-standard),
+      color var(--motion-duration-fast) var(--motion-easing-standard),
+      translate var(--motion-duration-fast) var(--motion-easing-standard);
   }
-  a.document-control:hover {
+  a.document-control:is(:hover, :focus-visible) {
     color: var(--color-accent-text);
+    background-color: var(--color-surface-offer);
   }
   .status {
     display: block;

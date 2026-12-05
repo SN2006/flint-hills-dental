@@ -48,12 +48,23 @@
   --content-gutter: clamp(1rem, 0.5871rem + 5.2434vw, 6.25rem);
   --content-max: 95.5rem;
 
-  --motion-duration-fast: 150ms;
+  --motion-duration-fast: 200ms;
+  --motion-duration-menu: 300ms;
+  --motion-duration-reveal: 560ms;
+  --motion-duration-photo: 620ms;
+  --motion-duration-hero: 580ms;
+  --motion-stagger: 90ms;
+  --motion-distance: 16px;
+  --motion-distance-photo: 24px;
+  --motion-lift: 3px;
   --motion-easing-standard: ease-out;
+  --motion-easing-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-easing-menu: cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-duration-fast: 0ms;
+    --motion-lift: 0px;
   }
 }

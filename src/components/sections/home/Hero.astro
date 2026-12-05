@@ -28,7 +28,7 @@ const [wide, compact] = await Promise.all([
 ]);
 ---
 
-<section class="hero" aria-labelledby="home-heading">
+<section class="hero" aria-labelledby="home-heading" data-hero>
   <div class="artwork" aria-hidden="true">
     <picture>
       <source
@@ -62,7 +62,7 @@ const [wide, compact] = await Promise.all([
   </div>
 
   <div class="content-container hero-content">
-    <h1 id="home-heading">
+    <h1 id="home-heading" data-hero-motion>
       <span>Welcome to</span> <span class="emphasis">Flint Hills</span>{" "}
       <span>Dental PA</span>
     </h1>
@@ -70,7 +70,11 @@ const [wide, compact] = await Promise.all([
       <span>Full-Service Dentist</span>
       <span>Saint Marys, Kansas</span>
     </p>
-    <a class="appointment" href={appointmentPath}>
+    <a
+      class="appointment motion-lift"
+      href={appointmentPath}
+      data-hero-motion="action"
+    >
       <CalendarNavy
         class="calendar-compact"
         aria-hidden="true"
@@ -83,7 +87,7 @@ const [wide, compact] = await Promise.all([
       />
       <span>Book an appointment</span>
     </a>
-    <p class="slogan">
+    <p class="slogan" data-hero-motion="slogan">
       <span>Healthy Smiles.</span>
       <span>A Brighter Tomorrow.</span>
     </p>
@@ -220,11 +224,12 @@ const [wide, compact] = await Promise.all([
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
-    transition: border-color var(--motion-duration-fast)
-      var(--motion-easing-standard);
+    transition:
+      border-color var(--motion-duration-fast) var(--motion-easing-standard),
+      translate var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
-  .appointment:hover {
+  .appointment:is(:hover, :focus-visible) {
     border-color: currentColor;
   }
 

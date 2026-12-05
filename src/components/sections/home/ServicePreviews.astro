@@ -7,10 +7,10 @@ import ServicePreview from "./ServicePreview.astro";
   class="content-container service-previews"
   aria-labelledby="services-heading"
 >
-  <h2 id="services-heading">
+  <h2 id="services-heading" data-reveal>
     Our <em>services</em>
   </h2>
-  <ol role="list">
+  <ol role="list" data-reveal-group>
     {servicePreviews.map((service, index) => (
       <ServicePreview service={service} number={index + 1} />
     ))}

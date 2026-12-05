@@ -20,11 +20,11 @@ const facts = [
   aria-labelledby={headingId}
 >
   <div class="profile-copy">
-    <header>
+    <header data-reveal>
       <h3 id={headingId}>{member.name}</h3>
       <p>{member.role}</p>
     </header>
-    <div class="biography">
+    <div class="biography" data-reveal>
       {member.biography.map((paragraph) => (
         <p>{paragraph}</p>
       ))}
@@ -45,6 +45,7 @@ const facts = [
             }}
           >
             <Image
+              data-reveal="photo"
               src={src}
               alt={alt}
               width={640}
@@ -62,7 +63,7 @@ const facts = [
       },
     )}
   </div>
-  <dl class="facts">
+  <dl class="facts" data-reveal>
     {facts.map(([label, answer]) => (
       <div class="fact">
         <dt>{label}</dt>

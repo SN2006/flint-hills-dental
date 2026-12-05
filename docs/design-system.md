@@ -133,7 +133,7 @@ These are authorizations for implementation. Clinic release approvals remain und
 | Borders | `--border-fine`, `--border-default` | 0.5px and 1px |
 | Radii | `--radius-control-compact`, `--radius-card`, `--radius-control` | 0.4375rem, 0.625rem, 0.8125rem (7px, 10px, 13px) |
 | Container | `--content-gutter`, `--content-max` | `clamp(1rem, 0.5871rem + 5.2434vw, 6.25rem)`, 95.5rem (1528px) |
-| Motion | `--motion-duration-fast`, `--motion-easing-standard` | 150ms and `ease-out`, developer-defined. Reduced motion sets the duration to 0ms. |
+| Motion | `--motion-duration-*`, `--motion-easing-*`, `--motion-distance*`, `--motion-stagger`, `--motion-lift` | Shared tokens for control feedback, the compact menu and content entrances. [Phase 8.1 motion conventions](#phase-81-motion-conventions) |
 
 Pixel equivalents assume a 16px root. Use the role-specific family, weight, tracking and line-height evidence in the typography table for action, navigation, slogan and quote styles. Shared role tokens leave component breakpoints and text wrapping to the component.
 
@@ -165,7 +165,7 @@ The measured values below are luminance contrast ratios for opaque colors. Use 4
 
 Use the darker coral variant when coral conveys text and the functional boundary variant when a coral rule identifies a control. Use the cool muted variant on the cream-to-cool gradient. On action navy, cream text and pink text reach 12.63:1 and 8.17:1, respectively. On the main navy surface they reach 12.97:1 and 8.38:1.
 
-The skip link appears on focus and moves keyboard focus to the existing main landmark. The shared focus treatment pairs a 2px navy outline with a 2px cream halo so one edge has contrast on the evidenced light and dark surfaces. Forced colors use the system highlight outline. The motion tokens provide timing for future components. The shared styles leave scrolling and page elements static.
+The skip link appears on focus and moves keyboard focus to the existing main landmark. The shared focus treatment pairs a 2px navy outline with a 2px cream halo so one edge has contrast on the evidenced light and dark surfaces. Forced colors use the system highlight outline. Phase 2.3 originally shipped static pages with a timing token for future controls.
 
 ## Phase 3 shared shell
 
@@ -229,3 +229,20 @@ The page retains the five reference labels, including “HIPPA Notice of Privacy
 - The consultation title is the page H1. Compact layouts place the group photo between the title and cancellation notice. From 960px the storefront group portrait sits beside the form, with its bottom near the Submit button. A responsive picture selects one photo from local WebP derivatives. The shared footer provides the clinic address, phone, fax and hours.
 - The form uses the shared `contact-appointment` ID prefix and four required fields in the mock profile. Both profiles offer the clinic phone directly on this route. Other appointment placements continue to link to Contact Us. The header booking CTA and footer Visit & Contact link jump to focusable appointment and contact sections when used on Contact Us.
 - The design comparison excludes simulated mobile status chrome. Functional coral, the required markers, the availability note and the existing provisional Directions panel are visible differences. The shared office hours follow the documented provisional 5:00 p.m. close. [Open questions](open-questions.md) · [Asset inventory](asset-inventory.md#phase-64-private-development-assets)
+
+## Phase 8.1 motion conventions
+
+The Figma frames establish the visual states, including the open compact menu and three Info Bar variants. Scoped keyframe queries returned no tracks for the sampled Hero, menu, Info Bar, service previews, staff profile, appointment controls, Senior Offer and Patient Forms. The review query reached the Figma seat call limit. The following motion is developer-defined and supersedes the earlier Home and About Us scroll-linked translation.
+
+| Effect | Trigger and scope | Timing and endpoints |
+|---|---|---|
+| Hero copy | Home at all widths, on initial entry without a fragment | Heading, slogan and appointment link start 90ms apart. Each takes 580ms with `cubic-bezier(0.22, 1, 0.36, 1)`, rising 24px from 70% to full opacity. The eager Hero artwork stays static. |
+| Content and photography | Opted-in sections across all five pages as they first enter the viewport | Content rises 16px in 560ms. Photography rises 24px in 620ms. Both start at 55% opacity and use the Hero entrance easing. Service cards in the same observer batch have 0, 90 or 180ms delays. |
+| Compact menu | Native dialog opens or closes below 72rem | 300ms with `cubic-bezier(0.2, 0.65, 0.3, 1)`. A vertical clip and 12px slide reveal or retract the opaque panel. Browsers without discrete dialog transitions use the native immediate state change. |
+| Compact Info Bar | User advances the clinic detail | The newly selected detail fades in and rises 4px in 200ms with `ease-out`. The outgoing variant becomes unavailable immediately. The grid retains the size of all variants. |
+| Links and cards | Hover, press or keyboard focus on existing CTAs, review links, the offer phone link and available documents | 200ms with `ease-out`. Applicable controls rise up to 3px on hover and move 1.5px on press. Review link arrows move 3px. Text, underline and surface changes complement the existing focus indicator and navigation. |
+| Appointment feedback | Field focus, validation, pending and result in the mock profile | 200ms with `ease-out` for field and status colors. The first visible status enters from 4px below at 75% opacity. Pending keeps its text and dashed button, with success and error using their existing cool and warm surfaces. |
+
+Use explicit `data-reveal` markers on content groups or photographs and `data-reveal-group` on lists that need staggering. A shared `IntersectionObserver` watches below-the-fold content and unobserves each target on entry. Content renders at full opacity by default, including with missing JavaScript or observer support. Initial viewport content and priority images outside the Home copy entrance remain static. Focus and native fragment targets take precedence over a running reveal. Keep the dialog, focus restoration, Info Bar announcements, live form status and public contact alternative usable independently of animation.
+
+Under reduced motion, entrances and dialog movement are omitted and interactive states switch immediately. Design or layout changes require their own approval. Verify motion using browser timelines as well as settled screenshots at 393px and 1728px.
